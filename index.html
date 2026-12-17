@@ -594,7 +594,7 @@
 
     const DEFAULT_DATA = {
       theme: 'light',
-      firebaseUrl: '',
+      firebaseUrl: 'https://corner-11b71-default-rtdb.europe-west1.firebasedatabase.app',
       giveaway: {
         active: true,
         title: 'Розыгрыш питомцев и зелий 🌸',
@@ -655,6 +655,7 @@
         return {
           ...structuredClone(DEFAULT_DATA),
           ...parsed,
+          firebaseUrl: (parsed.firebaseUrl || DEFAULT_DATA.firebaseUrl),
           giveaway: {
             ...structuredClone(DEFAULT_DATA.giveaway),
             ...(parsed.giveaway || {}),

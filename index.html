@@ -10,17 +10,45 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Alex+Brush&family=Marck+Script&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
   <script>
-    tailwind.config = {
-      darkMode: 'class',
-      theme: {
-        extend: {
-          fontFamily: {
-            sans: ['Plus Jakarta Sans', '-apple-system', 'BlinkMacSystemFont', 'Segoe UI', 'Roboto', 'sans-serif'],
-            calligraphy: ['Alex Brush', 'Marck Script', 'cursive'],
+    // Tailwind CDN can be blocked by some WebViews/ad blockers.
+    // Do not let that optional dependency stop the rest of the page scripts.
+    if (window.tailwind) {
+      window.tailwind.config = {
+        darkMode: 'class',
+        theme: {
+          extend: {
+            fontFamily: {
+              sans: ['Plus Jakarta Sans', '-apple-system', 'BlinkMacSystemFont', 'Segoe UI', 'Roboto', 'sans-serif'],
+              calligraphy: ['Alex Brush', 'Marck Script', 'cursive'],
+            },
           },
         },
-      },
-    };
+      };
+    }
+  </script>
+  <script>
+    // Temporary diagnostics for Telegram's in-app browser.
+    window.__cornerDiagnostics = { errors: [], started: Date.now() };
+    window.addEventListener('error', function (event) {
+      const target = event.target;
+      const resource = target && (target.src || target.href);
+      const message = resource
+        ? 'Не загрузился ресурс: ' + resource
+        : (event.message || 'Ошибка JavaScript');
+      window.__cornerDiagnostics.errors.push(message);
+      const panel = document.getElementById('cornerDebugText');
+      if (panel) panel.textContent = message;
+    }, true);
+    window.addEventListener('unhandledrejection', function (event) {
+      const message = 'Ошибка JS: ' + String(event.reason?.message || event.reason || 'неизвестно');
+      window.__cornerDiagnostics.errors.push(message);
+      const panel = document.getElementById('cornerDebugText');
+      if (panel) panel.textContent = message;
+    });
+    document.addEventListener('DOMContentLoaded', function () {
+      const panel = document.getElementById('cornerDebugText');
+      if (panel) panel.textContent = 'HTML загружен • проверка JavaScript…';
+    });
   </script>
   <style>
     :root {
@@ -157,6 +185,9 @@
   </style>
 </head>
 <body class="antialiased selection:bg-pink-300 selection:text-pink-950">
+  <div id="cornerDebug" role="status" aria-live="polite" style="position:fixed;right:8px;bottom:8px;z-index:100000;max-width:calc(100vw - 16px);padding:7px 10px;border-radius:10px;background:#241321;color:#fff;font:11px/1.4 Arial,sans-serif;box-shadow:0 2px 12px #0004;pointer-events:none;">
+    <span id="cornerDebugText">HTML загружен • запускаю JS…</span>
+  </div>
   <div id="sakuraLayer" class="sakura-layer" aria-hidden="true"></div>
 
   <div id="toast" class="fixed bottom-5 left-1/2 -translate-x-1/2 z-50 pointer-events-none opacity-0 translate-y-3 transition-all duration-200 px-4 py-2.5 rounded-full text-sm font-semibold text-white bg-pink-600 shadow-lg">
@@ -1109,6 +1140,12 @@
     tick();
     setInterval(tick, 1000);
     if (state.firebaseUrl) pullFromCloud(false);
+
+    const debugText = document.getElementById('cornerDebugText');
+    if (debugText) {
+      const telegramState = window.Telegram?.WebApp ? 'Telegram найден' : 'Telegram SDK не найден';
+      debugText.textContent = 'JS работает • ' + telegramState;
+    }
   </script>
 </body>
 </html>

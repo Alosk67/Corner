@@ -2,91 +2,81 @@
 <html lang="ru">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>· ✧ 𝓢𝓪𝓴𝔂𝓻𝓪'𝓼 𝓒𝓸𝓻𝓷𝓮𝓻 ✧ · — Портал сообщества</title>
-  <script src="https://telegram.org/js/telegram-web-app.js"></script>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>· ✧ 𝓢𝓪𝓴𝔂𝓻𝓪’𝓼 𝓒𝓸𝓻𝓷𝓮𝓻 ✧ ·</title>
   <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class'
+    };
+  </script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Alex+Brush&family=Marck+Script&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
-  <script>
-    // Tailwind CDN can be blocked by some WebViews/ad blockers.
-    // Do not let that optional dependency stop the rest of the page scripts.
-    if (window.tailwind) {
-      window.tailwind.config = {
-        darkMode: 'class',
-        theme: {
-          extend: {
-            fontFamily: {
-              sans: ['Plus Jakarta Sans', '-apple-system', 'BlinkMacSystemFont', 'Segoe UI', 'Roboto', 'sans-serif'],
-              calligraphy: ['Alex Brush', 'Marck Script', 'cursive'],
-            },
-          },
-        },
-      };
-    }
-  </script>
-  <script>
-    // Temporary diagnostics for Telegram's in-app browser.
-    window.__cornerDiagnostics = { errors: [], started: Date.now() };
-    window.addEventListener('error', function (event) {
-      const target = event.target;
-      const resource = target && (target.src || target.href);
-      const message = resource
-        ? 'Не загрузился ресурс: ' + resource
-        : (event.message || 'Ошибка JavaScript');
-      window.__cornerDiagnostics.errors.push(message);
-      const panel = document.getElementById('cornerDebugText');
-      if (panel) panel.textContent = message;
-    }, true);
-    window.addEventListener('unhandledrejection', function (event) {
-      const message = 'Ошибка JS: ' + String(event.reason?.message || event.reason || 'неизвестно');
-      window.__cornerDiagnostics.errors.push(message);
-      const panel = document.getElementById('cornerDebugText');
-      if (panel) panel.textContent = message;
-    });
-    document.addEventListener('DOMContentLoaded', function () {
-      const panel = document.getElementById('cornerDebugText');
-      if (panel) panel.textContent = 'HTML загружен • проверка JavaScript…';
-    });
-  </script>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Alex+Brush&family=Marck+Script&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+    rel="stylesheet"
+  />
   <style>
     :root {
       --bg-top: #fff5f9;
-      --bg-mid: #fce8f1;
-      --bg-bot: #f9dce9;
-      --card-bg: rgba(255, 255, 255, 0.92);
-      --card-border: rgba(244, 143, 177, 0.28);
-      --text-main: #2d1b2e;
-      --text-muted: #7a5c78;
-      --accent: #ec4899;
-      --accent-deep: #db2777;
-      --pill-bg: #ffffff;
-      --pill-border: rgba(244, 143, 177, 0.35);
+      --bg-mid: #ffe8f2;
+      --bg-bot: #fff9fc;
+      --card-bg: rgba(255, 255, 255, 0.88);
+      --card-border: rgba(244, 114, 182, 0.25);
+      --text-main: #2a1024;
+      --text-muted: #7c4d6e;
+      --pill-bg: rgba(255, 255, 255, 0.88);
+      --pill-border: rgba(244, 114, 182, 0.28);
     }
 
     html.dark {
       --bg-top: #1a0d18;
       --bg-mid: #251222;
       --bg-bot: #160914;
-      --card-bg: rgba(38, 19, 36, 0.9);
+      --card-bg: rgba(38, 19, 36, 0.92);
       --card-border: rgba(244, 114, 182, 0.22);
       --text-main: #fdf2f8;
       --text-muted: #d4a5c7;
-      --accent: #f472b6;
-      --accent-deep: #db2777;
-      --pill-bg: rgba(52, 25, 49, 0.9);
+      --pill-bg: rgba(52, 25, 49, 0.92);
       --pill-border: rgba(244, 114, 182, 0.25);
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      -webkit-text-size-adjust: 100%;
+      text-size-adjust: 100%;
     }
 
     body {
       margin: 0;
       min-height: 100vh;
+      min-height: 100dvh;
       background: linear-gradient(165deg, var(--bg-top) 0%, var(--bg-mid) 52%, var(--bg-bot) 100%);
+      background-attachment: fixed;
       color: var(--text-main);
       font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
       overflow-x: hidden;
-      transition: background 0.3s ease, color 0.3s ease;
+      transition: background 0.25s ease, color 0.25s ease;
+    }
+
+    /* iPad / touch: без зума при фокусе на поле, без двойного тапа-зума, курсор на кликабельных */
+    button, a, [data-action], input, select, textarea {
+      touch-action: manipulation;
+    }
+    [data-action] {
+      cursor: pointer;
+    }
+    button {
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    @media (hover: none) and (pointer: coarse) {
+      input, select, textarea {
+        font-size: 16px !important;
+      }
     }
 
     .sakura-layer {
@@ -103,6 +93,7 @@
       border-radius: 100% 0 100% 18%;
       background: linear-gradient(135deg, #ffc2dc 0%, #ff8fc1 100%);
       opacity: 0.55;
+      will-change: transform;
       animation: petalFall linear infinite;
     }
 
@@ -138,31 +129,48 @@
     .btn-magenta {
       background: linear-gradient(135deg, #f43f8e 0%, #db2777 100%);
       color: #ffffff;
-      box-shadow: 0 6px 20px rgba(219, 39, 119, 0.34);
-      transition: transform 0.16s ease, box-shadow 0.2s ease, opacity 0.2s ease;
+      box-shadow: none !important;
+      filter: none !important;
+      transition: background 0.18s ease, opacity 0.18s ease;
     }
 
-    .btn-magenta:hover {
-      box-shadow: 0 8px 24px rgba(219, 39, 119, 0.46);
-      transform: translateY(-1px);
-    }
-
+    .btn-magenta:hover,
+    .btn-magenta:focus,
+    .btn-magenta:focus-visible,
     .btn-magenta:active {
-      transform: scale(0.98);
+      box-shadow: none !important;
+      filter: none !important;
+      transform: none !important;
+      outline: none !important;
     }
 
-    .tab-pill {
+    .tab-pill,
+    .tab-pill:hover,
+    .tab-pill:focus,
+    .tab-pill:focus-visible,
+    .tab-pill:active {
       background: var(--pill-bg);
       border: 1px solid var(--pill-border);
       color: var(--text-main);
-      transition: all 0.2s ease;
+      box-shadow: none !important;
+      filter: none !important;
+      transform: none !important;
+      outline: none !important;
+      transition: background 0.18s ease, color 0.18s ease, border-color 0.18s ease;
     }
 
-    .tab-pill.active {
+    .tab-pill.active,
+    .tab-pill.active:hover,
+    .tab-pill.active:focus,
+    .tab-pill.active:focus-visible,
+    .tab-pill.active:active {
       background: linear-gradient(135deg, #f43f8e 0%, #db2777 100%);
       color: #ffffff;
       border-color: transparent;
-      box-shadow: 0 6px 18px rgba(219, 39, 119, 0.32);
+      box-shadow: none !important;
+      filter: none !important;
+      transform: none !important;
+      outline: none !important;
     }
 
     .brand-title {
@@ -170,8 +178,8 @@
       font-weight: 400;
       letter-spacing: 0.01em;
       color: var(--text-main);
-      text-shadow: none;
-      filter: none;
+      text-shadow: none !important;
+      filter: none !important;
       line-height: 1.15;
     }
 
@@ -182,106 +190,211 @@
       -ms-overflow-style: none;
       scrollbar-width: none;
     }
+
+    .admin-inline-block input:not([type="checkbox"]),
+    .admin-inline-block select,
+    .admin-inline-block textarea {
+      display: block;
+      width: 100%;
+      min-width: 0;
+      max-width: 100%;
+    }
+
+    .admin-inline-block input[type="time"] {
+      width: 100%;
+      min-width: 0;
+      max-width: 100%;
+      text-align: center;
+      font-size: 12px;
+      padding-left: 8px;
+      padding-right: 8px;
+    }
   </style>
 </head>
-<body class="antialiased selection:bg-pink-300 selection:text-pink-950">
-  <div id="cornerDebug" role="status" aria-live="polite" style="display:none;position:fixed;right:8px;bottom:8px;z-index:100000;max-width:calc(100vw - 16px);padding:7px 10px;border-radius:10px;background:#241321;color:#fff;font:11px/1.4 Arial,sans-serif;box-shadow:0 2px 12px #0004;pointer-events:none;">
-    <span id="cornerDebugText">HTML загружен • запускаю JS…</span>
-  </div>
+<body>
   <div id="sakuraLayer" class="sakura-layer" aria-hidden="true"></div>
 
-  <div id="toast" class="fixed bottom-5 left-1/2 -translate-x-1/2 z-50 pointer-events-none opacity-0 translate-y-3 transition-all duration-200 px-4 py-2.5 rounded-full text-sm font-semibold text-white bg-pink-600 shadow-lg">
-    Сохранено
+  <div
+    id="toast"
+    class="fixed bottom-5 left-1/2 -translate-x-1/2 z-50 pointer-events-none opacity-0 transition-opacity duration-200 px-4 py-2 rounded-full text-xs sm:text-sm font-semibold text-white bg-pink-600"
+  ></div>
+
+  <!-- Модальное окно ввода пароля админки -->
+  <div
+    id="adminPasswordModal"
+    class="hidden fixed inset-0 z-50 flex items-center justify-center px-4 py-6 overflow-y-auto bg-black/45 backdrop-blur-sm"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="adminModalTitle"
+  >
+    <div id="adminModalCard" class="glass-card w-full max-w-xs rounded-3xl p-5 space-y-3 border border-pink-300/60 dark:border-pink-700/50">
+      <div class="flex items-center justify-between gap-2">
+        <h3 id="adminModalTitle" class="text-sm font-extrabold">👑 Вход в админку</h3>
+        <button
+          type="button"
+          data-action="close-admin-modal"
+          class="tab-pill shrink-0 whitespace-nowrap px-2.5 py-0.5 rounded-full text-xs font-bold cursor-pointer"
+          aria-label="Закрыть"
+        >
+          ✕
+        </button>
+      </div>
+      <p class="text-xs" style="color: var(--text-muted);">Введите код доступа для открытия панели администратора.</p>
+      <input
+        id="secretKeyInput"
+        type="password"
+        placeholder="Код"
+        class="w-full px-3.5 py-2 rounded-xl text-xs bg-white/95 dark:bg-white/10 border border-pink-300 dark:border-pink-700 focus:outline-none"
+      />
+      <p id="adminModalError" class="hidden text-xs font-semibold text-rose-600 dark:text-rose-400">Неверный код</p>
+      <div class="flex items-center justify-end gap-2.5 pt-1">
+        <button
+          type="button"
+          data-action="close-admin-modal"
+          class="tab-pill shrink-0 whitespace-nowrap px-3.5 py-1.5 rounded-full text-xs font-semibold cursor-pointer"
+        >
+          Отмена
+        </button>
+        <button
+          type="button"
+          data-action="verify-secret"
+          class="btn-magenta shrink-0 whitespace-nowrap px-4 py-1.5 rounded-full text-xs font-semibold cursor-pointer"
+        >
+          OK
+        </button>
+      </div>
+    </div>
   </div>
 
-  <div class="relative z-10 max-w-6xl mx-auto px-3.5 sm:px-6 pt-4 pb-14" style="padding-top:calc(1rem + var(--tg-safe-area-inset-top,0px) + var(--tg-content-safe-area-inset-top,0px));">
-    <!-- Шапка портала -->
-    <header class="glass-card rounded-3xl p-4 sm:p-6 mb-4">
-      <div class="flex flex-wrap items-center justify-between gap-3">
-        <div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold bg-pink-100/90 text-pink-700 dark:bg-pink-950/70 dark:text-pink-200 border border-pink-200/80 dark:border-pink-800/60">
-          <span>🌸</span>
-          <span>Сообщество и фарм-портал</span>
+  <!-- Модальное окно итогов розыгрыша (только для админа) -->
+  <div
+    id="giveawayResultsModal"
+    class="hidden fixed inset-0 z-50 flex items-center justify-center px-4 py-6 overflow-y-auto bg-black/50 backdrop-blur-sm"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="giveawayResultsTitle"
+  >
+    <div id="giveawayResultsCard" class="glass-card w-full max-w-md rounded-3xl p-5 sm:p-6 space-y-4 border border-pink-300/70 dark:border-pink-700/60">
+      <div class="flex items-center justify-between gap-2">
+        <div>
+          <span class="inline-block px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-pink-100 text-pink-700 dark:bg-pink-950/80 dark:text-pink-200 mb-1">
+            Только админу
+          </span>
+          <h3 id="giveawayResultsTitle" class="text-base sm:text-lg font-extrabold">🏆 Итоги розыгрыша</h3>
         </div>
+        <button
+          type="button"
+          data-action="close-results-modal"
+          class="tab-pill shrink-0 whitespace-nowrap px-2.5 py-1 rounded-full text-xs font-bold cursor-pointer"
+          aria-label="Закрыть"
+        >
+          ✕
+        </button>
+      </div>
 
-        <div class="flex flex-wrap items-center gap-2">
-          <a
-            href="https://t.me/Sakyra333_Corner"
-            target="_blank"
-            rel="noopener noreferrer"
-            class="btn-magenta inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-xs sm:text-sm font-semibold"
-          >
-            <span>📣</span>
-            <span>Открыть ТГК</span>
-          </a>
+      <div id="giveawayResultsBody" class="space-y-2 max-h-72 overflow-y-auto pr-1"></div>
 
-          <button
-            id="themeToggleBtn"
-            type="button"
-            onclick="toggleTheme()"
-            class="tab-pill inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-xs sm:text-sm font-semibold cursor-pointer"
-          >
-            <span id="themeIcon">☀️</span>
-            <span id="themeLabel">Ярко</span>
-          </button>
+      <div class="flex flex-wrap items-center justify-end gap-2.5 pt-1">
+        <button
+          type="button"
+          data-action="copy-winners-summary"
+          class="btn-magenta shrink-0 whitespace-nowrap px-4 py-1.5 rounded-full text-xs font-semibold cursor-pointer"
+        >
+          Копировать итоги 📋
+        </button>
+        <button
+          type="button"
+          data-action="close-results-modal"
+          class="tab-pill shrink-0 whitespace-nowrap px-4 py-1.5 rounded-full text-xs font-semibold cursor-pointer"
+        >
+          Закрыть
+        </button>
+      </div>
+    </div>
+  </div>
 
-          <button
-            type="button"
-            onclick="openAdminModal()"
-            class="tab-pill inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-xs sm:text-sm font-semibold cursor-pointer"
-          >
-            <span>🔒</span>
-            <span>Админка</span>
-          </button>
+  <div class="relative z-10 max-w-4xl mx-auto px-4 py-5 sm:py-7">
+    <header class="glass-card rounded-3xl p-4 sm:p-5 mb-4">
+      <div class="flex flex-wrap items-start justify-between gap-2">
+        <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-[11px] sm:text-xs font-semibold bg-pink-100/90 text-pink-700 dark:bg-pink-950/70 dark:text-pink-200">
+          <span>🌸</span>
+          <span>Уголок Сакуры • Портал</span>
+        </span>
 
-          <button
-            id="fullscreenBtn"
-            type="button"
-            onclick="toggleFullscreen()"
-            style="display:none"
-            class="tab-pill inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-xs sm:text-sm font-semibold cursor-pointer"
+        <div class="flex flex-col items-end gap-1.5 ml-auto">
+          <div class="flex flex-wrap items-center justify-end gap-2">
+            <a
+              href="https://t.me/Sakyra333_Corner"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="btn-magenta shrink-0 whitespace-nowrap inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-xs sm:text-sm font-semibold"
+            >
+              <span>📣</span>
+              <span>Открыть ТГК</span>
+            </a>
+
+            <button
+              id="themeToggleBtn"
+              type="button"
+              data-action="toggle-theme"
+              class="tab-pill shrink-0 whitespace-nowrap inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-xs sm:text-sm font-semibold cursor-pointer"
+            >
+              <span id="themeIcon">☀️</span>
+              <span id="themeLabel">Ярко</span>
+            </button>
+
+            <button
+              id="adminToggleBtn"
+              type="button"
+              data-action="toggle-admin"
+              class="tab-pill shrink-0 whitespace-nowrap inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-xs sm:text-sm font-semibold cursor-pointer"
+            >
+              <span>👑</span>
+              <span>Админка</span>
+            </button>
+          </div>
+
+          <div
+            id="mskClockBadge"
+            data-action="quick-unlock"
+            title="Время по МСК"
+            class="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-medium bg-white/75 dark:bg-white/5 border border-pink-200/60 dark:border-pink-800/40 cursor-pointer"
           >
-            <span>⛶</span>
-            <span id="fullscreenLabel">На весь экран</span>
-          </button>
+            <span class="w-2 h-2 rounded-full bg-emerald-400"></span>
+            <span>МСК: <strong id="mskClock" class="font-mono">--:--:--</strong></span>
+          </div>
         </div>
       </div>
 
-      <div class="mt-3 flex flex-col sm:flex-row sm:items-end justify-between gap-2">
-        <div>
-          <h1 class="brand-title text-2xl sm:text-[28px] select-all">
-            · ✧ 𝓢𝓪𝓴𝔂𝓻𝓪'𝓼 𝓒𝓸𝓻𝓷𝓮𝓻 ✧ ·
-          </h1>
-          <p class="text-xs sm:text-sm mt-1" style="color: var(--text-muted);">
-            Официальный хаб • Канал: <strong class="font-semibold" style="color: var(--text-main);">@Sakyra333_Corner</strong> • Инфо: <strong class="font-semibold" style="color: var(--text-main);">@Sakyra333_ok</strong> • ЛС: <strong class="font-semibold" style="color: var(--text-main);">@Sakyra333</strong>
-          </p>
-        </div>
-
-        <div class="inline-flex items-center gap-2 self-start sm:self-auto px-3 py-1 rounded-full text-xs font-medium bg-white/70 dark:bg-white/5 border border-pink-200/60 dark:border-pink-800/40">
-          <span class="w-2 h-2 rounded-full bg-emerald-400"></span>
-          <span>МСК: <strong id="mskClock" class="font-mono">--:--:--</strong></span>
-        </div>
+      <div class="mt-3">
+        <h1 class="brand-title text-[21px] sm:text-2xl select-all">
+          · ✧ 𝓢𝓪𝓴𝔂𝓻𝓪’𝓼 𝓒𝓸𝓻𝓷𝓮𝓻 ✧ ·
+        </h1>
+        <p class="text-xs sm:text-sm mt-1" style="color: var(--text-muted);">
+          <strong class="font-semibold" style="color: var(--text-main);">@Sakyra333_Corner</strong>
+        </p>
       </div>
     </header>
 
     <!-- 5 горизонтальных вкладок -->
-    <nav class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-1 mb-4" aria-label="Разделы портала">
-      <button type="button" data-tab="home" onclick="switchTab('home')" class="tab-pill active shrink-0 inline-flex items-center gap-1.5 px-4 py-2 rounded-full text-xs sm:text-sm font-semibold cursor-pointer">
+    <nav id="mainNav" class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-1 mb-4" aria-label="Разделы портала">
+      <button type="button" data-action="switch-tab" data-tab="home" class="tab-pill active shrink-0 whitespace-nowrap inline-flex items-center gap-1.5 px-4 py-2 rounded-full text-xs sm:text-sm font-semibold cursor-pointer">
         <span>🏠</span>
         <span>Главная</span>
       </button>
-      <button type="button" data-tab="giveaway" onclick="switchTab('giveaway')" class="tab-pill shrink-0 inline-flex items-center gap-1.5 px-4 py-2 rounded-full text-xs sm:text-sm font-semibold cursor-pointer">
+      <button type="button" data-action="switch-tab" data-tab="giveaway" class="tab-pill shrink-0 whitespace-nowrap inline-flex items-center gap-1.5 px-4 py-2 rounded-full text-xs sm:text-sm font-semibold cursor-pointer">
         <span>🎁</span>
         <span>Розыгрыш</span>
       </button>
-      <button type="button" data-tab="servers" onclick="switchTab('servers')" class="tab-pill shrink-0 inline-flex items-center gap-1.5 px-4 py-2 rounded-full text-xs sm:text-sm font-semibold cursor-pointer">
+      <button type="button" data-action="switch-tab" data-tab="servers" class="tab-pill shrink-0 whitespace-nowrap inline-flex items-center gap-1.5 px-4 py-2 rounded-full text-xs sm:text-sm font-semibold cursor-pointer">
         <span>🌸</span>
         <span>Фарм-сервер</span>
       </button>
-      <button type="button" data-tab="catalog" onclick="switchTab('catalog')" class="tab-pill shrink-0 inline-flex items-center gap-1.5 px-4 py-2 rounded-full text-xs sm:text-sm font-semibold cursor-pointer">
+      <button type="button" data-action="switch-tab" data-tab="catalog" class="tab-pill shrink-0 whitespace-nowrap inline-flex items-center gap-1.5 px-4 py-2 rounded-full text-xs sm:text-sm font-semibold cursor-pointer">
         <span>🎀</span>
         <span>Каталог</span>
       </button>
-      <button type="button" data-tab="help" onclick="switchTab('help')" class="tab-pill shrink-0 inline-flex items-center gap-1.5 px-4 py-2 rounded-full text-xs sm:text-sm font-semibold cursor-pointer">
+      <button type="button" data-action="switch-tab" data-tab="help" class="tab-pill shrink-0 whitespace-nowrap inline-flex items-center gap-1.5 px-4 py-2 rounded-full text-xs sm:text-sm font-semibold cursor-pointer">
         <span>❓</span>
         <span>Помощь</span>
       </button>
@@ -298,54 +411,129 @@
             </span>
             <h2 class="text-xl sm:text-2xl font-extrabold">Всё самое важное в одном месте</h2>
             <p class="text-xs sm:text-sm mt-1" style="color: var(--text-muted);">
-              Следите за розыгрышами, расписанием фарм-серверов по МСК и предложениями в канале <strong style="color: var(--text-main);">@Sakyra333_Corner</strong>. Оценку валют смотрим по <strong style="color: var(--text-main);">Elvebredd</strong>.
+              Следите за розыгрышами, расписанием фарм-серверов по МСК и предложениями в канале <strong style="color: var(--text-main);">@Sakyra333_Corner</strong>. Оценку валют смотрим по <strong style="color: var(--text-main);">amvgg</strong>.
             </p>
           </div>
 
-          <button type="button" onclick="switchTab('servers')" class="btn-magenta inline-flex items-center gap-1.5 px-4 py-2.5 rounded-full text-xs sm:text-sm font-semibold cursor-pointer">
-            <span>🌸</span>
-            <span>К фарм-серверам</span>
-          </button>
+          <div class="flex flex-wrap items-center gap-2">
+            <button
+              id="goServersBtn"
+              type="button"
+              data-action="switch-tab"
+              data-tab="servers"
+              class="btn-magenta shrink-0 whitespace-nowrap inline-flex items-center gap-1.5 px-4 py-2.5 rounded-full text-xs sm:text-sm font-semibold cursor-pointer"
+            >
+              <span>🌸</span>
+              <span>К фарм-серверам</span>
+            </button>
+          </div>
         </div>
 
-        <div class="grid grid-cols-1 md:grid-cols-3 gap-3.5 mt-4">
-          <div onclick="switchTab('servers')" class="cursor-pointer rounded-2xl p-4 bg-pink-50/75 dark:bg-white/5 border border-pink-200/70 dark:border-pink-800/40 hover:border-pink-400/60 transition">
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-3.5 mt-2">
+          <div data-action="switch-tab" data-goto-tab="servers" class="cursor-pointer rounded-2xl p-4 bg-pink-50/75 dark:bg-white/5 border border-pink-200/70 dark:border-pink-800/40">
             <div class="flex items-center justify-between gap-2 mb-2">
               <span class="text-[11px] font-bold uppercase tracking-wider text-pink-600 dark:text-pink-300">🌸 Фарм-сервер</span>
               <span id="homeServerBadge" class="px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-white dark:bg-pink-950/70 text-pink-700 dark:text-pink-200">Ожидание</span>
             </div>
             <div id="homeServerTitle" class="text-base font-bold">Сервер #1 • 0 / 30</div>
-            <p id="homeServerSub" class="text-xs mt-1" style="color: var(--text-muted);">Ссылка открывается за 10 мин до начала по МСК</p>
+            <p id="homeServerSub" class="text-xs mt-1" style="color: var(--text-muted);">10:00–12:00 МСК • Ссылка за 10 мин до начала</p>
           </div>
 
-          <div onclick="switchTab('giveaway')" class="cursor-pointer rounded-2xl p-4 bg-pink-50/75 dark:bg-white/5 border border-pink-200/70 dark:border-pink-800/40 hover:border-pink-400/60 transition">
+          <div data-action="switch-tab" data-goto-tab="giveaway" class="cursor-pointer rounded-2xl p-4 bg-pink-50/75 dark:bg-white/5 border border-pink-200/70 dark:border-pink-800/40">
             <div class="flex items-center justify-between gap-2 mb-2">
               <span class="text-[11px] font-bold uppercase tracking-wider text-pink-600 dark:text-pink-300">🎁 Розыгрыш</span>
               <span id="homeGiveawayBadge" class="px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-pink-600 text-white">Активно</span>
             </div>
             <div id="homeGiveawayTitle" class="text-base font-bold line-clamp-1">Розыгрыш питомцев и зелий 🌸</div>
-            <p id="homeGiveawaySub" class="text-xs mt-1" style="color: var(--text-muted);">Подробности и запись — в разделе «Розыгрыш»</p>
+            <p id="homeGiveawaySub" class="text-xs mt-1" style="color: var(--text-muted);">Приз: Питомцы и зелья • Участников: 0</p>
           </div>
 
-          <div onclick="switchTab('catalog')" class="cursor-pointer rounded-2xl p-4 bg-pink-50/75 dark:bg-white/5 border border-pink-200/70 dark:border-pink-800/40 hover:border-pink-400/60 transition">
+          <div data-action="switch-tab" data-goto-tab="catalog" class="cursor-pointer rounded-2xl p-4 bg-pink-50/75 dark:bg-white/5 border border-pink-200/70 dark:border-pink-800/40">
             <div class="flex items-center justify-between gap-2 mb-2">
               <span class="text-[11px] font-bold uppercase tracking-wider text-pink-600 dark:text-pink-300">🎀 Каталог</span>
-              <span id="homeCatalogCount" class="px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-white dark:bg-pink-950/70 text-pink-700 dark:text-pink-200">0 позиций</span>
+              <span id="homeCatalogCount" class="px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-white dark:bg-pink-950/70 text-pink-700 dark:text-pink-200">4 позиции</span>
             </div>
-            <div class="text-base font-bold">Сделки и постройки • @Sakyra333</div>
-            <p class="text-xs mt-1" style="color: var(--text-muted);">Питомцы, разные зелья, дома и скуп робуксов</p>
+            <div class="text-base font-bold">Позиции и постройки • amvgg</div>
+            <p class="text-xs mt-1" style="color: var(--text-muted);">Питомцы, зелья, дома и робуксы • Сделки в ЛС канала</p>
           </div>
         </div>
       </div>
 
       <div class="glass-card rounded-3xl p-5 sm:p-6">
-        <div class="flex items-center gap-2 font-bold text-base sm:text-lg mb-2">
-          <span>⚠️</span>
-          <span>Безопасность и правила сделок</span>
+        <div class="flex items-center gap-2 font-bold text-base sm:text-lg mb-3">
+          <span>💌</span>
+          <span>Контакты</span>
         </div>
-        <p class="text-xs sm:text-sm leading-relaxed" style="color: var(--text-muted);">
-          Все официальные анонсы выходят в <strong style="color: var(--text-main);">@Sakyra333_Corner</strong>, информационные посты — в <strong style="color: var(--text-main);">@Sakyra333_ok</strong>, личные сообщения — <strong style="color: var(--text-main);">@Sakyra333</strong>, ник в Roblox — <strong style="color: var(--text-main);">Sakyra333_ok</strong>. Харды в трейд и скупку не принимаются, старые яйца не ищем; ориентир по ценностям — Elvebredd.
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 text-xs sm:text-sm">
+          <a
+            href="https://t.me/Sakyra333_Corner"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="flex items-center justify-between px-3.5 py-2.5 rounded-2xl bg-pink-50/80 dark:bg-white/5 border border-pink-200/70 dark:border-pink-800/40"
+          >
+            <span style="color: var(--text-muted);">Основной канал</span>
+            <strong class="font-bold text-pink-600 dark:text-pink-300">@Sakyra333_Corner</strong>
+          </a>
+
+          <a
+            href="https://t.me/Sakyra333_ok"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="flex items-center justify-between px-3.5 py-2.5 rounded-2xl bg-pink-50/80 dark:bg-white/5 border border-pink-200/70 dark:border-pink-800/40"
+          >
+            <span style="color: var(--text-muted);">Инфо-канал</span>
+            <strong class="font-bold text-pink-600 dark:text-pink-300">@Sakyra333_ok</strong>
+          </a>
+
+          <a
+            href="https://t.me/Sakyra333_corner?direct"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="flex items-center justify-between px-3.5 py-2.5 rounded-2xl bg-pink-50/80 dark:bg-white/5 border border-pink-200/70 dark:border-pink-800/40"
+          >
+            <span style="color: var(--text-muted);">ЛС канала (покупки и сделки)</span>
+            <strong class="font-bold text-pink-600 dark:text-pink-300">@Sakyra333_corner</strong>
+          </a>
+
+          <button
+            id="copyRobloxNickBtn"
+            type="button"
+            data-action="copy-roblox"
+            class="flex items-center justify-between px-3.5 py-2.5 rounded-2xl bg-pink-50/80 dark:bg-white/5 border border-pink-200/70 dark:border-pink-800/40 cursor-pointer text-left"
+          >
+            <span style="color: var(--text-muted);">Ник в Roblox</span>
+            <strong class="font-bold">Sakyra333_ok 📋</strong>
+          </button>
+        </div>
+      </div>
+
+      <div class="admin-inline-block hidden glass-card rounded-3xl p-5 sm:p-6 border-2 border-pink-400/50 space-y-3">
+        <div class="flex items-center justify-between gap-2">
+          <h3 class="text-base font-extrabold">👑 Админка • Облачная база</h3>
+          <span id="cloudStatusLabel" class="text-xs font-semibold text-pink-600 dark:text-pink-300">Локально</span>
+        </div>
+        <p class="text-xs" style="color: var(--text-muted);">
+          URL базы Firebase RTDB вида <code class="px-1 rounded bg-white/70 dark:bg-black/30">https://xxx-default-rtdb.firebaseio.com</code>
         </p>
+        <input
+          id="firebaseUrlInput"
+          type="url"
+          placeholder="https://your-project-default-rtdb.firebaseio.com"
+          class="w-full px-3.5 py-2 rounded-xl text-xs bg-white dark:bg-white/10 border border-pink-200 dark:border-pink-800/60"
+        />
+        <div class="flex flex-wrap items-center justify-between gap-2.5">
+          <div class="flex flex-wrap gap-2.5">
+            <button id="saveFirebaseBtn" type="button" data-action="save-firebase" class="btn-magenta shrink-0 whitespace-nowrap px-3.5 py-1.5 rounded-full text-xs font-semibold cursor-pointer">
+              Сохранить и отправить
+            </button>
+            <button id="pullFirebaseBtn" type="button" data-action="pull-firebase" class="tab-pill shrink-0 whitespace-nowrap px-3.5 py-1.5 rounded-full text-xs font-semibold cursor-pointer">
+              Загрузить из облака
+            </button>
+          </div>
+          <button type="button" data-action="lock-admin" class="lock-admin-btn tab-pill shrink-0 whitespace-nowrap px-3.5 py-1.5 rounded-full text-xs font-semibold cursor-pointer">
+            Скрыть 👑 Админка
+          </button>
+        </div>
       </div>
     </section>
 
@@ -364,7 +552,7 @@
 
         <h2 id="giveawayTitle" class="text-xl sm:text-2xl font-extrabold">Розыгрыш питомцев и зелий 🌸</h2>
         <p id="giveawayDesc" class="text-sm mt-2 leading-relaxed" style="color: var(--text-muted);">
-          Участвуйте в розыгрыше от · ✧ 𝓢𝓪𝓴𝔂𝓻𝓪'𝓼 𝓒𝓸𝓻𝓷𝓮𝓻 ✧ ·! Оставьте свой ник в Roblox и Telegram (@username), чтобы попасть в список участников.
+          Участвуйте в розыгрыше от · ✧ 𝓢𝓪𝓴𝔂𝓻𝓪’𝓼 𝓒𝓸𝓻𝓷𝓮𝓻 ✧ ·! Оставьте свой ник в Roblox и Telegram (@username), чтобы попасть в список участников.
         </p>
 
         <div class="grid grid-cols-2 sm:grid-cols-3 gap-3 my-4">
@@ -382,7 +570,7 @@
           </div>
         </div>
 
-        <form id="giveawayForm" onsubmit="submitGiveawayEntry(event)" class="space-y-3 mt-4">
+        <form id="giveawayForm" class="space-y-3 mt-4">
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
             <div>
               <label class="block text-xs font-semibold mb-1">Ник в Roblox</label>
@@ -390,7 +578,9 @@
                 id="entryRoblox"
                 type="text"
                 required
-                placeholder="Например: Sakyra333_ok"
+                autocapitalize="none"
+                autocorrect="off"
+                placeholder="username"
                 class="w-full px-3.5 py-2.5 rounded-2xl text-sm bg-white dark:bg-white/10 border border-pink-200 dark:border-pink-800/60 focus:outline-none focus:border-pink-500"
               />
             </div>
@@ -400,15 +590,124 @@
                 id="entryTg"
                 type="text"
                 required
+                autocapitalize="none"
+                autocorrect="off"
                 placeholder="@username"
                 class="w-full px-3.5 py-2.5 rounded-2xl text-sm bg-white dark:bg-white/10 border border-pink-200 dark:border-pink-800/60 focus:outline-none focus:border-pink-500"
               />
             </div>
           </div>
-          <button type="submit" class="btn-magenta w-full sm:w-auto px-6 py-2.5 rounded-full text-sm font-semibold cursor-pointer">
+          <button type="submit" class="btn-magenta shrink-0 whitespace-nowrap w-full sm:w-auto px-6 py-2.5 rounded-full text-sm font-semibold cursor-pointer">
             ✨ Участвовать в розыгрыше
           </button>
         </form>
+      </div>
+
+      <div class="admin-inline-block hidden glass-card rounded-3xl p-5 sm:p-6 border-2 border-pink-400/50 space-y-4">
+        <div class="flex items-center justify-between">
+          <h3 class="text-base font-extrabold">👑 Админка • Розыгрыш</h3>
+          <label class="inline-flex items-center gap-1.5 text-xs font-semibold cursor-pointer">
+            <input id="admGwActive" type="checkbox" class="rounded accent-pink-600" />
+            <span>Активен</span>
+          </label>
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
+          <input id="admGwTitle" type="text" placeholder="Название розыгрыша" class="sm:col-span-2 px-3 py-2 rounded-xl text-xs bg-white dark:bg-white/10 border border-pink-200 dark:border-pink-800/60" />
+          <div>
+            <label for="admGwParticipantsCount" class="block text-[11px] font-semibold mb-1" style="color: var(--text-muted);">Количество участников</label>
+            <input id="admGwParticipantsCount" type="number" min="0" placeholder="0" class="w-full px-3 py-1.5 rounded-xl text-xs bg-white dark:bg-white/10 border border-pink-200 dark:border-pink-800/60" />
+          </div>
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+          <input id="admGwPrize" type="text" placeholder="Приз" class="px-3 py-2 rounded-xl text-xs bg-white dark:bg-white/10 border border-pink-200 dark:border-pink-800/60" />
+          <input id="admGwEnds" type="text" placeholder="Дата / итоги" class="px-3 py-2 rounded-xl text-xs bg-white dark:bg-white/10 border border-pink-200 dark:border-pink-800/60" />
+        </div>
+        <textarea id="admGwDesc" rows="2" placeholder="Описание розыгрыша" class="w-full px-3 py-2 rounded-xl text-xs bg-white dark:bg-white/10 border border-pink-200 dark:border-pink-800/60"></textarea>
+
+        <!-- Блок выбора победителей и мест (только админу) -->
+        <div class="rounded-2xl p-3.5 bg-pink-50/80 dark:bg-white/5 border border-pink-200/70 dark:border-pink-800/40 space-y-3">
+          <div class="flex flex-wrap items-center justify-between gap-2.5">
+            <div>
+              <h4 class="text-xs sm:text-sm font-extrabold">🏆 Победители и места (только админу)</h4>
+              <p class="text-[11px] mt-0.5" style="color: var(--text-muted);">
+                Выберите число мест (1–10) и способ выбора («Рандом» или «Вручную») для каждого места.
+              </p>
+            </div>
+            <div class="flex flex-wrap items-center gap-2">
+              <label for="admWinnersCount" class="text-[11px] font-semibold" style="color: var(--text-muted);">Мест:</label>
+              <select id="admWinnersCount" class="px-2.5 py-1.5 rounded-xl text-xs font-bold bg-white dark:bg-white/10 border border-pink-200 dark:border-pink-800/60">
+                <option value="1">1 место</option>
+                <option value="2">2 места</option>
+                <option value="3" selected>3 места</option>
+                <option value="4">4 места</option>
+                <option value="5">5 мест</option>
+                <option value="6">6 мест</option>
+                <option value="7">7 мест</option>
+                <option value="8">8 мест</option>
+                <option value="9">9 мест</option>
+                <option value="10">10 мест</option>
+              </select>
+              <button type="button" data-action="set-all-winners-mode" data-mode="random" class="tab-pill shrink-0 whitespace-nowrap px-3 py-1 rounded-full text-[11px] font-semibold cursor-pointer">
+                Все: Рандом 🎲
+              </button>
+              <button type="button" data-action="set-all-winners-mode" data-mode="manual" class="tab-pill shrink-0 whitespace-nowrap px-3 py-1 rounded-full text-[11px] font-semibold cursor-pointer">
+                Все: Вручную ✍️
+              </button>
+            </div>
+          </div>
+
+          <div id="admWinnersRows" class="space-y-2"></div>
+
+          <div class="flex flex-wrap items-center gap-2.5 pt-1">
+            <button type="button" data-action="roll-random-winners" class="tab-pill shrink-0 whitespace-nowrap px-3.5 py-1.5 rounded-full text-xs font-semibold cursor-pointer">
+              🎲 Выбрать рандомно
+            </button>
+            <button type="button" data-action="save-winners" class="btn-magenta shrink-0 whitespace-nowrap px-4 py-1.5 rounded-full text-xs font-semibold cursor-pointer">
+              Сохранить победителей
+            </button>
+            <button type="button" data-action="open-results-modal" class="tab-pill shrink-0 whitespace-nowrap px-3.5 py-1.5 rounded-full text-xs font-semibold cursor-pointer">
+              👁 Показать итоги
+            </button>
+            <button type="button" data-action="reset-winners" class="tab-pill shrink-0 whitespace-nowrap px-3.5 py-1.5 rounded-full text-xs font-semibold cursor-pointer">
+              Сбросить
+            </button>
+          </div>
+        </div>
+
+        <div class="rounded-2xl p-3.5 bg-pink-50/75 dark:bg-white/5 border border-pink-200/70 dark:border-pink-800/40 space-y-2.5">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <h4 class="text-xs sm:text-sm font-extrabold">Список участников розыгрыша (только админу)</h4>
+            <div class="flex flex-wrap items-center gap-2">
+              <button type="button" data-action="sort-giveaway" data-sort="newest" class="gw-sort-btn tab-pill active shrink-0 whitespace-nowrap px-3 py-1 rounded-full text-[11px] font-semibold cursor-pointer">
+                Сначала новые
+              </button>
+              <button type="button" data-action="sort-giveaway" data-sort="oldest" class="gw-sort-btn tab-pill shrink-0 whitespace-nowrap px-3 py-1 rounded-full text-[11px] font-semibold cursor-pointer">
+                Сначала старые
+              </button>
+              <button type="button" data-action="copy-giveaway-list" class="tab-pill shrink-0 whitespace-nowrap px-3 py-1 rounded-full text-[11px] font-semibold cursor-pointer">
+                Копировать список 📋
+              </button>
+            </div>
+          </div>
+          <div id="admGiveawayEntriesList" class="space-y-1.5 max-h-56 overflow-y-auto"></div>
+        </div>
+
+        <div class="flex flex-wrap items-center justify-between gap-2.5 pt-1">
+          <div class="flex flex-wrap gap-2.5">
+            <button id="saveGiveawayBtn" type="button" data-action="save-giveaway" class="btn-magenta shrink-0 whitespace-nowrap px-4 py-1.5 rounded-full text-xs font-semibold cursor-pointer">
+              Сохранить розыгрыш
+            </button>
+            <button id="finishGiveawayBtn" type="button" data-action="finish-giveaway" class="btn-magenta shrink-0 whitespace-nowrap px-4 py-1.5 rounded-full text-xs font-semibold cursor-pointer">
+              🏁 Завершить розыгрыш
+            </button>
+            <button id="clearEntriesBtn" type="button" data-action="clear-entries" class="tab-pill shrink-0 whitespace-nowrap px-3.5 py-1.5 rounded-full text-xs font-semibold cursor-pointer">
+              Очистить заявки (<span id="admEntriesBadge">0</span>)
+            </button>
+          </div>
+          <button type="button" data-action="lock-admin" class="lock-admin-btn tab-pill shrink-0 whitespace-nowrap px-3.5 py-1.5 rounded-full text-xs font-semibold cursor-pointer">
+            Скрыть 👑 Админка
+          </button>
+        </div>
       </div>
     </section>
 
@@ -419,13 +718,113 @@
           <div>
             <h2 class="text-xl sm:text-2xl font-extrabold">Фарм-серверы по МСК</h2>
             <p class="text-xs sm:text-sm mt-0.5" style="color: var(--text-muted);">
-              Лимит каждого сервера — 30 мест. Ссылка на приватный сервер открывается автоматически за 10 минут до старта по московскому времени.
+              Лимит каждого сервера — 30 мест. Ссылка открывается за 10 минут до начала и действует до конца интервала по МСК.
             </p>
           </div>
           <div id="serverSelector" class="flex items-center gap-1.5 overflow-x-auto no-scrollbar py-1"></div>
         </div>
 
         <div id="activeServerCard" class="rounded-2xl p-4 sm:p-5 bg-pink-50/80 dark:bg-white/5 border border-pink-200/80 dark:border-pink-800/50 mt-3"></div>
+      </div>
+
+      <div class="admin-inline-block hidden glass-card rounded-3xl p-5 sm:p-6 border-2 border-pink-400/50 space-y-4">
+        <div class="rounded-2xl p-3.5 bg-pink-50/80 dark:bg-white/5 border border-pink-200/70 dark:border-pink-800/40">
+          <div class="flex flex-wrap items-center justify-between gap-2.5">
+            <div>
+              <h4 class="text-xs sm:text-sm font-extrabold">Количество открытий сервера (мин. 0, макс. 10)</h4>
+              <p class="text-[11px] mt-0.5" style="color: var(--text-muted);">
+                Включает открытия с #1 по выбранное число (от 0 до 10; 0 — все закрыты).
+              </p>
+            </div>
+            <div class="flex flex-wrap items-center gap-2">
+              <button id="openingsMinusBtn" type="button" data-action="openings-minus" class="tab-pill shrink-0 whitespace-nowrap w-8 h-8 rounded-full text-sm font-bold cursor-pointer">−</button>
+              <input
+                id="admOpeningsCount"
+                type="number"
+                min="0"
+                max="10"
+                value="4"
+                class="!w-14 text-center px-2 py-1.5 rounded-xl text-xs font-extrabold bg-white dark:bg-white/10 border border-pink-200 dark:border-pink-800/60"
+              />
+              <button id="openingsPlusBtn" type="button" data-action="openings-plus" class="tab-pill shrink-0 whitespace-nowrap w-8 h-8 rounded-full text-sm font-bold cursor-pointer">+</button>
+              <button id="applyOpeningsBtn" type="button" data-action="apply-openings" class="btn-magenta shrink-0 whitespace-nowrap px-3.5 py-1.5 rounded-full text-xs font-semibold cursor-pointer">
+                Применить
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <div class="flex flex-wrap items-center justify-between gap-2.5">
+          <h3 class="text-base font-extrabold">👑 Админка • Настройка слота (#1–#10, по МСК)</h3>
+          <select id="admServerSelect" class="!w-auto max-w-full px-3 py-1.5 rounded-xl text-xs font-semibold bg-white dark:bg-white/10 border border-pink-200 dark:border-pink-800/60"></select>
+        </div>
+
+        <div id="admServerQuickButtons" class="flex flex-wrap items-center gap-2"></div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 items-end">
+          <div class="min-w-0 w-full">
+            <label for="admSrvTitle" class="block text-[11px] font-semibold mb-1" style="color: var(--text-muted);">Название / тематика</label>
+            <input id="admSrvTitle" type="text" placeholder="Название сервера" class="w-full min-w-0 px-3 py-1.5 rounded-xl text-xs bg-white dark:bg-white/10 border border-pink-200 dark:border-pink-800/60" />
+          </div>
+          <div class="min-w-0 w-full">
+            <label for="admSrvStart" class="block text-[11px] font-semibold mb-1" style="color: var(--text-muted);">Начало по МСК</label>
+            <input id="admSrvStart" type="time" class="w-full min-w-0 px-2.5 py-1.5 rounded-xl text-xs bg-white dark:bg-white/10 border border-pink-200 dark:border-pink-800/60" />
+          </div>
+          <div class="min-w-0 w-full">
+            <label for="admSrvEnd" class="block text-[11px] font-semibold mb-1" style="color: var(--text-muted);">До скольки по МСК</label>
+            <input id="admSrvEnd" type="time" class="w-full min-w-0 px-2.5 py-1.5 rounded-xl text-xs bg-white dark:bg-white/10 border border-pink-200 dark:border-pink-800/60" />
+          </div>
+          <div class="min-w-0 w-full">
+            <label for="admSrvSlots" class="block text-[11px] font-semibold mb-1" style="color: var(--text-muted);">Занято мест (0–30)</label>
+            <input id="admSrvSlots" type="number" min="0" max="30" placeholder="0–30" class="w-full min-w-0 px-3 py-1.5 rounded-xl text-xs bg-white dark:bg-white/10 border border-pink-200 dark:border-pink-800/60" />
+          </div>
+        </div>
+
+        <div class="min-w-0 w-full">
+          <label for="admSrvLink" class="block text-[11px] font-semibold mb-1" style="color: var(--text-muted);">Ссылка на приватный сервер Roblox</label>
+          <input id="admSrvLink" type="url" placeholder="Ссылка на приватный сервер Roblox" class="w-full min-w-0 px-3.5 py-2 rounded-xl text-xs bg-white dark:bg-white/10 border border-pink-200 dark:border-pink-800/60" />
+        </div>
+
+        <div class="min-w-0 w-full">
+          <label for="admSrvNote" class="block text-[11px] font-semibold mb-1" style="color: var(--text-muted);">Описание сервера</label>
+          <textarea id="admSrvNote" rows="2" placeholder="Описание к открытию сервера" class="w-full min-w-0 px-3.5 py-2 rounded-xl text-xs bg-white dark:bg-white/10 border border-pink-200 dark:border-pink-800/60"></textarea>
+        </div>
+
+        <div class="rounded-2xl p-3.5 bg-pink-50/75 dark:bg-white/5 border border-pink-200/70 dark:border-pink-800/40 space-y-2.5">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <h4 id="admServerRequestsHeading" class="text-xs sm:text-sm font-extrabold">Заявки на Сервер #1 (только админу)</h4>
+            <div class="flex flex-wrap items-center gap-2">
+              <button type="button" data-action="sort-server-reqs" data-sort="newest" class="srv-sort-btn tab-pill active shrink-0 whitespace-nowrap px-3 py-1 rounded-full text-[11px] font-semibold cursor-pointer">
+                Сначала новые
+              </button>
+              <button type="button" data-action="sort-server-reqs" data-sort="oldest" class="srv-sort-btn tab-pill shrink-0 whitespace-nowrap px-3 py-1 rounded-full text-[11px] font-semibold cursor-pointer">
+                Сначала старые
+              </button>
+              <button type="button" data-action="copy-server-reqs" class="tab-pill shrink-0 whitespace-nowrap px-3 py-1 rounded-full text-[11px] font-semibold cursor-pointer">
+                Копировать список 📋
+              </button>
+              <button type="button" data-action="clear-server-reqs" class="tab-pill shrink-0 whitespace-nowrap px-3 py-1 rounded-full text-[11px] font-semibold cursor-pointer">
+                Очистить заявки сервера
+              </button>
+            </div>
+          </div>
+          <div id="admServerRequestsList" class="space-y-1.5 max-h-56 overflow-y-auto"></div>
+        </div>
+
+        <div class="flex flex-wrap items-center justify-between gap-2.5 pt-1">
+          <div class="flex flex-wrap items-center gap-3">
+            <label class="inline-flex items-center gap-1.5 text-xs font-semibold cursor-pointer shrink-0 whitespace-nowrap">
+              <input id="admSrvEnabled" type="checkbox" class="rounded accent-pink-600" />
+              <span>Открытие активно</span>
+            </label>
+            <button id="saveServerBtn" type="button" data-action="save-server" class="btn-magenta shrink-0 whitespace-nowrap px-4 py-1.5 rounded-full text-xs font-semibold cursor-pointer">
+              Сохранить сервер
+            </button>
+          </div>
+          <button type="button" data-action="lock-admin" class="lock-admin-btn tab-pill shrink-0 whitespace-nowrap px-3.5 py-1.5 rounded-full text-xs font-semibold cursor-pointer">
+            Скрыть 👑 Админка
+          </button>
+        </div>
       </div>
     </section>
 
@@ -436,20 +835,43 @@
           <div>
             <h2 class="text-xl sm:text-2xl font-extrabold">Каталог и предложения</h2>
             <p class="text-xs sm:text-sm mt-0.5" style="color: var(--text-muted);">
-              Питомцы, зелья, дома и скуп робуксов • Сверка ценностей по Elvebredd
+              Питомцы, зелья, дома и робуксы • Оценка по amvgg • Сделки в ЛС канала
             </p>
           </div>
 
-          <div id="catalogFilters" class="flex flex-wrap items-center gap-1.5">
-            <button type="button" data-cat="all" onclick="setCatalogFilter('all')" class="cat-btn tab-pill active px-3.5 py-1.5 rounded-full text-xs font-semibold cursor-pointer">Все</button>
-            <button type="button" data-cat="pets" onclick="setCatalogFilter('pets')" class="cat-btn tab-pill px-3.5 py-1.5 rounded-full text-xs font-semibold cursor-pointer">Питомцы</button>
-            <button type="button" data-cat="potions" onclick="setCatalogFilter('potions')" class="cat-btn tab-pill px-3.5 py-1.5 rounded-full text-xs font-semibold cursor-pointer">Зелья</button>
-            <button type="button" data-cat="houses" onclick="setCatalogFilter('houses')" class="cat-btn tab-pill px-3.5 py-1.5 rounded-full text-xs font-semibold cursor-pointer">Дома</button>
-            <button type="button" data-cat="robux" onclick="setCatalogFilter('robux')" class="cat-btn tab-pill px-3.5 py-1.5 rounded-full text-xs font-semibold cursor-pointer">Робуксы</button>
+          <div id="catalogFilters" class="flex flex-wrap items-center gap-2">
+            <button type="button" data-action="filter-catalog" data-cat="all" class="cat-btn tab-pill active shrink-0 whitespace-nowrap px-3.5 py-1.5 rounded-full text-xs font-semibold cursor-pointer">Все</button>
+            <button type="button" data-action="filter-catalog" data-cat="pets" class="cat-btn tab-pill shrink-0 whitespace-nowrap px-3.5 py-1.5 rounded-full text-xs font-semibold cursor-pointer">Питомцы</button>
+            <button type="button" data-action="filter-catalog" data-cat="potions" class="cat-btn tab-pill shrink-0 whitespace-nowrap px-3.5 py-1.5 rounded-full text-xs font-semibold cursor-pointer">Зелья</button>
+            <button type="button" data-action="filter-catalog" data-cat="houses" class="cat-btn tab-pill shrink-0 whitespace-nowrap px-3.5 py-1.5 rounded-full text-xs font-semibold cursor-pointer">Дома</button>
+            <button type="button" data-action="filter-catalog" data-cat="robux" class="cat-btn tab-pill shrink-0 whitespace-nowrap px-3.5 py-1.5 rounded-full text-xs font-semibold cursor-pointer">Робуксы</button>
           </div>
         </div>
 
         <div id="catalogGrid" class="grid grid-cols-1 sm:grid-cols-2 gap-3.5"></div>
+      </div>
+
+      <div class="admin-inline-block hidden glass-card rounded-3xl p-5 sm:p-6 border-2 border-pink-400/50 space-y-3">
+        <h3 class="text-base font-extrabold">👑 Админка • Добавить позицию в каталог</h3>
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
+          <input id="admItemName" type="text" placeholder="Название" class="px-3 py-2 rounded-xl text-xs bg-white dark:bg-white/10 border border-pink-200 dark:border-pink-800/60" />
+          <select id="admItemCat" class="px-3 py-2 rounded-xl text-xs bg-white dark:bg-white/10 border border-pink-200 dark:border-pink-800/60">
+            <option value="pets">Питомцы</option>
+            <option value="potions">Зелья</option>
+            <option value="houses">Дома</option>
+            <option value="robux">Робуксы</option>
+          </select>
+          <input id="admItemPrice" type="text" placeholder="Цена / условие (amvgg)" class="px-3 py-2 rounded-xl text-xs bg-white dark:bg-white/10 border border-pink-200 dark:border-pink-800/60" />
+        </div>
+        <input id="admItemDesc" type="text" placeholder="Краткое описание" class="w-full px-3 py-2 rounded-xl text-xs bg-white dark:bg-white/10 border border-pink-200 dark:border-pink-800/60" />
+        <div class="flex flex-wrap items-center justify-between gap-2.5">
+          <button id="addCatalogBtn" type="button" data-action="add-catalog" class="btn-magenta shrink-0 whitespace-nowrap px-4 py-1.5 rounded-full text-xs font-semibold cursor-pointer">
+            + Добавить в каталог
+          </button>
+          <button type="button" data-action="lock-admin" class="lock-admin-btn tab-pill shrink-0 whitespace-nowrap px-3.5 py-1.5 rounded-full text-xs font-semibold cursor-pointer">
+            Скрыть 👑 Админка
+          </button>
+        </div>
       </div>
     </section>
 
@@ -459,734 +881,1240 @@
         <h2 class="text-xl sm:text-2xl font-extrabold mb-3">Частые вопросы (FAQ)</h2>
         <div id="faqList" class="space-y-2.5"></div>
       </div>
-    </section>
-  </div>
 
-  <!-- Модальное окно админки -->
-  <div id="adminModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/60 backdrop-blur-xs">
-    <div class="glass-card rounded-3xl w-full max-w-2xl max-h-[88vh] overflow-y-auto p-5 sm:p-6 relative">
-      <div class="flex items-center justify-between gap-2 pb-3 border-b border-pink-200/60 dark:border-pink-800/50">
-        <h3 class="text-lg font-extrabold">🔒 Панель управления</h3>
-        <button type="button" onclick="closeAdminModal()" class="px-3 py-1 rounded-full text-xs font-semibold bg-pink-100 dark:bg-pink-900/60 cursor-pointer">
-          Закрыть ✕
-        </button>
-      </div>
-
-      <!-- Вход по паролю -->
-      <div id="adminLoginBox" class="py-6 space-y-3">
-        <p class="text-sm" style="color: var(--text-muted);">Введите пароль администратора для редактирования серверов, розыгрыша, каталога и FAQ.</p>
-        <input
-          id="adminPasswordInput"
-          type="password"
-          placeholder="Пароль администратора"
-          onkeydown="if(event.key==='Enter') unlockAdmin()"
-          class="w-full px-4 py-2.5 rounded-2xl text-sm bg-white dark:bg-white/10 border border-pink-200 dark:border-pink-800/60 focus:outline-none focus:border-pink-500"
-        />
-        <button type="button" onclick="unlockAdmin()" class="btn-magenta px-5 py-2.5 rounded-full text-sm font-semibold cursor-pointer">
-          Войти
-        </button>
-      </div>
-
-      <!-- Рабочая панель админа -->
-      <div id="adminPanelBox" class="hidden pt-4 space-y-6">
-        <!-- Синхронизация Firebase RTDB -->
-        <div class="rounded-2xl p-4 bg-pink-50/75 dark:bg-white/5 border border-pink-200/70 dark:border-pink-800/40 space-y-2.5">
-          <div class="flex items-center justify-between gap-2">
-            <span class="text-sm font-bold">☁️ Облачная база Firebase RTDB</span>
-            <span id="cloudStatusLabel" class="text-xs font-semibold text-pink-600 dark:text-pink-300">Локально</span>
-          </div>
-          <p class="text-xs" style="color: var(--text-muted);">
-            Укажите URL базы вида <code class="px-1 rounded bg-white/70 dark:bg-black/30">https://xxx-default-rtdb.firebaseio.com</code>, чтобы изменения видели все пользователи сразу.
-          </p>
-          <input
-            id="firebaseUrlInput"
-            type="url"
-            placeholder="https://your-project-default-rtdb.firebaseio.com"
-            class="w-full px-3.5 py-2 rounded-xl text-xs bg-white dark:bg-white/10 border border-pink-200 dark:border-pink-800/60"
-          />
-          <div class="flex flex-wrap gap-2">
-            <button type="button" onclick="saveFirebaseConfig()" class="btn-magenta px-3.5 py-1.5 rounded-full text-xs font-semibold cursor-pointer">
-              Сохранить и отправить
-            </button>
-            <button type="button" onclick="pullFromCloud(true)" class="tab-pill px-3.5 py-1.5 rounded-full text-xs font-semibold cursor-pointer">
-              Загрузить из облака
-            </button>
-          </div>
-        </div>
-
-        <!-- Редактирование розыгрыша -->
-        <div class="rounded-2xl p-4 bg-pink-50/75 dark:bg-white/5 border border-pink-200/70 dark:border-pink-800/40 space-y-2.5">
-          <div class="flex items-center justify-between">
-            <span class="text-sm font-bold">🎁 Розыгрыш</span>
-            <label class="inline-flex items-center gap-1.5 text-xs font-semibold cursor-pointer">
-              <input id="admGwActive" type="checkbox" class="rounded accent-pink-600" />
-              <span>Активен</span>
-            </label>
-          </div>
-          <input id="admGwTitle" type="text" placeholder="Название розыгрыша" class="w-full px-3 py-2 rounded-xl text-xs bg-white dark:bg-white/10 border border-pink-200 dark:border-pink-800/60" />
-          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
-            <input id="admGwPrize" type="text" placeholder="Приз" class="px-3 py-2 rounded-xl text-xs bg-white dark:bg-white/10 border border-pink-200 dark:border-pink-800/60" />
-            <input id="admGwEnds" type="text" placeholder="Дата / итоги" class="px-3 py-2 rounded-xl text-xs bg-white dark:bg-white/10 border border-pink-200 dark:border-pink-800/60" />
-          </div>
-          <textarea id="admGwDesc" rows="2" placeholder="Описание розыгрыша" class="w-full px-3 py-2 rounded-xl text-xs bg-white dark:bg-white/10 border border-pink-200 dark:border-pink-800/60"></textarea>
-          <div class="flex flex-wrap items-center justify-between gap-2 pt-1">
-            <button type="button" onclick="saveGiveawayAdmin()" class="btn-magenta px-4 py-1.5 rounded-full text-xs font-semibold cursor-pointer">
-              Сохранить розыгрыш
-            </button>
-            <button type="button" onclick="clearGiveawayEntries()" class="tab-pill px-3.5 py-1.5 rounded-full text-xs font-semibold cursor-pointer">
-              Очистить заявки (<span id="admEntriesBadge">0</span>)
-            </button>
-          </div>
-        </div>
-
-        <!-- Редактирование фарм-серверов -->
-        <div class="rounded-2xl p-4 bg-pink-50/75 dark:bg-white/5 border border-pink-200/70 dark:border-pink-800/40 space-y-2.5">
-          <div class="flex items-center justify-between gap-2">
-            <span class="text-sm font-bold">🌸 Фарм-серверы (#1–#10, по МСК)</span>
-            <select id="admServerSelect" onchange="loadServerToAdmin()" class="px-3 py-1 rounded-xl text-xs font-semibold bg-white dark:bg-white/10 border border-pink-200 dark:border-pink-800/60"></select>
-          </div>
-          <div class="grid grid-cols-1 sm:grid-cols-3 gap-2">
-            <input id="admSrvTitle" type="text" placeholder="Название сервера" class="px-3 py-2 rounded-xl text-xs bg-white dark:bg-white/10 border border-pink-200 dark:border-pink-800/60" />
-            <input id="admSrvTime" type="time" class="px-3 py-2 rounded-xl text-xs bg-white dark:bg-white/10 border border-pink-200 dark:border-pink-800/60" />
-            <input id="admSrvSlots" type="number" min="0" max="30" placeholder="Занято (0–30)" class="px-3 py-2 rounded-xl text-xs bg-white dark:bg-white/10 border border-pink-200 dark:border-pink-800/60" />
-          </div>
-          <input id="admSrvLink" type="url" placeholder="Ссылка на приватный сервер Roblox" class="w-full px-3 py-2 rounded-xl text-xs bg-white dark:bg-white/10 border border-pink-200 dark:border-pink-800/60" />
-          <textarea id="admSrvNote" rows="2" placeholder="Заметка к серверу" class="w-full px-3 py-2 rounded-xl text-xs bg-white dark:bg-white/10 border border-pink-200 dark:border-pink-800/60"></textarea>
-          <div class="flex flex-wrap items-center justify-between gap-2 pt-1">
-            <label class="inline-flex items-center gap-1.5 text-xs font-semibold cursor-pointer">
-              <input id="admSrvEnabled" type="checkbox" class="rounded accent-pink-600" />
-              <span>Сервер активен</span>
-            </label>
-            <button type="button" onclick="saveServerAdmin()" class="btn-magenta px-4 py-1.5 rounded-full text-xs font-semibold cursor-pointer">
-              Сохранить сервер
-            </button>
-          </div>
-        </div>
-
-        <!-- Добавление позиции в каталог -->
-        <div class="rounded-2xl p-4 bg-pink-50/75 dark:bg-white/5 border border-pink-200/70 dark:border-pink-800/40 space-y-2.5">
-          <span class="text-sm font-bold block">🎀 Добавить позицию в каталог</span>
-          <div class="grid grid-cols-1 sm:grid-cols-3 gap-2">
-            <input id="admItemName" type="text" placeholder="Название" class="px-3 py-2 rounded-xl text-xs bg-white dark:bg-white/10 border border-pink-200 dark:border-pink-800/60" />
-            <select id="admItemCat" class="px-3 py-2 rounded-xl text-xs bg-white dark:bg-white/10 border border-pink-200 dark:border-pink-800/60">
-              <option value="pets">Питомцы</option>
-              <option value="potions">Зелья</option>
-              <option value="houses">Дома</option>
-              <option value="robux">Робуксы</option>
-            </select>
-            <input id="admItemPrice" type="text" placeholder="Цена / условие" class="px-3 py-2 rounded-xl text-xs bg-white dark:bg-white/10 border border-pink-200 dark:border-pink-800/60" />
-          </div>
-          <input id="admItemDesc" type="text" placeholder="Краткое описание" class="w-full px-3 py-2 rounded-xl text-xs bg-white dark:bg-white/10 border border-pink-200 dark:border-pink-800/60" />
-          <button type="button" onclick="addCatalogItem()" class="btn-magenta px-4 py-1.5 rounded-full text-xs font-semibold cursor-pointer">
-            + Добавить в каталог
+      <div class="admin-inline-block hidden glass-card rounded-3xl p-5 sm:p-6 border-2 border-pink-400/50 space-y-3">
+        <h3 class="text-base font-extrabold">👑 Админка • Добавить вопрос в FAQ</h3>
+        <input id="admFaqQ" type="text" placeholder="Вопрос" class="w-full px-3 py-2 rounded-xl text-xs bg-white dark:bg-white/10 border border-pink-200 dark:border-pink-800/60" />
+        <textarea id="admFaqA" rows="2" placeholder="Ответ" class="w-full px-3 py-2 rounded-xl text-xs bg-white dark:bg-white/10 border border-pink-200 dark:border-pink-800/60"></textarea>
+        <div class="flex flex-wrap items-center justify-between gap-2.5">
+          <button id="addFaqBtn" type="button" data-action="add-faq" class="btn-magenta shrink-0 whitespace-nowrap px-4 py-1.5 rounded-full text-xs font-semibold cursor-pointer">
+            + Добавить в FAQ
+          </button>
+          <button type="button" data-action="lock-admin" class="lock-admin-btn tab-pill shrink-0 whitespace-nowrap px-3.5 py-1.5 rounded-full text-xs font-semibold cursor-pointer">
+            Скрыть 👑 Админка
           </button>
         </div>
       </div>
-    </div>
+    </section>
   </div>
 
   <script>
-    const STORAGE_KEY = 'sakyras_corner_portal_v2';
-    const ADMIN_PASS = 'sakyra333';
-    const MAX_SLOTS = 30;
-    const REVEAL_MINUTES = 10;
+    (function () {
+      const STORAGE_KEY = 'sakyras_corner_portal_v3';
+      const SECRET_CODE = 'Lloydlloyd';
+      const MAX_SLOTS = 30;
+      const MIN_OPENINGS = 0;
+      const MAX_OPENINGS = 10;
+      const UNLOCK_MINUTES_BEFORE = 10;
+      const DEAL_DIRECT_URL = 'https://t.me/Sakyra333_corner?direct';
 
-    function buildDefaultServers() {
-      return Array.from({ length: 10 }, (_, idx) => ({
-        id: idx + 1,
-        title: `Сервер #${idx + 1}`,
-        timeMsk: '',
-        link: '',
-        booked: 0,
-        enabled: idx === 0,
-        note: 'Фарм по правилам сообщества. Ссылка открывается за 10 минут до старта по МСК.'
-      }));
-    }
-
-    const DEFAULT_DATA = {
-      theme: 'light',
-      firebaseUrl: 'https://corner-11b71-default-rtdb.europe-west1.firebasedatabase.app',
-      giveaway: {
-        active: true,
-        title: 'Розыгрыш питомцев и зелий 🌸',
-        prize: 'Питомцы и разные зелья',
-        endsText: 'В @Sakyra333_Corner',
-        description: 'Участвуйте в розыгрыше от · ✧ 𝓢𝓪𝓴𝔂𝓻𝓪\'𝓼 𝓒𝓸𝓻𝓷𝓮𝓻 ✧ ·! Оставьте свой ник в Roblox и Telegram (@username), чтобы попасть в список участников.',
-        entries: []
-      },
-      servers: buildDefaultServers(),
-      catalog: [
-        {
-          id: 'cat-1',
-          name: 'Разные зелья (не только F/R)',
-          category: 'potions',
-          price: 'По курсу Elvebredd',
-          desc: 'Подбор зелий для обмена и прокачки. Без хардов и старых яиц.'
-        },
-        {
-          id: 'cat-2',
-          name: 'Тематические дома в Adopt Me!',
-          category: 'houses',
-          price: 'По договорённости',
-          desc: 'Уютные интерьеры и постройки под заказ.'
-        },
-        {
-          id: 'cat-3',
-          name: 'Скуп робуксов и питомцев',
-          category: 'robux',
-          price: 'Уточняйте в @Sakyra333',
-          desc: 'Актуальные условия и проверка ценностей по Elvebredd.'
-        }
-      ],
-      faq: [
-        {
-          q: 'Когда открывается ссылка на фарм-сервер?',
-          a: 'Ссылка на активный сервер открывается автоматически за 10 минут до указанного времени начала по МСК. Максимум — 30 мест на сервер.'
-        },
-        {
-          q: 'Как проверяются ценности предметов?',
-          a: 'Ориентир по валютам и обмену — Elvebredd. Харды в трейд и скупку не берутся, старые яйца не ищем.'
-        },
-        {
-          q: 'Какие официальные контакты у канала?',
-          a: 'Основной канал: @Sakyra333_Corner, инфо-канал: @Sakyra333_ok, личные сообщения: @Sakyra333, ник в Roblox: Sakyra333_ok.'
-        }
-      ]
-    };
-
-    let state = loadState();
-    let currentServerId = 1;
-    let currentCatalogFilter = 'all';
-
-    function loadState() {
-      try {
-        const raw = localStorage.getItem(STORAGE_KEY);
-        if (!raw) return structuredClone(DEFAULT_DATA);
-        const parsed = JSON.parse(raw);
-        return {
-          ...structuredClone(DEFAULT_DATA),
-          ...parsed,
-          firebaseUrl: (parsed.firebaseUrl || DEFAULT_DATA.firebaseUrl),
-          giveaway: {
-            ...structuredClone(DEFAULT_DATA.giveaway),
-            ...(parsed.giveaway || {}),
-            entries: Array.isArray(parsed.giveaway?.entries) ? parsed.giveaway.entries : []
-          },
-          servers: Array.isArray(parsed.servers) && parsed.servers.length === 10 ? parsed.servers : buildDefaultServers(),
-          catalog: Array.isArray(parsed.catalog) ? parsed.catalog : structuredClone(DEFAULT_DATA.catalog),
-          faq: Array.isArray(parsed.faq) ? parsed.faq : structuredClone(DEFAULT_DATA.faq)
-        };
-      } catch {
-        return structuredClone(DEFAULT_DATA);
-      }
-    }
-
-    function saveLocal() {
-      localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
-    }
-
-    function showToast(msg) {
-      const el = document.getElementById('toast');
-      el.textContent = msg;
-      el.classList.remove('opacity-0', 'translate-y-3');
-      el.classList.add('opacity-100', 'translate-y-0');
-      clearTimeout(window.__toastTimer);
-      window.__toastTimer = setTimeout(() => {
-        el.classList.remove('opacity-100', 'translate-y-0');
-        el.classList.add('opacity-0', 'translate-y-3');
-      }, 2200);
-    }
-
-    async function pushToCloud(notify = false) {
-      const base = (state.firebaseUrl || '').trim().replace(/\/+$/, '');
-      if (!base) {
-        updateCloudLabel('Локально');
-        return;
-      }
-      try {
-        const res = await fetch(`${base}/portal.json`, {
-          method: 'PUT',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify(state)
-        });
-        if (!res.ok) throw new Error('HTTP ' + res.status);
-        updateCloudLabel('Облако подключено');
-        if (notify) showToast('Сохранено в облаке');
-      } catch {
-        updateCloudLabel('Ошибка облака');
-        if (notify) showToast('Сохранено локально');
-      }
-    }
-
-    async function pullFromCloud(notify = false) {
-      const base = (state.firebaseUrl || '').trim().replace(/\/+$/, '');
-      if (!base) {
-        updateCloudLabel('Локально');
-        if (notify) showToast('Укажите URL Firebase RTDB');
-        return;
-      }
-      try {
-        const res = await fetch(`${base}/portal.json`);
-        if (!res.ok) throw new Error('HTTP ' + res.status);
-        const cloudData = await res.json();
-        if (cloudData && typeof cloudData === 'object') {
-          state = {
-            ...structuredClone(DEFAULT_DATA),
-            ...cloudData,
-            firebaseUrl: base,
-            giveaway: {
-              ...structuredClone(DEFAULT_DATA.giveaway),
-              ...(cloudData.giveaway || {}),
-              entries: Array.isArray(cloudData.giveaway?.entries) ? cloudData.giveaway.entries : []
-            },
-            servers: Array.isArray(cloudData.servers) && cloudData.servers.length === 10 ? cloudData.servers : buildDefaultServers(),
-            catalog: Array.isArray(cloudData.catalog) ? cloudData.catalog : []
-          };
-          saveLocal();
-          renderAll();
-          updateCloudLabel('Облако подключено');
-          if (notify) showToast('Данные загружены из облака');
-        }
-      } catch {
-        updateCloudLabel('Ошибка облака');
-        if (notify) showToast('Не удалось загрузить из облака');
-      }
-    }
-
-    function updateCloudLabel(text) {
-      const el = document.getElementById('cloudStatusLabel');
-      if (el) el.textContent = text;
-    }
-
-    function commitState(syncCloud = true, notify = false) {
-      saveLocal();
-      renderAll();
-      if (syncCloud) pushToCloud(notify);
-    }
-
-    function getMskTime() {
-      const now = new Date();
-      const utcMs = now.getTime() + now.getTimezoneOffset() * 60000;
-      const msk = new Date(utcMs + 3 * 3600000);
-      const hh = String(msk.getHours()).padStart(2, '0');
-      const mm = String(msk.getMinutes()).padStart(2, '0');
-      const ss = String(msk.getSeconds()).padStart(2, '0');
-      return {
-        clock: `${hh}:${mm}:${ss}`,
-        minutesOfDay: msk.getHours() * 60 + msk.getMinutes()
+      const CAT_LABELS = {
+        pets: 'Питомцы',
+        potions: 'Зелья',
+        houses: 'Дома',
+        robux: 'Робуксы'
       };
-    }
 
-    function isServerLinkOpen(srv) {
-      if (!srv.enabled || !srv.link || !/^\d{2}:\d{2}$/.test((srv.timeMsk || '').trim())) return false;
-      const [h, m] = srv.timeMsk.trim().split(':').map(Number);
-      if (h > 23 || m > 59) return false;
-      const startMin = h * 60 + m;
-      const { minutesOfDay } = getMskTime();
-      const diff = startMin - minutesOfDay;
-      return diff <= REVEAL_MINUTES && diff >= -180;
-    }
-
-    function applyTheme() {
-      const dark = state.theme === 'dark';
-      document.documentElement.classList.toggle('dark', dark);
-      document.getElementById('themeIcon').textContent = dark ? '🌙' : '☀️';
-      document.getElementById('themeLabel').textContent = dark ? 'Ночь' : 'Ярко';
-      if (window.Telegram?.WebApp) {
-        try {
-          window.Telegram.WebApp.setHeaderColor(dark ? '#1a0d18' : '#fff5f9');
-          window.Telegram.WebApp.setBackgroundColor(dark ? '#1a0d18' : '#fff5f9');
-        } catch {}
+      function cloneData(obj) {
+        return JSON.parse(JSON.stringify(obj));
       }
-    }
 
-    function toggleTheme() {
-      state.theme = state.theme === 'dark' ? 'light' : 'dark';
-      commitState(false, false);
-    }
-
-    function switchTab(tabName) {
-      document.querySelectorAll('.tab-panel').forEach((sec) => {
-        sec.classList.toggle('hidden', sec.id !== `tab-${tabName}`);
-      });
-      document.querySelectorAll('nav .tab-pill').forEach((btn) => {
-        btn.classList.toggle('active', btn.dataset.tab === tabName);
-      });
-    }
-
-    function initPetals() {
-      const container = document.getElementById('sakuraLayer');
-      container.innerHTML = '';
-      for (let i = 0; i < 16; i++) {
-        const p = document.createElement('div');
-        p.className = 'sakura-petal';
-        const size = 9 + Math.random() * 8;
-        p.style.width = `${size}px`;
-        p.style.height = `${Math.round(size * 0.68)}px`;
-        p.style.left = `${Math.random() * 100}%`;
-        p.style.animationDuration = `${9 + Math.random() * 8}s`;
-        p.style.animationDelay = `${-Math.random() * 12}s`;
-        container.appendChild(p);
+      function clampOpenings(val) {
+        if (val === '' || val === null || val === undefined) return 4;
+        const num = parseInt(val, 10);
+        if (Number.isNaN(num)) return 4;
+        return Math.min(MAX_OPENINGS, Math.max(MIN_OPENINGS, num));
       }
-    }
 
-    function renderHome() {
-      const srv = state.servers.find((s) => s.enabled) || state.servers[0];
-      const open = isServerLinkOpen(srv);
-      document.getElementById('homeServerTitle').textContent =
-        `${srv.title} • ${srv.booked} / ${MAX_SLOTS}${srv.timeMsk ? ` (${srv.timeMsk} МСК)` : ''}`;
-      document.getElementById('homeServerBadge').textContent = open ? 'Ссылка открыта' : 'Ожидание';
-      document.getElementById('homeServerSub').textContent = open
-        ? 'Ссылка открыта во вкладке «Фарм-сервер»'
-        : 'Ссылка открывается за 10 мин до начала по МСК';
-
-      document.getElementById('homeGiveawayBadge').textContent = state.giveaway.active ? 'Активно' : 'Закрыто';
-      document.getElementById('homeGiveawayTitle').textContent = state.giveaway.title;
-      document.getElementById('homeGiveawaySub').textContent =
-        `Участников: ${state.giveaway.entries.length} • Раздел «Розыгрыш»`;
-
-      document.getElementById('homeCatalogCount').textContent = `${state.catalog.length} позиций`;
-    }
-
-    function renderGiveaway() {
-      const gw = state.giveaway;
-      document.getElementById('giveawayTitle').textContent = gw.title;
-      document.getElementById('giveawayDesc').textContent = gw.description;
-      document.getElementById('giveawayPrize').textContent = gw.prize;
-      document.getElementById('giveawayEnds').textContent = gw.endsText;
-      document.getElementById('giveawayEntriesCount').textContent = String(gw.entries.length);
-
-      const pill = document.getElementById('giveawayStatusPill');
-      pill.textContent = gw.active ? 'Активен' : 'Завершён';
-    }
-
-    function submitGiveawayEntry(event) {
-      event.preventDefault();
-      if (!state.giveaway.active) {
-        showToast('Приём заявок закрыт');
-        return;
+      function createDefaultServers() {
+        const schedulePresets = [
+          { start: '10:00', end: '12:00', note: 'Спокойный фарм, соблюдаем правила сервера.' },
+          { start: '14:00', end: '16:00', note: 'Ссылка открывается за 10 минут до старта по МСК.' },
+          { start: '18:00', end: '20:00', note: 'Лимит 30 мест, заходите вовремя.' },
+          { start: '20:30', end: '22:30', note: 'Популярный слот — места заполняются быстро.' }
+        ];
+        return Array.from({ length: MAX_OPENINGS }, (_, i) => {
+          const preset = schedulePresets[i % schedulePresets.length];
+          return {
+            id: i + 1,
+            title: `Сервер #${i + 1}`,
+            startTime: preset.start,
+            endTime: preset.end,
+            slotsUsed: 0,
+            link: '',
+            note: preset.note,
+            enabled: i < 4,
+            requests: []
+          };
+        });
       }
-      const roblox = document.getElementById('entryRoblox').value.trim();
-      const rawTg = document.getElementById('entryTg').value.trim();
-      if (!roblox || !rawTg) return;
-      const tg = rawTg.startsWith('@') ? rawTg : `@${rawTg}`;
-      state.giveaway.entries.push({ roblox, tg, at: Date.now() });
-      document.getElementById('entryRoblox').value = '';
-      document.getElementById('entryTg').value = '';
-      commitState(true, false);
-      showToast('Вы записаны в розыгрыш!');
-    }
 
-    function renderServerSelector() {
-      const sel = document.getElementById('serverSelector');
-      sel.innerHTML = state.servers
-        .map((s) => {
-          const active = s.id === currentServerId;
-          return `<button type="button" onclick="selectServer(${s.id})" class="tab-pill ${active ? 'active' : ''} shrink-0 px-3 py-1 rounded-full text-xs font-bold cursor-pointer">#${s.id}</button>`;
-        })
-        .join('');
-    }
+      function normalizeWinners(rawWinners, placesCount) {
+        const count = Math.min(MAX_OPENINGS, Math.max(1, parseInt(placesCount, 10) || 3));
+        const list = Array.isArray(rawWinners) ? rawWinners : [];
+        return Array.from({ length: count }, (_, idx) => {
+          const existing = list[idx] || {};
+          const mode = existing.mode === 'manual' ? 'manual' : 'random';
+          return {
+            place: idx + 1,
+            mode,
+            roblox: existing.roblox ? String(existing.roblox) : '',
+            tg: existing.tg ? String(existing.tg) : ''
+          };
+        });
+      }
 
-    function selectServer(id) {
-      currentServerId = id;
-      renderServerSelector();
-      renderActiveServer();
-    }
-
-    function renderActiveServer() {
-      const srv = state.servers.find((s) => s.id === currentServerId) || state.servers[0];
-      const unlocked = isServerLinkOpen(srv);
-      const isFull = srv.booked >= MAX_SLOTS;
-
-      document.getElementById('activeServerCard').innerHTML = `
-        <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
-          <div>
-            <h3 class="text-lg font-extrabold">${escapeHtml(srv.title)}</h3>
-            <p class="text-xs" style="color: var(--text-muted);">
-              Время старта: <strong>${srv.timeMsk ? `${escapeHtml(srv.timeMsk)} МСК` : 'не задано'}</strong> • Мест занято: <strong>${srv.booked} / ${MAX_SLOTS}</strong>
-            </p>
-          </div>
-          <span class="px-3 py-1 rounded-full text-xs font-bold ${srv.enabled ? 'bg-pink-600 text-white' : 'bg-gray-400/20'}">
-            ${srv.enabled ? 'Активен' : 'Пауза'}
-          </span>
-        </div>
-
-        <p class="text-xs sm:text-sm mb-3.5" style="color: var(--text-muted);">${escapeHtml(srv.note || '')}</p>
-
-        <div class="p-3.5 rounded-2xl bg-white/80 dark:bg-black/25 border border-pink-200/70 dark:border-pink-800/40 mb-3.5 text-xs sm:text-sm">
-          ${
-            !srv.enabled
-              ? '<span>Сервер временно отключён администратором.</span>'
-              : unlocked
-              ? `<a href="${escapeAttr(srv.link)}" target="_blank" rel="noopener noreferrer" class="font-bold text-pink-600 dark:text-pink-300 underline break-all">🔗 Войти на фарм-сервер</a>`
-              : '<span>🔒 Ссылка появится автоматически за 10 минут до указанного времени по МСК.</span>'
+      const DEFAULT_STATE = {
+        theme: 'light',
+        firebaseUrl: '',
+        adminUnlocked: false,
+        activeTab: 'home',
+        openingsCount: 4,
+        activeServerId: 1,
+        catalogFilter: 'all',
+        giveawaySort: 'newest',
+        serverReqSort: 'newest',
+        giveaway: {
+          active: true,
+          title: 'Розыгрыш питомцев и зелий 🌸',
+          prize: 'Питомцы и зелья',
+          ends: 'В @Sakyra333_Corner',
+          desc: 'Участвуйте в розыгрыше от · ✧ 𝓢𝓪𝓴𝔂𝓻𝓪’𝓼 𝓒𝓸𝓻𝓷𝓮𝓻 ✧ ·! Оставьте свой ник в Roblox и Telegram (@username), чтобы попасть в список участников.',
+          entries: [],
+          manualParticipantsCount: null,
+          winnersCount: 3,
+          winners: normalizeWinners([], 3)
+        },
+        servers: createDefaultServers(),
+        catalog: [
+          {
+            id: 1,
+            cat: 'pets',
+            name: 'Подборка питомцев Adopt Me!',
+            price: 'По курсу amvgg',
+            desc: 'Актуальные позиции в канале @Sakyra333_Corner. Без хардов.'
+          },
+          {
+            id: 2,
+            cat: 'potions',
+            name: 'Различные зелья (не только F/R)',
+            price: 'Уточняйте в ЛС канала',
+            desc: 'Набор разных зелий для обмена или покупки.'
+          },
+          {
+            id: 3,
+            cat: 'houses',
+            name: 'Тематические дома и постройки',
+            price: 'Договорная',
+            desc: 'Tiny House, Queenslander, Tree house и уютные интерьеры.'
+          },
+          {
+            id: 4,
+            cat: 'robux',
+            name: 'Скупка / предложения по робуксам',
+            price: 'По курсу',
+            desc: 'Покупки и сделки — только в ЛС канала.'
           }
-        </div>
+        ],
+        faq: [
+          {
+            q: 'Как открывается ссылка на фарм-сервер?',
+            a: 'Ссылка становится активной за 10 минут до времени начала по МСК и работает до времени окончания, если слот включён и есть свободные места из 30.'
+          },
+          {
+            q: 'Где смотреть оценку валют и предметов?',
+            a: 'Оценку валют и обменных позиций смотрим по amvgg.'
+          },
+          {
+            q: 'Куда писать по поводу покупки и сделки?',
+            a: 'По вопросам покупки и сделок пишите в ЛС канала (@Sakyra333_corner?direct). Основной канал — @Sakyra333_Corner, инфо-канал — @Sakyra333_ok, ник в Roblox — Sakyra333_ok.'
+          }
+        ]
+      };
 
-        <button
-          type="button"
-          onclick="reserveServerSlot(${srv.id})"
-          ${!srv.enabled || isFull ? 'disabled' : ''}
-          class="btn-magenta px-5 py-2.5 rounded-full text-xs sm:text-sm font-semibold cursor-pointer disabled:opacity-45 disabled:cursor-not-allowed"
-        >
-          ${isFull ? 'Мест нет (30 / 30)' : 'Занять место на фарм'}
-        </button>
-      `;
-    }
-
-    function reserveServerSlot(id) {
-      const srv = state.servers.find((s) => s.id === id);
-      if (!srv || !srv.enabled || srv.booked >= MAX_SLOTS) return;
-      srv.booked += 1;
-      commitState(true, false);
-      showToast(`Место на ${srv.title} забронировано`);
-    }
-
-    function setCatalogFilter(cat) {
-      currentCatalogFilter = cat;
-      document.querySelectorAll('.cat-btn').forEach((b) => {
-        b.classList.toggle('active', b.dataset.cat === cat);
-      });
-      renderCatalog();
-    }
-
-    function renderCatalog() {
-      const grid = document.getElementById('catalogGrid');
-      const items =
-        currentCatalogFilter === 'all'
-          ? state.catalog
-          : state.catalog.filter((i) => i.category === currentCatalogFilter);
-
-      if (!items.length) {
-        grid.innerHTML = `<div class="col-span-full text-center py-6 text-sm" style="color: var(--text-muted);">В этой категории пока нет карточек.</div>`;
-        return;
+      function normalizeServers(rawServers) {
+        const base = createDefaultServers();
+        if (!Array.isArray(rawServers)) return base;
+        return base.map((def, idx) => {
+          const item = rawServers[idx] || {};
+          const startTime = typeof item.startTime === 'string' && item.startTime
+            ? item.startTime
+            : (typeof item.time === 'string' && item.time ? item.time : def.startTime);
+          const endTime = typeof item.endTime === 'string' && item.endTime
+            ? item.endTime
+            : def.endTime;
+          const isLegacyPresetTitle =
+            typeof item.title === 'string' &&
+            /^(Утреннее|Дневное|Вечернее|Прайм-тайм)\s+открытие\s+#\d+$/i.test(item.title.trim());
+          return {
+            id: idx + 1,
+            title: typeof item.title === 'string' && item.title.trim() && !isLegacyPresetTitle ? item.title.trim() : def.title,
+            startTime,
+            endTime,
+            slotsUsed: Math.min(MAX_SLOTS, Math.max(0, Number(item.slotsUsed) || 0)),
+            link: typeof item.link === 'string' ? item.link.trim() : '',
+            note: typeof item.note === 'string' ? item.note : def.note,
+            enabled: typeof item.enabled === 'boolean' ? item.enabled : def.enabled,
+            requests: Array.isArray(item.requests) ? item.requests : []
+          };
+        });
       }
 
-      grid.innerHTML = items
-        .map(
-          (item) => `
-        <div class="rounded-2xl p-4 bg-pink-50/70 dark:bg-white/5 border border-pink-200/70 dark:border-pink-800/40 flex flex-col justify-between gap-3">
-          <div>
-            <div class="flex items-center justify-between gap-2 mb-1.5">
-              <span class="text-xs font-extrabold text-pink-600 dark:text-pink-300">${escapeHtml(item.price)}</span>
-              <button type="button" onclick="removeCatalogItem('${item.id}')" class="text-[11px] opacity-60 hover:opacity-100 cursor-pointer">✕</button>
+      function getGiveawayParticipantsCount(gw) {
+        if (!gw) return 0;
+        const entriesLen = Array.isArray(gw.entries) ? gw.entries.length : 0;
+        if (typeof gw.manualParticipantsCount === 'number' && !Number.isNaN(gw.manualParticipantsCount)) {
+          return Math.max(0, Math.floor(gw.manualParticipantsCount));
+        }
+        return entriesLen;
+      }
+
+      function loadState() {
+        try {
+          const raw = localStorage.getItem(STORAGE_KEY);
+          if (!raw) return cloneData(DEFAULT_STATE);
+          const parsed = JSON.parse(raw);
+          if (!parsed || typeof parsed !== 'object') return cloneData(DEFAULT_STATE);
+
+          const servers = normalizeServers(parsed.servers);
+          const openingsCount = clampOpenings(parsed.openingsCount);
+          const rawActiveId = parseInt(parsed.activeServerId, 10);
+          const activeServerId = openingsCount > 0 && rawActiveId >= 1 && rawActiveId <= openingsCount ? rawActiveId : 1;
+
+          const gwParsed = parsed.giveaway && typeof parsed.giveaway === 'object' ? parsed.giveaway : {};
+          const entries = Array.isArray(gwParsed.entries) ? gwParsed.entries : [];
+          const manualCount =
+            gwParsed.manualParticipantsCount !== undefined &&
+            gwParsed.manualParticipantsCount !== null &&
+            gwParsed.manualParticipantsCount !== '' &&
+            !Number.isNaN(Number(gwParsed.manualParticipantsCount))
+              ? Math.max(0, Math.floor(Number(gwParsed.manualParticipantsCount)))
+              : null;
+
+          const winnersCount = Math.min(MAX_OPENINGS, Math.max(1, parseInt(gwParsed.winnersCount, 10) || 3));
+          const winners = normalizeWinners(gwParsed.winners, winnersCount);
+
+          return {
+            theme: parsed.theme === 'dark' ? 'dark' : 'light',
+            firebaseUrl: typeof parsed.firebaseUrl === 'string' ? parsed.firebaseUrl : '',
+            adminUnlocked: Boolean(parsed.adminUnlocked),
+            activeTab: ['home', 'giveaway', 'servers', 'catalog', 'help'].includes(parsed.activeTab)
+              ? parsed.activeTab
+              : 'home',
+            openingsCount,
+            activeServerId,
+            catalogFilter: ['all', 'pets', 'potions', 'houses', 'robux'].includes(parsed.catalogFilter)
+              ? parsed.catalogFilter
+              : 'all',
+            giveawaySort: parsed.giveawaySort === 'oldest' ? 'oldest' : 'newest',
+            serverReqSort: parsed.serverReqSort === 'oldest' ? 'oldest' : 'newest',
+            giveaway: {
+              active: typeof gwParsed.active === 'boolean' ? gwParsed.active : true,
+              title: gwParsed.title ? String(gwParsed.title) : DEFAULT_STATE.giveaway.title,
+              prize: gwParsed.prize ? String(gwParsed.prize) : DEFAULT_STATE.giveaway.prize,
+              ends: gwParsed.ends ? String(gwParsed.ends) : DEFAULT_STATE.giveaway.ends,
+              desc: gwParsed.desc ? String(gwParsed.desc) : DEFAULT_STATE.giveaway.desc,
+              entries,
+              manualParticipantsCount: manualCount,
+              winnersCount,
+              winners
+            },
+            servers,
+            catalog: Array.isArray(parsed.catalog) ? parsed.catalog : cloneData(DEFAULT_STATE.catalog),
+            faq: Array.isArray(parsed.faq) ? parsed.faq : cloneData(DEFAULT_STATE.faq)
+          };
+        } catch {
+          return cloneData(DEFAULT_STATE);
+        }
+      }
+
+      let state = loadState();
+
+      function saveState(pushCloud) {
+        try {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+        } catch {
+          // ignore storage quota errors
+        }
+        if (pushCloud && state.firebaseUrl) {
+          pushToCloud().catch(() => {});
+        }
+      }
+
+      function showToast(msg) {
+        const el = document.getElementById('toast');
+        if (!el) return;
+        el.textContent = msg;
+        el.classList.remove('opacity-0');
+        el.classList.add('opacity-100');
+        clearTimeout(showToast._t);
+        showToast._t = setTimeout(() => {
+          el.classList.remove('opacity-100');
+          el.classList.add('opacity-0');
+        }, 2200);
+      }
+
+      // Копирование с запасным вариантом для iPad / Safari
+      function copyText(text, label) {
+        const done = () => showToast(label || 'Скопировано');
+        const fallback = () => {
+          const ta = document.createElement('textarea');
+          ta.value = text;
+          ta.setAttribute('readonly', '');
+          ta.style.cssText = 'position:fixed;top:0;left:0;opacity:0;font-size:16px;';
+          document.body.appendChild(ta);
+          ta.focus();
+          ta.select();
+          ta.setSelectionRange(0, text.length);
+          try {
+            document.execCommand('copy');
+            done();
+          } catch {
+            showToast('Не удалось скопировать');
+          }
+          ta.remove();
+        };
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(text).then(done, fallback);
+        } else {
+          fallback();
+        }
+      }
+
+      function applyTheme() {
+        const isDark = state.theme === 'dark';
+        document.documentElement.classList.toggle('dark', isDark);
+        const iconEl = document.getElementById('themeIcon');
+        const labelEl = document.getElementById('themeLabel');
+        if (iconEl) iconEl.textContent = isDark ? '🌙' : '☀️';
+        if (labelEl) labelEl.textContent = isDark ? 'Ночь' : 'Ярко';
+      }
+
+      function toggleTheme() {
+        state.theme = state.theme === 'dark' ? 'light' : 'dark';
+        applyTheme();
+        saveState(false);
+        showToast(state.theme === 'dark' ? 'Включена тема «Ночь»' : 'Включена тема «Ярко»');
+      }
+
+      function initSakura() {
+        const layer = document.getElementById('sakuraLayer');
+        if (!layer || layer.childElementCount > 0) return;
+        const count = 18;
+        for (let i = 0; i < count; i++) {
+          const petal = document.createElement('span');
+          petal.className = 'sakura-petal';
+          const size = 9 + (i % 5) * 3;
+          petal.style.width = `${size}px`;
+          petal.style.height = `${Math.round(size * 0.72)}px`;
+          petal.style.left = `${((i * 100) / count + (i % 3) * 2.5) % 98}%`;
+          petal.style.animationDuration = `${8 + (i % 6) * 2.2}s`;
+          petal.style.animationDelay = `${-((i * 1.7) % 10)}s`;
+          layer.appendChild(petal);
+        }
+      }
+
+      function getMskNow() {
+        const now = new Date();
+        const formatter = new Intl.DateTimeFormat('en-GB', {
+          timeZone: 'Europe/Moscow',
+          hour: '2-digit',
+          minute: '2-digit',
+          second: '2-digit',
+          hour12: false
+        });
+        const parts = formatter.formatToParts(now);
+        // На iOS/Safari полночь может прийти как "24" — приводим к 0
+        const hh = Number((parts.find((p) => p.type === 'hour') || {}).value || 0) % 24;
+        const mm = Number((parts.find((p) => p.type === 'minute') || {}).value || 0);
+        const ss = Number((parts.find((p) => p.type === 'second') || {}).value || 0);
+        const pad = (n) => String(n).padStart(2, '0');
+        return {
+          hh,
+          mm,
+          ss,
+          formatted: `${pad(hh)}:${pad(mm)}:${pad(ss)}`,
+          minutesOfDay: hh * 60 + mm
+        };
+      }
+
+      function parseHm(hm, fallbackMin) {
+        if (typeof hm !== 'string' || !hm.includes(':')) return fallbackMin;
+        const [h, m] = hm.split(':').map(Number);
+        if (Number.isNaN(h) || Number.isNaN(m)) return fallbackMin;
+        return h * 60 + m;
+      }
+
+      function isMinuteInWindow(nowMin, startMin, endMin) {
+        if (startMin === endMin) return true;
+        if (endMin > startMin) {
+          return nowMin >= startMin && nowMin <= endMin;
+        }
+        return nowMin >= startMin || nowMin <= endMin;
+      }
+
+      function getServerAccess(srv, msk) {
+        if (!srv.enabled) {
+          return { open: false, badge: 'Выключен', info: 'Открытие временно отключено' };
+        }
+        const slots = Math.min(MAX_SLOTS, Math.max(0, Number(srv.slotsUsed) || 0));
+        if (slots >= MAX_SLOTS) {
+          return { open: false, badge: 'Мест нет', info: 'Достигнут лимит 30 / 30 мест' };
+        }
+
+        const startMin = parseHm(srv.startTime, 600);
+        const endMin = parseHm(srv.endTime, 720);
+        const unlockStartMin = (startMin - UNLOCK_MINUTES_BEFORE + 1440) % 1440;
+
+        if (isMinuteInWindow(msk.minutesOfDay, unlockStartMin, endMin)) {
+          return { open: true, badge: 'Открыт', info: 'Ссылка доступна для входа' };
+        }
+
+        return {
+          open: false,
+          badge: 'Ожидание',
+          info: `Откроется за 10 мин до ${srv.startTime || '10:00'} МСК`
+        };
+      }
+
+      function isTypingInForm() {
+        const active = document.activeElement;
+        if (!active) return false;
+        const tag = active.tagName;
+        return tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT';
+      }
+
+      // Перерисовываем серверы/главную только если что-то реально изменилось,
+      // иначе каждую секунду стиралась введённая в форму заявка (особенно на iPad).
+      let lastUiSig = '';
+      function updateClock() {
+        const msk = getMskNow();
+        const clockEl = document.getElementById('mskClock');
+        if (clockEl) clockEl.textContent = msk.formatted;
+        if (isTypingInForm()) return;
+
+        const form = document.getElementById('serverRequestForm');
+        if (form && Array.from(form.querySelectorAll('input')).some((i) => i.value)) return;
+
+        const sig =
+          state.servers.map((s) => `${s.enabled}|${s.slotsUsed}|${s.startTime}|${s.endTime}|${s.link}`).join(';') +
+          `|${state.openingsCount}|${state.activeServerId}|` +
+          getVisibleServers().map((s) => getServerAccess(s, msk).badge).join(',');
+        if (sig === lastUiSig) return;
+        lastUiSig = sig;
+        renderServers();
+        renderHome();
+      }
+
+      function switchTab(tab) {
+        if (!['home', 'giveaway', 'servers', 'catalog', 'help'].includes(tab)) return;
+        state.activeTab = tab;
+        document.querySelectorAll('.tab-panel').forEach((el) => {
+          el.classList.toggle('hidden', el.id !== `tab-${tab}`);
+        });
+        document.querySelectorAll('#mainNav [data-tab]').forEach((btn) => {
+          btn.classList.toggle('active', btn.dataset.tab === tab);
+        });
+        if (tab === 'servers') {
+          renderServers();
+        } else if (tab === 'giveaway') {
+          renderGiveaway();
+        } else if (tab === 'catalog') {
+          renderCatalog();
+        } else if (tab === 'help') {
+          renderFaq();
+        } else if (tab === 'home') {
+          renderHome();
+        }
+        renderAdminVisibility();
+        saveState(false);
+        window.scrollTo({ top: 0 });
+      }
+
+      function openAdminPasswordModal() {
+        const modal = document.getElementById('adminPasswordModal');
+        const err = document.getElementById('adminModalError');
+        const input = document.getElementById('secretKeyInput');
+        if (err) err.classList.add('hidden');
+        if (modal) modal.classList.remove('hidden');
+        if (input) {
+          input.value = '';
+          setTimeout(() => input.focus(), 20);
+        }
+      }
+
+      function closeAdminPasswordModal() {
+        const modal = document.getElementById('adminPasswordModal');
+        const err = document.getElementById('adminModalError');
+        const input = document.getElementById('secretKeyInput');
+        if (err) err.classList.add('hidden');
+        if (input) {
+          input.value = '';
+          input.blur();
+        }
+        if (modal) modal.classList.add('hidden');
+      }
+
+      function openGiveawayResultsModal() {
+        if (!state.adminUnlocked) {
+          openAdminPasswordModal();
+          return;
+        }
+        const modal = document.getElementById('giveawayResultsModal');
+        const body = document.getElementById('giveawayResultsBody');
+        if (!modal || !body) return;
+
+        const winners = normalizeWinners(state.giveaway.winners, state.giveaway.winnersCount);
+        body.innerHTML = winners
+          .map((w) => {
+            const modeLabel = w.mode === 'manual' ? 'Вручную' : 'Рандом';
+            const hasWinner = Boolean((w.roblox && w.roblox.trim()) || (w.tg && w.tg.trim()));
+            const winnerText = hasWinner
+              ? `${escapeHtml(w.roblox || '')} ${w.tg ? `<span style="color: var(--text-muted);">${escapeHtml(w.tg)}</span>` : ''}`
+              : `<span style="color: var(--text-muted);">Не выбран</span>`;
+            return `
+              <div class="flex items-center justify-between gap-2 px-3.5 py-2.5 rounded-2xl bg-pink-50/80 dark:bg-white/5 border border-pink-200/70 dark:border-pink-800/40 text-xs">
+                <div class="min-w-0">
+                  <div class="font-extrabold text-pink-600 dark:text-pink-300">${w.place}-е место • ${modeLabel}</div>
+                  <div class="font-bold mt-0.5 truncate">${winnerText}</div>
+                </div>
+                ${
+                  hasWinner
+                    ? `<button type="button" data-action="copy-single-entry" data-copy="${escapeAttr(`${w.roblox || ''} ${w.tg || ''}`.trim())}" class="tab-pill shrink-0 whitespace-nowrap px-2.5 py-1 rounded-full text-[11px] font-semibold cursor-pointer">Копировать</button>`
+                    : ''
+                }
+              </div>
+            `;
+          })
+          .join('');
+
+        modal.classList.remove('hidden');
+      }
+
+      function closeGiveawayResultsModal() {
+        const modal = document.getElementById('giveawayResultsModal');
+        if (modal) modal.classList.add('hidden');
+      }
+
+      function toggleAdminBar() {
+        if (state.adminUnlocked) {
+          lockAdmin();
+          return;
+        }
+        openAdminPasswordModal();
+      }
+
+      function quickUnlockPrompt() {
+        if (state.adminUnlocked) return;
+        openAdminPasswordModal();
+      }
+
+      function verifySecretKey() {
+        const input = document.getElementById('secretKeyInput');
+        const err = document.getElementById('adminModalError');
+        if (!input) return;
+        if (input.value.trim() === SECRET_CODE) {
+          state.adminUnlocked = true;
+          closeAdminPasswordModal();
+          syncAdminInputs();
+          renderAdminVisibility();
+          renderCatalog();
+          renderFaq();
+          saveState(false);
+          showToast('👑 Админка открыта');
+        } else {
+          if (err) err.classList.remove('hidden');
+          input.focus();
+        }
+      }
+
+      function lockAdmin() {
+        state.adminUnlocked = false;
+        closeGiveawayResultsModal();
+        renderAdminVisibility();
+        renderCatalog();
+        renderFaq();
+        saveState(false);
+        showToast('Админка скрыта');
+      }
+
+      function renderAdminVisibility() {
+        document.querySelectorAll('.admin-inline-block').forEach((box) => {
+          box.classList.toggle('hidden', !state.adminUnlocked);
+        });
+      }
+
+      function getVisibleServers() {
+        if (!Array.isArray(state.servers) || !state.servers.length) {
+          state.servers = createDefaultServers();
+        }
+        const count = clampOpenings(state.openingsCount);
+        return state.servers.slice(0, count);
+      }
+
+      function renderHome() {
+        const msk = getMskNow();
+        const openingsCount = clampOpenings(state.openingsCount);
+        const visibleServers = getVisibleServers();
+
+        const hsBadge = document.getElementById('homeServerBadge');
+        const hsTitle = document.getElementById('homeServerTitle');
+        const hsSub = document.getElementById('homeServerSub');
+
+        if (openingsCount === 0 || !visibleServers.length) {
+          if (hsBadge) hsBadge.textContent = 'Закрыто';
+          if (hsTitle) hsTitle.textContent = `Нет открытий • 0 / ${MAX_OPENINGS}`;
+          if (hsSub) hsSub.textContent = 'Сейчас открытых серверов нет (0 из 10)';
+        } else {
+          const srv = visibleServers.find((s) => s.id === state.activeServerId) || visibleServers[0];
+          const access = getServerAccess(srv, msk);
+          const slots = Math.min(MAX_SLOTS, Math.max(0, Number(srv.slotsUsed) || 0));
+          if (hsBadge) hsBadge.textContent = access.badge;
+          if (hsTitle) hsTitle.textContent = `Сервер #${srv.id} • ${slots} / ${MAX_SLOTS}`;
+          if (hsSub) {
+            hsSub.textContent = `${srv.startTime || '10:00'}–${srv.endTime || '12:00'} МСК • ${access.info}`;
+          }
+        }
+
+        const gw = state.giveaway;
+        const participantsCount = getGiveawayParticipantsCount(gw);
+        const hgBadge = document.getElementById('homeGiveawayBadge');
+        const hgTitle = document.getElementById('homeGiveawayTitle');
+        const hgSub = document.getElementById('homeGiveawaySub');
+        if (hgBadge) hgBadge.textContent = gw.active ? 'Активно' : 'Завершено';
+        if (hgTitle) hgTitle.textContent = gw.title;
+        if (hgSub) hgSub.textContent = `Приз: ${gw.prize} • Участников: ${participantsCount}`;
+
+        const hcCount = document.getElementById('homeCatalogCount');
+        if (hcCount) {
+          const n = state.catalog.length;
+          const word = n % 10 === 1 && n % 100 !== 11 ? 'позиция' : (n % 10 >= 2 && n % 10 <= 4 && (n % 100 < 10 || n % 100 >= 20) ? 'позиции' : 'позиций');
+          hcCount.textContent = `${n} ${word}`;
+        }
+      }
+
+      function getSortedEntries(entries, sortMode) {
+        const arr = Array.isArray(entries) ? entries.slice() : [];
+        if (sortMode === 'oldest') return arr;
+        return arr.reverse();
+      }
+
+      function renderAdminWinnersRows() {
+        const rowsEl = document.getElementById('admWinnersRows');
+        const countSel = document.getElementById('admWinnersCount');
+        if (!rowsEl) return;
+
+        const count = Math.min(MAX_OPENINGS, Math.max(1, parseInt(countSel?.value || state.giveaway.winnersCount, 10) || 3));
+        state.giveaway.winnersCount = count;
+        const winners = normalizeWinners(state.giveaway.winners, count);
+        state.giveaway.winners = winners;
+        if (countSel) countSel.value = String(count);
+
+        const entries = Array.isArray(state.giveaway.entries) ? state.giveaway.entries : [];
+
+        rowsEl.innerHTML = winners
+          .map((w, idx) => {
+            const isManual = w.mode === 'manual';
+            const optionsHtml = entries
+              .map((ent, eIdx) => {
+                const r = ent && ent.roblox ? String(ent.roblox) : '';
+                const t = ent && ent.tg ? String(ent.tg) : '';
+                const label = `${r} (${t})`.trim();
+                const isSelected = w.roblox === r && (!w.tg || w.tg === t);
+                return `<option value="${escapeAttr(label)}" data-roblox="${escapeAttr(r)}" data-tg="${escapeAttr(t)}" ${isSelected ? 'selected' : ''}>#${eIdx + 1}: ${escapeHtml(label)}</option>`;
+              })
+              .join('');
+
+            return `
+              <div class="rounded-xl p-2.5 bg-white/90 dark:bg-white/10 border border-pink-200/70 dark:border-pink-800/40 space-y-2">
+                <div class="flex flex-wrap items-center justify-between gap-2">
+                  <span class="text-xs font-extrabold text-pink-600 dark:text-pink-300">${idx + 1}-е место</span>
+                  <div class="flex items-center gap-1.5">
+                    <button type="button" data-action="set-winner-mode" data-place-idx="${idx}" data-mode="random" class="tab-pill ${!isManual ? 'active' : ''} shrink-0 whitespace-nowrap px-2.5 py-0.5 rounded-full text-[11px] font-semibold cursor-pointer">
+                      Рандом
+                    </button>
+                    <button type="button" data-action="set-winner-mode" data-place-idx="${idx}" data-mode="manual" class="tab-pill ${isManual ? 'active' : ''} shrink-0 whitespace-nowrap px-2.5 py-0.5 rounded-full text-[11px] font-semibold cursor-pointer">
+                      Вручную
+                    </button>
+                    ${
+                      !isManual
+                        ? `<button type="button" data-action="roll-single-winner" data-place-idx="${idx}" class="tab-pill shrink-0 whitespace-nowrap px-2.5 py-0.5 rounded-full text-[11px] font-semibold cursor-pointer">🎲</button>`
+                        : ''
+                    }
+                  </div>
+                </div>
+                ${
+                  isManual
+                    ? `
+                      <div class="grid grid-cols-1 sm:grid-cols-3 gap-2">
+                        <select data-winner-select="${idx}" class="px-2.5 py-1.5 rounded-lg text-xs bg-white dark:bg-white/10 border border-pink-200 dark:border-pink-800/60">
+                          <option value="">— Выбрать из заявок —</option>
+                          ${optionsHtml}
+                        </select>
+                        <input type="text" data-winner-roblox="${idx}" value="${escapeAttr(w.roblox || '')}" placeholder="Ник в Roblox" class="px-2.5 py-1.5 rounded-lg text-xs bg-white dark:bg-white/10 border border-pink-200 dark:border-pink-800/60" />
+                        <input type="text" data-winner-tg="${idx}" value="${escapeAttr(w.tg || '')}" placeholder="@username" class="px-2.5 py-1.5 rounded-lg text-xs bg-white dark:bg-white/10 border border-pink-200 dark:border-pink-800/60" />
+                      </div>
+                    `
+                    : `
+                      <div class="flex items-center justify-between gap-2 text-xs px-2 py-1">
+                        <span class="font-bold truncate">${escapeHtml(w.roblox || 'Не выбран')}</span>
+                        <span class="truncate" style="color: var(--text-muted);">${escapeHtml(w.tg || '')}</span>
+                      </div>
+                    `
+                }
+              </div>
+            `;
+          })
+          .join('');
+      }
+
+      function renderAdminGiveawayEntries() {
+        const listEl = document.getElementById('admGiveawayEntriesList');
+        if (!listEl) return;
+        document.querySelectorAll('.gw-sort-btn').forEach((btn) => {
+          btn.classList.toggle('active', btn.dataset.sort === state.giveawaySort);
+        });
+
+        const entries = Array.isArray(state.giveaway.entries) ? state.giveaway.entries : [];
+        const sorted = getSortedEntries(entries, state.giveawaySort);
+
+        if (!sorted.length) {
+          listEl.innerHTML = `<p class="text-xs" style="color: var(--text-muted);">Заявок с никами и юзами пока нет.</p>`;
+          return;
+        }
+
+        listEl.innerHTML = sorted
+          .map((item, idx) => {
+            const displayIdx = state.giveawaySort === 'oldest' ? idx + 1 : sorted.length - idx;
+            const roblox = item && item.roblox ? String(item.roblox) : '';
+            const tg = item && item.tg ? String(item.tg) : '';
+            return `
+              <div class="flex items-center justify-between gap-2 px-3 py-2 rounded-xl text-xs bg-white/90 dark:bg-white/10 border border-pink-200/60 dark:border-pink-800/40">
+                <div class="min-w-0">
+                  <span class="font-bold text-pink-600 dark:text-pink-300">#${displayIdx}</span>
+                  <span class="font-bold ml-1">${escapeHtml(roblox)}</span>
+                  <span class="ml-1.5" style="color: var(--text-muted);">${escapeHtml(tg)}</span>
+                </div>
+                <button type="button" data-action="copy-single-entry" data-copy="${escapeAttr(`${roblox} ${tg}`.trim())}" class="tab-pill shrink-0 whitespace-nowrap px-2.5 py-0.5 rounded-full text-[11px] font-semibold cursor-pointer">
+                  Копировать
+                </button>
+              </div>
+            `;
+          })
+          .join('');
+      }
+
+      function renderGiveaway() {
+        const gw = state.giveaway;
+        const participantsCount = getGiveawayParticipantsCount(gw);
+        const pill = document.getElementById('giveawayStatusPill');
+        if (pill) {
+          pill.textContent = gw.active ? 'Активен' : 'Завершён';
+          pill.className = gw.active
+            ? 'px-3 py-1 rounded-full text-xs font-bold bg-emerald-500/15 text-emerald-700 dark:text-emerald-300'
+            : 'px-3 py-1 rounded-full text-xs font-bold bg-pink-500/15 text-pink-700 dark:text-pink-300';
+        }
+        const titleEl = document.getElementById('giveawayTitle');
+        const descEl = document.getElementById('giveawayDesc');
+        const prizeEl = document.getElementById('giveawayPrize');
+        const endsEl = document.getElementById('giveawayEnds');
+        const countEl = document.getElementById('giveawayEntriesCount');
+        const admBadgeEl = document.getElementById('admEntriesBadge');
+
+        if (titleEl) titleEl.textContent = gw.title;
+        if (descEl) descEl.textContent = gw.desc;
+        if (prizeEl) prizeEl.textContent = gw.prize;
+        if (endsEl) endsEl.textContent = gw.ends;
+        if (countEl) countEl.textContent = String(participantsCount);
+        if (admBadgeEl) admBadgeEl.textContent = String(gw.entries.length);
+
+        renderAdminGiveawayEntries();
+        if (state.adminUnlocked) {
+          renderAdminWinnersRows();
+        }
+      }
+
+      function submitGiveawayEntry(e) {
+        e.preventDefault();
+        if (!state.giveaway.active) {
+          showToast('Розыгрыш сейчас завершён');
+          return;
+        }
+        const robloxInput = document.getElementById('entryRoblox');
+        const tgInput = document.getElementById('entryTg');
+        const roblox = robloxInput ? robloxInput.value.trim() : '';
+        const tg = tgInput ? tgInput.value.trim() : '';
+        if (!roblox || !tg) return;
+
+        const currentCount = getGiveawayParticipantsCount(state.giveaway);
+        state.giveaway.entries.push({
+          roblox,
+          tg: tg.startsWith('@') ? tg : `@${tg}`,
+          at: new Date().toISOString()
+        });
+        state.giveaway.manualParticipantsCount = currentCount + 1;
+
+        e.target.reset();
+        const admCountInput = document.getElementById('admGwParticipantsCount');
+        if (admCountInput) admCountInput.value = String(state.giveaway.manualParticipantsCount);
+
+        saveState(true);
+        renderGiveaway();
+        renderHome();
+        showToast('Заявка добавлена (+1 участник) ✨');
+      }
+
+      function renderServers() {
+        const msk = getMskNow();
+        const openingsCount = clampOpenings(state.openingsCount);
+        const visibleServers = getVisibleServers();
+
+        const selector = document.getElementById('serverSelector');
+        const card = document.getElementById('activeServerCard');
+
+        if (openingsCount === 0 || !visibleServers.length) {
+          if (selector) selector.innerHTML = '';
+          if (card) {
+            card.innerHTML = `
+              <div class="text-center py-6 space-y-2">
+                <div class="text-base font-extrabold">Сейчас нет открытых серверов</div>
+                <p class="text-xs sm:text-sm" style="color: var(--text-muted);">
+                  Количество открытых серверов сейчас установлено на 0 из 10. Следите за анонсами в <strong style="color: var(--text-main);">@Sakyra333_Corner</strong>.
+                </p>
+              </div>
+            `;
+          }
+          renderAdminServerRequests();
+          return;
+        }
+
+        if (!visibleServers.some((s) => s.id === state.activeServerId)) {
+          state.activeServerId = visibleServers[0].id;
+        }
+
+        if (selector) {
+          selector.innerHTML = visibleServers
+            .map((s) => {
+              const active = s.id === state.activeServerId;
+              return `<button type="button" data-action="select-server" data-select-server="${s.id}" class="tab-pill ${active ? 'active' : ''} shrink-0 whitespace-nowrap px-3 py-1 rounded-full text-xs font-bold cursor-pointer">#${s.id}</button>`;
+            })
+            .join('');
+        }
+
+        const srv = visibleServers.find((s) => s.id === state.activeServerId) || visibleServers[0];
+        const access = getServerAccess(srv, msk);
+        const slots = Math.min(MAX_SLOTS, Math.max(0, Number(srv.slotsUsed) || 0));
+
+        const linkHtml =
+          access.open && srv.link
+            ? `<a href="${escapeAttr(srv.link)}" target="_blank" rel="noopener noreferrer" class="btn-magenta shrink-0 whitespace-nowrap inline-flex items-center gap-1.5 px-4 py-2 rounded-full text-xs sm:text-sm font-semibold">🚀 Войти на сервер</a>`
+            : `<span class="inline-flex items-center gap-1.5 px-4 py-2 rounded-full text-xs font-semibold bg-white/75 dark:bg-white/10 border border-pink-200 dark:border-pink-800/50" style="color: var(--text-muted);">🔒 ${escapeHtml(access.info)}</span>`;
+
+        if (card) {
+          card.innerHTML = `
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+              <div>
+                <span class="text-xs font-bold text-pink-600 dark:text-pink-300">СЕРВЕР #${srv.id} • ${escapeHtml(srv.startTime || '10:00')}–${escapeHtml(srv.endTime || '12:00')} МСК</span>
+                <h3 class="text-lg font-extrabold">${escapeHtml(srv.title)}</h3>
+              </div>
+              <span class="px-3 py-1 rounded-full text-xs font-bold bg-white dark:bg-pink-950/70 text-pink-700 dark:text-pink-200">
+                ${escapeHtml(access.badge)} • ${slots} / ${MAX_SLOTS}
+              </span>
             </div>
-            <div class="font-bold text-sm sm:text-base">${escapeHtml(item.name)}</div>
-            <p class="text-xs mt-1" style="color: var(--text-muted);">${escapeHtml(item.desc)}</p>
-          </div>
-          <a href="https://t.me/Sakyra333" target="_blank" rel="noopener noreferrer" class="btn-magenta text-center py-2 rounded-full text-xs font-semibold">
-            Написать @Sakyra333
-          </a>
-        </div>`
-        )
-        .join('');
-    }
+            <p class="text-xs sm:text-sm mb-4" style="color: var(--text-muted);">${escapeHtml(srv.note || '')}</p>
+            <div class="flex flex-wrap items-center gap-2 mb-4">
+              ${linkHtml}
+            </div>
+            <form id="serverRequestForm" data-server-id="${srv.id}" class="pt-3 border-t border-pink-200/70 dark:border-pink-800/40 space-y-2.5">
+              <div class="text-xs font-bold">Подать заявку на Сервер #${srv.id}</div>
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                <input
+                  id="srvReqRoblox"
+                  type="text"
+                  required
+                  autocapitalize="none"
+                  autocorrect="off"
+                  placeholder="username"
+                  class="w-full px-3.5 py-2 rounded-xl text-xs bg-white dark:bg-white/10 border border-pink-200 dark:border-pink-800/60 focus:outline-none focus:border-pink-500"
+                />
+                <input
+                  id="srvReqTg"
+                  type="text"
+                  required
+                  autocapitalize="none"
+                  autocorrect="off"
+                  placeholder="@username"
+                  class="w-full px-3.5 py-2 rounded-xl text-xs bg-white dark:bg-white/10 border border-pink-200 dark:border-pink-800/60 focus:outline-none focus:border-pink-500"
+                />
+              </div>
+              <button
+                type="submit"
+                ${slots >= MAX_SLOTS ? 'disabled' : ''}
+                class="btn-magenta shrink-0 whitespace-nowrap px-4 py-2 rounded-full text-xs font-semibold cursor-pointer disabled:opacity-50"
+              >
+                ${slots >= MAX_SLOTS ? 'Мест нет (30 / 30)' : 'Записаться (+1)'}
+              </button>
+            </form>
+          `;
+        }
 
-    function removeCatalogItem(id) {
-      state.catalog = state.catalog.filter((i) => i.id !== id);
-      commitState(true, false);
-    }
-
-    function renderFaq() {
-      const list = document.getElementById('faqList');
-      list.innerHTML = state.faq
-        .map(
-          (row) => `
-        <details class="rounded-2xl p-4 bg-pink-50/75 dark:bg-white/5 border border-pink-200/70 dark:border-pink-800/40">
-          <summary class="font-bold text-xs sm:text-sm cursor-pointer list-none flex items-center justify-between gap-2">
-            <span>${escapeHtml(row.q)}</span>
-            <span class="text-pink-600 dark:text-pink-300">+</span>
-          </summary>
-          <p class="text-xs sm:text-sm mt-2.5 pt-2.5 border-t border-pink-200/60 dark:border-pink-800/40 leading-relaxed" style="color: var(--text-muted);">
-            ${escapeHtml(row.a)}
-          </p>
-        </details>`
-        )
-        .join('');
-    }
-
-    function openAdminModal() {
-      const modal = document.getElementById('adminModal');
-      modal.classList.remove('hidden');
-      modal.classList.add('flex');
-    }
-
-    function closeAdminModal() {
-      const modal = document.getElementById('adminModal');
-      modal.classList.add('hidden');
-      modal.classList.remove('flex');
-    }
-
-    function unlockAdmin() {
-      const input = document.getElementById('adminPasswordInput');
-      if (input.value === ADMIN_PASS) {
-        document.getElementById('adminLoginBox').classList.add('hidden');
-        document.getElementById('adminPanelBox').classList.remove('hidden');
-        populateAdminInputs();
-        showToast('Вход выполнен');
-      } else {
-        showToast('Неверный пароль');
+        renderAdminServerRequests();
       }
-    }
 
-    function populateAdminInputs() {
-      document.getElementById('firebaseUrlInput').value = state.firebaseUrl || '';
-      document.getElementById('admGwActive').checked = Boolean(state.giveaway.active);
-      document.getElementById('admGwTitle').value = state.giveaway.title || '';
-      document.getElementById('admGwPrize').value = state.giveaway.prize || '';
-      document.getElementById('admGwEnds').value = state.giveaway.endsText || '';
-      document.getElementById('admGwDesc').value = state.giveaway.description || '';
-      document.getElementById('admEntriesBadge').textContent = String(state.giveaway.entries.length);
+      function renderAdminServerRequests() {
+        const listEl = document.getElementById('admServerRequestsList');
+        const headingEl = document.getElementById('admServerRequestsHeading');
+        const sel = document.getElementById('admServerSelect');
+        const targetId = sel ? parseInt(sel.value, 10) || state.activeServerId : state.activeServerId;
+        const srv = state.servers.find((s) => s.id === targetId) || state.servers[0];
 
-      const sel = document.getElementById('admServerSelect');
-      sel.innerHTML = state.servers.map((s) => `<option value="${s.id}">${escapeHtml(s.title)}</option>`).join('');
-      sel.value = String(currentServerId);
-      loadServerToAdmin();
-    }
+        if (headingEl && srv) {
+          headingEl.textContent = `Заявки на Сервер #${srv.id} (только админу)`;
+        }
 
-    function loadServerToAdmin() {
-      const id = Number(document.getElementById('admServerSelect').value) || 1;
-      const srv = state.servers.find((s) => s.id === id) || state.servers[0];
-      document.getElementById('admSrvTitle').value = srv.title;
-      document.getElementById('admSrvTime').value = srv.timeMsk || '';
-      document.getElementById('admSrvSlots').value = String(srv.booked);
-      document.getElementById('admSrvLink').value = srv.link || '';
-      document.getElementById('admSrvNote').value = srv.note || '';
-      document.getElementById('admSrvEnabled').checked = Boolean(srv.enabled);
-    }
+        document.querySelectorAll('.srv-sort-btn').forEach((btn) => {
+          btn.classList.toggle('active', btn.dataset.sort === state.serverReqSort);
+        });
 
-    function saveFirebaseConfig() {
-      state.firebaseUrl = document.getElementById('firebaseUrlInput').value.trim();
-      commitState(true, true);
-    }
+        if (!listEl || !srv) return;
+        const reqs = Array.isArray(srv.requests) ? srv.requests : [];
+        const sorted = getSortedEntries(reqs, state.serverReqSort);
 
-    function saveGiveawayAdmin() {
-      state.giveaway.active = document.getElementById('admGwActive').checked;
-      state.giveaway.title = document.getElementById('admGwTitle').value.trim() || 'Розыгрыш';
-      state.giveaway.prize = document.getElementById('admGwPrize').value.trim() || 'Приз';
-      state.giveaway.endsText = document.getElementById('admGwEnds').value.trim() || 'В @Sakyra333_Corner';
-      state.giveaway.description = document.getElementById('admGwDesc').value.trim();
-      commitState(true, true);
-    }
+        if (!sorted.length) {
+          listEl.innerHTML = `<p class="text-xs" style="color: var(--text-muted);">Заявок на этот сервер пока нет.</p>`;
+          return;
+        }
 
-    function clearGiveawayEntries() {
-      state.giveaway.entries = [];
-      document.getElementById('admEntriesBadge').textContent = '0';
-      commitState(true, true);
-    }
-
-    function saveServerAdmin() {
-      const id = Number(document.getElementById('admServerSelect').value) || 1;
-      const srv = state.servers.find((s) => s.id === id);
-      if (!srv) return;
-      srv.title = document.getElementById('admSrvTitle').value.trim() || `Сервер #${id}`;
-      srv.timeMsk = document.getElementById('admSrvTime').value.trim();
-      srv.booked = Math.max(0, Math.min(MAX_SLOTS, Number(document.getElementById('admSrvSlots').value) || 0));
-      srv.link = document.getElementById('admSrvLink').value.trim();
-      srv.note = document.getElementById('admSrvNote').value.trim();
-      srv.enabled = document.getElementById('admSrvEnabled').checked;
-      currentServerId = id;
-      commitState(true, true);
-    }
-
-    function addCatalogItem() {
-      const name = document.getElementById('admItemName').value.trim();
-      const category = document.getElementById('admItemCat').value;
-      const price = document.getElementById('admItemPrice').value.trim() || 'По договорённости';
-      const desc = document.getElementById('admItemDesc').value.trim();
-      if (!name) return;
-      state.catalog.unshift({
-        id: 'cat-' + Date.now(),
-        name,
-        category,
-        price,
-        desc
-      });
-      document.getElementById('admItemName').value = '';
-      document.getElementById('admItemPrice').value = '';
-      document.getElementById('admItemDesc').value = '';
-      commitState(true, true);
-    }
-
-    function escapeHtml(v) {
-      return String(v ?? '')
-        .replace(/&/g, '&amp;')
-        .replace(/</g, '&lt;')
-        .replace(/>/g, '&gt;')
-        .replace(/"/g, '&quot;');
-    }
-
-    function escapeAttr(v) {
-      return String(v ?? '').replace(/"/g, '&quot;');
-    }
-
-    function renderAll() {
-      applyTheme();
-      renderHome();
-      renderGiveaway();
-      renderServerSelector();
-      renderActiveServer();
-      renderCatalog();
-      renderFaq();
-      if (!document.getElementById('adminPanelBox').classList.contains('hidden')) {
-        document.getElementById('admEntriesBadge').textContent = String(state.giveaway.entries.length);
+        listEl.innerHTML = sorted
+          .map((item, idx) => {
+            const displayIdx = state.serverReqSort === 'oldest' ? idx + 1 : sorted.length - idx;
+            const roblox = item && item.roblox ? String(item.roblox) : '';
+            const tg = item && item.tg ? String(item.tg) : '';
+            return `
+              <div class="flex items-center justify-between gap-2 px-3 py-2 rounded-xl text-xs bg-white/90 dark:bg-white/10 border border-pink-200/60 dark:border-pink-800/40">
+                <div class="min-w-0">
+                  <span class="font-bold text-pink-600 dark:text-pink-300">#${displayIdx}</span>
+                  <span class="font-bold ml-1">${escapeHtml(roblox)}</span>
+                  <span class="ml-1.5" style="color: var(--text-muted);">${escapeHtml(tg)}</span>
+                </div>
+                <button type="button" data-action="copy-single-entry" data-copy="${escapeAttr(`${roblox} ${tg}`.trim())}" class="tab-pill shrink-0 whitespace-nowrap px-2.5 py-0.5 rounded-full text-[11px] font-semibold cursor-pointer">
+                  Копировать
+                </button>
+              </div>
+            `;
+          })
+          .join('');
       }
-    }
 
-    function tick() {
-      const { clock } = getMskTime();
-      document.getElementById('mskClock').textContent = clock;
-      renderActiveServer();
-      renderHome();
-    }
+      function submitServerRequest(formEl) {
+        const srvId = parseInt(formEl.dataset.serverId, 10) || state.activeServerId;
+        const srv = state.servers.find((s) => s.id === srvId);
+        if (!srv) return;
 
-    function toggleFullscreen() {
-      const tg = window.Telegram?.WebApp;
-      if (!tg) return;
-      try {
-        if (tg.isFullscreen) tg.exitFullscreen();
-        else tg.requestFullscreen();
-      } catch {}
-    }
+        const currentSlots = Math.min(MAX_SLOTS, Math.max(0, Number(srv.slotsUsed) || 0));
+        if (currentSlots >= MAX_SLOTS) {
+          showToast('На этом сервере уже занято 30 / 30 мест');
+          return;
+        }
 
-    function syncFullscreenButton() {
-      const tg = window.Telegram?.WebApp;
-      const btn = document.getElementById('fullscreenBtn');
-      const label = document.getElementById('fullscreenLabel');
-      if (!tg || !btn) return;
-      const ok = !!(tg.requestFullscreen && tg.isVersionAtLeast && tg.isVersionAtLeast('8.0'));
-      btn.style.display = ok ? 'inline-flex' : 'none';
-      if (label) label.textContent = tg.isFullscreen ? 'Свернуть' : 'На весь экран';
-    }
+        const robloxInput = formEl.querySelector('#srvReqRoblox');
+        const tgInput = formEl.querySelector('#srvReqTg');
+        const roblox = robloxInput ? robloxInput.value.trim() : '';
+        const tg = tgInput ? tgInput.value.trim() : '';
+        if (!roblox || !tg) return;
 
-    if (window.Telegram?.WebApp) {
-      try {
-        const tg = window.Telegram.WebApp;
-        tg.ready();
-        tg.expand();
-        try { if (tg.disableVerticalSwipes) tg.disableVerticalSwipes(); } catch {}
-        try {
-          if (tg.isVersionAtLeast && tg.isVersionAtLeast('8.0') && tg.requestFullscreen) tg.requestFullscreen();
-        } catch {}
-        try {
-          tg.onEvent && tg.onEvent('fullscreenChanged', syncFullscreenButton);
-          tg.onEvent && tg.onEvent('fullscreenFailed', syncFullscreenButton);
-        } catch {}
-        syncFullscreenButton();
-      } catch {}
-    }
+        if (!Array.isArray(srv.requests)) srv.requests = [];
+        srv.requests.push({
+          roblox,
+          tg: tg.startsWith('@') ? tg : `@${tg}`,
+          at: new Date().toISOString()
+        });
+        srv.slotsUsed = Math.min(MAX_SLOTS, currentSlots + 1);
 
-    initPetals();
-    renderAll();
-    tick();
-    setInterval(tick, 1000);
-    if (state.firebaseUrl) pullFromCloud(false);
+        formEl.reset();
+        const admSlotsInput = document.getElementById('admSrvSlots');
+        const admSel = document.getElementById('admServerSelect');
+        if (admSlotsInput && (!admSel || parseInt(admSel.value, 10) === srv.id)) {
+          admSlotsInput.value = String(srv.slotsUsed);
+        }
 
-    const debugText = document.getElementById('cornerDebugText');
-    if (debugText) {
-      const telegramState = window.Telegram?.WebApp ? 'Telegram найден' : 'Telegram SDK не найден';
-      debugText.textContent = 'JS работает • ' + telegramState;
-    }
-  </script>
-</body>
-</html>
+        saveState(true);
+        lastUiSig = '';
+        renderServers();
+        renderHome();
+        showToast(`Заявка на Сервер #${srv.id} принята (+1 место) 🌸`);
+      }
+
+      function selectServer(id) {
+        const num = parseInt(id, 10);
+        if (Number.isNaN(num)) return;
+        state.activeServerId = num;
+        saveState(false);
+        renderServers();
+        renderHome();
+        if (state.adminUnlocked) {
+          const sel = document.getElementById('admServerSelect');
+          if (sel) {
+            sel.value = String(num);
+            loadServerToAdmin();
+          }
+        }
+      }
+
+      function setCatalogFilter(cat) {
+        state.catalogFilter = cat;
+        document.querySelectorAll('#catalogFilters .cat-btn').forEach((btn) => {
+          btn.classList.toggle('active', btn.dataset.cat === cat);
+        });
+        renderCatalog();
+      }
+
+      function renderCatalog() {
+        const grid = document.getElementById('catalogGrid');
+        if (!grid) return;
+        const items =
+          state.catalogFilter === 'all'
+            ? state.catalog
+            : state.catalog.filter((item) => item.cat === state.catalogFilter);
+
+        if (!items.length) {
+          grid.innerHTML = `<p class="text-sm col-span-2" style="color: var(--text-muted);">В этой категории пока нет позиций.</p>`;
+          return;
+        }
+
+        grid.innerHTML = items
+          .map(
+            (item) => `
+            <div class="rounded-2xl p-4 bg-pink-50/75 dark:bg-white/5 border border-pink-200/70 dark:border-pink-800/40 flex flex-col justify-between gap-3">
+              <div>
+                <div class="flex items-center justify-between gap-2 mb-1.5">
+                  <span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-pink-100 text-pink-700 dark:bg-pink-950/70 dark:text-pink-200">
+                    ${escapeHtml(CAT_LABELS[item.cat] || item.cat)}
+                  </span>
+                  <span class="text-xs font-extrabold text-pink-600 dark:text-pink-300">${escapeHtml(item.price || '')}</span>
+                </div>
+                <h3 class="text-base font-bold">${escapeHtml(item.name)}</h3>
+                <p class="text-xs mt-1 leading-relaxed" style="color: var(--text-muted);">${escapeHtml(item.desc || '')}</p>
+              </div>
+              <div class="flex items-center justify-between pt-2 border-t border-pink-200/50 dark:border-pink-800/30">
+                <a href="${escapeAttr(DEAL_DIRECT_URL)}" target="_blank" rel="noopener noreferrer" class="text-xs font-bold text-pink-600 dark:text-pink-300 hover:underline">
+                  Написать в ЛС канала →
+                </a>
+                ${
+                  state.adminUnlocked
+                    ? `<button type="button" data-action="delete-catalog" data-delete-catalog="${escapeAttr(item.id)}" class="shrink-0 whitespace-nowrap text-xs font-semibold text-rose-600 dark:text-rose-400 cursor-pointer">Удалить</button>`
+                    : ''
+                }
+              </div>
+            </div>
+          `
+          )
+          .join('');
+      }
+
+      function renderFaq() {
+        const list = document.getElementById('faqList');
+        if (!list) return;
+        list.innerHTML = state.faq
+          .map(
+            (item, idx) => `
+            <details class="rounded-2xl p-3.5 bg-pink-50/75 dark:bg-white/5 border border-pink-200/70 dark:border-pink-800/40">
+              <summary class="text-sm font-bold cursor-pointer list-none flex items-center justify-between gap-2">
+                <span>${escapeHtml(item.q)}</span>
+                ${
+                  state.adminUnlocked
+                    ? `<button type="button" data-action="delete-faq" data-delete-faq="${idx}" class="shrink-0 whitespace-nowrap text-xs font-semibold text-rose-600 dark:text-rose-400 cursor-pointer">Удалить</button>`
+                    : ''
+                }
+              </summary>
+              <p class="text-xs sm:text-sm mt-2 leading-relaxed" style="color: var(--text-muted);">${escapeHtml(item.a)}</p>
+            </details>
+          `
+          )
+          .join('');
+      }
+
+      function renderAdminServerQuickButtons(selectedId) {
+        const wrap = document.getElementById('admServerQuickButtons');
+        if (!wrap) return;
+        const count = clampOpenings(state.openingsCount);
+        if (count === 0) {
+          wrap.innerHTML = `<span class="text-xs" style="color: var(--text-muted);">Открытий 0 — можно выбрать любой слот #1–#10 из списка выше и включить его.</span>`;
+          return;
+        }
+        wrap.innerHTML = state.servers
+          .slice(0, count)
+          .map((s) => {
+            const active = s.id === selectedId;
+            return `<button type="button" data-action="adm-pick-server" data-adm-server-id="${s.id}" class="tab-pill ${active ? 'active' : ''} shrink-0 whitespace-nowrap px-3 py-1 rounded-full text-xs font-bold cursor-pointer">Сервер #${s.id}</button>`;
+          })
+          .join('');
+      }
+
+      function syncAdminInputs() {
+        const fbInput = document.getElementById('firebaseUrlInput');
+        const cloudLabel = document.getElementById('cloudStatusLabel');
+        if (fbInput) fbInput.value = state.firebaseUrl || '';
+        if (cloudLabel) cloudLabel.textContent = state.firebaseUrl ? 'Подключено' : 'Локально';
+
+        const gw = state.giveaway;
+        const admGwActive = document.getElementById('admGwActive');
+        const admGwTitle = document.getElementById('admGwTitle');
+        const admGwParticipantsCount = document.getElementById('admGwParticipantsCount');
+        const admGwPrize = document.getElementById('admGwPrize');
+        const admGwEnds = document.getElementById('admGwEnds');
+        const admGwDesc = document.getElementById('admGwDesc');
+        if (admGwActive) admGwActive.checked = Boolean(gw.active);
+        if (admGwTitle) admGwTitle.value = gw.title || '';
+        if (admGwParticipantsCount) admGwParticipantsCount.value = String(getGiveawayParticipantsCount(gw));
+        if (admGwPrize) admGwPrize.value = gw.prize || '';
+        if (admGwEnds) admGwEnds.value = gw.ends || '';
+        if (admGwDesc) admGwDesc.value = gw.desc || '';
+
+        const openingsInput = document.getElementById('admOpeningsCount');
+        const count = clampOpenings(state.openingsCount);
+        if (openingsInput) openingsInput.value = String(count);
+
+        const currentId = count > 0 && state.activeServerId && state.activeServerId <= count ? state.activeServerId : 1;
+        const sel = document.getElementById('admServerSelect');
+        if (sel) {
+          sel.innerHTML = state.servers
+            .map((s) => `<option value="${s.id}">${escapeHtml(s.title || `Сервер #${s.id}`)} (#${s.id}, ${s.startTime}–${s.endTime})</option>`)
+            .join('');
+          sel.value = String(currentId);
+        }
+        renderAdminServerQuickButtons(currentId);
+        loadServerToAdmin();
+        renderAdminGiveawayEntries();
+        renderAdminWinnersRows();
+      }
+
+      function applyOpeningsCount(rawCount) {
+        const count = clampOpenings(rawCount);
+        state.openingsCount = count;
+        state.servers.forEach((srv, index) => {
+          srv.enabled = index < count;
+        });
+        if (count === 0) {
+          state.activeServerId = 1;
+        } else if (state.activeServerId > count) {
+          state.activeServerId = 1;
+        }
+        const input = document.getElementById('admOpeningsCount');
+        if (input) input.value = String(count);
+        saveState(true);
+        lastUiSig = '';
+        renderServers();
+        renderHome();
+        if (state.adminUnlocked) syncAdminInputs();
+        showToast(count === 0 ? 'Все серверы закрыты (0 из 10)' : `Установлено открытий: ${count} из 10`);
+      }
+
+      function loadServerToAdmin() {
+        const sel = document.getElementById('admServerSelect');
+        const id = sel ? parseInt(sel.value, 10) || 1 : 1;
+        const srv = state.servers.find((s) => s.id === id) || state.servers[0];
+
+        const titleInput = document.getElementById('admSrvTitle');
+        const startInput = document.getElementById('admSrvStart');
+        const endInput = document.getElementById('admSrvEnd');
+        const slotsInput = document.getElementById('admSrvSlots');
+        const linkInput = document.getElementById('admSrvLink');
+        const noteInput = document.getElementById('admSrvNote');
+        const enabledInput = document.getElementById('admSrvEnabled');
+
+        if (titleInput) titleInput.value = srv.title || `Сервер #${srv.id}`;
+        if (startInput) startInput.value = srv.startTime || '10:00';
+        if (endInput) endInput.value = srv.endTime || '12:00';
+        if (slotsInput) slotsInput.value = String(Number(srv.slotsUsed) || 0);
+        if (linkInput) linkInput.value = srv.link || '';
+        if (noteInput) noteInput.value = srv.note || '';
+        if (enabledInput) enabledInput.checked = Boolean(srv.enabled);
+
+        renderAdminServerQuickButtons(srv.id);
+        renderAdminServerRequests();
+      }
+
+      function collectWinnersFromDom() {
+        const countSel = document.getElementById('admWinnersCount');
+        const count = Math.min(MAX_OPENINGS, Math.max(1, parseInt(countSel?.value || state.giveaway.winnersCount, 10) || 3));
+        const current = normalizeWinners(state.giveaway.winners, count);
+
+        return current.map((w, idx) => {
+          const rInput = document.querySelector(`[data-winner-roblox="${idx}"]`);
+          const tInput = document.querySelector(`[data-winner-tg="${idx}"]`);
+          return {
+            place: idx + 1,
+            mode: w.mode === 'manual' ? 'manual' : 'random',
+            roblox: rInput ? rInput.value.trim() : (w.roblox || ''),
+            tg: tInput ? tInput.value.trim() : (w.tg || '')
+          };
+        });
+      }
+
+      function setWinnerMode(idx, mode) {
+        const placeIdx = parseInt(idx, 10);
+        if (Number.isNaN(placeIdx)) return;
+        const winners = collectWinnersFromDom();
+        if (!winners[placeIdx]) return;
+        winners[placeIdx].mode = mode === 'manual' ? 'manual' : 'random';
+        state.giveaway.winners = winners;
+        saveState(false);
+        renderAdminWinnersRows();
+      }
+
+      function setAllWinnersMode(mode) {
+        const normalizedMode = mode === 'manual' ? 'manual' : 'random';
+        const winners = collectWinnersFromDom().map((w) => ({ ...w, mode: normalizedMode }));
+        state.giveaway.winners = winners;
+        saveState(false);
+        renderAdminWinnersRows();
+        showToast(normalizedMode === 'manual' ? 'Для всех мест выбран ручной режим' : 'Для всех мест выбран рандом');
+      }
+
+      function pickRandomEntryExcluding(entries, usedSet) {
+        const pool = entries.filter((ent) => {
+          const key = `${(ent.roblox || '').toLowerCase()}|${(ent.tg || '').toLowerCase()}`;
+          return !usedSet.has(key);
+        });
+        const source = pool.length ? pool : entries;
+        if (!source.length) return null;
+        const picked = source[Math.floor(Math.random() * source.length)];
+        const key = `${(picked.roblox || '').toLowerCase()}|${(picked.tg || '').toLowerCase()}`;
+        usedSet.add(key);
+        return {
+          roblox: picked.roblox || '',
+          tg: picked.tg || ''
+        };
+      }
+
+      function rollSingleWinner(idx) {
+        const placeIdx = parseInt(idx, 10);
+        const entries = Array.isArray(state.giveaway.entries) ? state.giveaway.entries : [];
+        if (!entries.length) {
+          showToast('Нет заявок участников для рандома');
+          return;
+        }
+        const winners = collectWinnersFromDom();
+        if (!winners[placeIdx]) return;
+        const used = new Set();
+        winners.forEach((w, i) => {
+          if (i !== placeIdx && (w.roblox || w.tg)) {
+            used.add(`${(w.roblox || '').toLowerCase()}|${(w.tg || '').toLowerCase()}`);
+          }
+        });
+        const picked = pickRandomEntryExcluding(entries, used);
+        if (!picked) return;
+        winners[placeIdx] = {
+          ...winners[placeIdx],
+          roblox: picked.roblox,
+          tg: picked.tg
+        };
+        state.giveaway.winners = winners;
+        saveState(true);
+        renderAdminWinnersRows();
+        showToast(`Выбран победитель на ${placeIdx + 1}-е место 🎲`);
+      }
+
+      function rollRandomWinners() {
+        const entries

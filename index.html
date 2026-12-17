@@ -185,7 +185,7 @@
   </style>
 </head>
 <body class="antialiased selection:bg-pink-300 selection:text-pink-950">
-  <div id="cornerDebug" role="status" aria-live="polite" style="position:fixed;right:8px;bottom:8px;z-index:100000;max-width:calc(100vw - 16px);padding:7px 10px;border-radius:10px;background:#241321;color:#fff;font:11px/1.4 Arial,sans-serif;box-shadow:0 2px 12px #0004;pointer-events:none;">
+  <div id="cornerDebug" role="status" aria-live="polite" style="display:none;position:fixed;right:8px;bottom:8px;z-index:100000;max-width:calc(100vw - 16px);padding:7px 10px;border-radius:10px;background:#241321;color:#fff;font:11px/1.4 Arial,sans-serif;box-shadow:0 2px 12px #0004;pointer-events:none;">
     <span id="cornerDebugText">HTML загружен • запускаю JS…</span>
   </div>
   <div id="sakuraLayer" class="sakura-layer" aria-hidden="true"></div>
@@ -194,7 +194,7 @@
     Сохранено
   </div>
 
-  <div class="relative z-10 max-w-4xl mx-auto px-3.5 sm:px-6 pt-4 pb-14">
+  <div class="relative z-10 max-w-6xl mx-auto px-3.5 sm:px-6 pt-4 pb-14" style="padding-top:calc(1rem + var(--tg-safe-area-inset-top,0px) + var(--tg-content-safe-area-inset-top,0px));">
     <!-- Шапка портала -->
     <header class="glass-card rounded-3xl p-4 sm:p-6 mb-4">
       <div class="flex flex-wrap items-center justify-between gap-3">
@@ -1130,8 +1130,13 @@
 
     if (window.Telegram?.WebApp) {
       try {
-        window.Telegram.WebApp.ready();
-        window.Telegram.WebApp.expand();
+        const tg = window.Telegram.WebApp;
+        tg.ready();
+        tg.expand();
+        try { if (tg.disableVerticalSwipes) tg.disableVerticalSwipes(); } catch {}
+        try {
+          if (tg.isVersionAtLeast && tg.isVersionAtLeast('8.0') && tg.requestFullscreen) tg.requestFullscreen();
+        } catch {}
       } catch {}
     }
 

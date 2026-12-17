@@ -54,14 +54,14 @@ async def start(update: Update, context: ContextTypes.DEFAULT_TYPE):
     keyboard = InlineKeyboardMarkup([
         [
             InlineKeyboardButton(
-                text="Открыть Corner",
+                text="Открыть Sakyra333_Corner",
                 web_app=WebAppInfo(url=WEBAPP_URL),
             )
         ]
     ])
 
     await update.message.reply_text(
-        "Добро пожаловать в Corner!\n\n"
+        "Добро пожаловать в Sakyra333_Corner!\n\n"
         "Нажми кнопку ниже, чтобы открыть приложение.",
         reply_markup=keyboard,
     )

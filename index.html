@@ -288,6 +288,53 @@
     </div>
   </div>
 
+  <!-- Модальное окно итогов письма Санты (только для админа) -->
+  <div
+    id="santaResultModal"
+    class="hidden fixed inset-0 z-50 flex items-center justify-center px-4 bg-black/50 backdrop-blur-xs"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="santaResultTitle"
+  >
+    <div id="santaResultCard" class="glass-card w-full max-w-md rounded-3xl p-5 sm:p-6 space-y-4 border border-pink-300/70 dark:border-pink-700/60">
+      <div class="flex items-center justify-between gap-2">
+        <div>
+          <span class="inline-block px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-pink-100 text-pink-700 dark:bg-pink-950/80 dark:text-pink-200 mb-1">
+            Только админу
+          </span>
+          <h3 id="santaResultTitle" class="text-base sm:text-lg font-extrabold">🎅 Выбранное письмо Санты</h3>
+        </div>
+        <button
+          type="button"
+          data-action="close-santa-modal"
+          class="tab-pill shrink-0 whitespace-nowrap px-2.5 py-1 rounded-full text-xs font-bold cursor-pointer"
+          aria-label="Закрыть"
+        >
+          ✕
+        </button>
+      </div>
+
+      <div id="santaResultBody" class="rounded-2xl p-3.5 bg-pink-50/85 dark:bg-white/5 border border-pink-200/70 dark:border-pink-800/40 space-y-2 text-xs sm:text-sm"></div>
+
+      <div class="flex flex-wrap items-center justify-end gap-2.5 pt-1">
+        <button
+          type="button"
+          data-action="copy-santa-winner"
+          class="btn-magenta shrink-0 whitespace-nowrap px-4 py-1.5 rounded-full text-xs font-semibold cursor-pointer"
+        >
+          Копировать итог 📋
+        </button>
+        <button
+          type="button"
+          data-action="close-santa-modal"
+          class="tab-pill shrink-0 whitespace-nowrap px-4 py-1.5 rounded-full text-xs font-semibold cursor-pointer"
+        >
+          Закрыть
+        </button>
+      </div>
+    </div>
+  </div>
+
   <div class="relative z-10 max-w-4xl mx-auto px-4 py-5 sm:py-7">
     <header class="glass-card rounded-3xl p-4 sm:p-5 mb-4">
       <div class="flex flex-wrap items-start justify-between gap-2">
@@ -351,7 +398,7 @@
       </div>
     </header>
 
-    <!-- 5 горизонтальных вкладок -->
+    <!-- 6 горизонтальных вкладок -->
     <nav id="mainNav" class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-1 mb-4" aria-label="Разделы портала">
       <button type="button" data-action="switch-tab" data-tab="home" class="tab-pill active shrink-0 whitespace-nowrap inline-flex items-center gap-1.5 px-4 py-2 rounded-full text-xs sm:text-sm font-semibold cursor-pointer">
         <span>🏠</span>
@@ -368,6 +415,10 @@
       <button type="button" data-action="switch-tab" data-tab="catalog" class="tab-pill shrink-0 whitespace-nowrap inline-flex items-center gap-1.5 px-4 py-2 rounded-full text-xs sm:text-sm font-semibold cursor-pointer">
         <span>🎀</span>
         <span>Каталог</span>
+      </button>
+      <button type="button" data-action="switch-tab" data-tab="newyear" class="tab-pill shrink-0 whitespace-nowrap inline-flex items-center gap-1.5 px-4 py-2 rounded-full text-xs sm:text-sm font-semibold cursor-pointer">
+        <span>🎅</span>
+        <span>Новый год</span>
       </button>
       <button type="button" data-action="switch-tab" data-tab="help" class="tab-pill shrink-0 whitespace-nowrap inline-flex items-center gap-1.5 px-4 py-2 rounded-full text-xs sm:text-sm font-semibold cursor-pointer">
         <span>❓</span>
@@ -386,7 +437,7 @@
             </span>
             <h2 class="text-xl sm:text-2xl font-extrabold">Всё самое важное в одном месте</h2>
             <p class="text-xs sm:text-sm mt-1" style="color: var(--text-muted);">
-              Следите за розыгрышами, расписанием фарм-серверов по МСК и предложениями в канале <strong style="color: var(--text-main);">@Sakyra333_Corner</strong>. Оценку валют смотрим по <strong style="color: var(--text-main);">amvgg</strong>.
+              Следите за розыгрышами, расписанием фарм-серверов по МСК, новогодним ивентом и предложениями в канале <strong style="color: var(--text-main);">@Sakyra333_Corner</strong>. Оценку валют смотрим по <strong style="color: var(--text-main);">amvgg</strong>.
             </p>
           </div>
 
@@ -404,7 +455,7 @@
           </div>
         </div>
 
-        <div class="grid grid-cols-1 md:grid-cols-3 gap-3.5 mt-2">
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5 mt-2">
           <div data-action="switch-tab" data-goto-tab="servers" class="cursor-pointer rounded-2xl p-4 bg-pink-50/75 dark:bg-white/5 border border-pink-200/70 dark:border-pink-800/40">
             <div class="flex items-center justify-between gap-2 mb-2">
               <span class="text-[11px] font-bold uppercase tracking-wider text-pink-600 dark:text-pink-300">🌸 Фарм-сервер</span>
@@ -430,6 +481,15 @@
             </div>
             <div class="text-base font-bold">Позиции и постройки • amvgg</div>
             <p class="text-xs mt-1" style="color: var(--text-muted);">Питомцы, зелья, дома и робуксы • Сделки в ЛС канала</p>
+          </div>
+
+          <div data-action="switch-tab" data-goto-tab="newyear" class="cursor-pointer rounded-2xl p-4 bg-pink-50/75 dark:bg-white/5 border border-pink-200/70 dark:border-pink-800/40">
+            <div class="flex items-center justify-between gap-2 mb-2">
+              <span class="text-[11px] font-bold uppercase tracking-wider text-pink-600 dark:text-pink-300">🎅 Новый год</span>
+              <span id="homeNewYearBadge" class="px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-pink-600 text-white">20–31 дек</span>
+            </div>
+            <div id="homeNewYearTitle" class="text-base font-bold line-clamp-1">Письма Санте • Итоги 1 янв</div>
+            <p id="homeNewYearSub" class="text-xs mt-1" style="color: var(--text-muted);">Мин. покупка: от 500 ₽ • Записок: 0</p>
           </div>
         </div>
       </div>
@@ -846,7 +906,178 @@
       </div>
     </section>
 
-    <!-- ВКЛАДКА 5: ПОМОЩЬ -->
+    <!-- ВКЛАДКА 5: НОВЫЙ ГОД -->
+    <section id="tab-newyear" class="tab-panel hidden space-y-4">
+      <div class="glass-card rounded-3xl p-5 sm:p-6 space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold bg-pink-100 text-pink-700 dark:bg-pink-950/70 dark:text-pink-200">
+            <span>🎅</span>
+            <span>Новогодний ивент • 20–31 декабря</span>
+          </span>
+          <span id="nyStatusPill" class="px-3 py-1 rounded-full text-xs font-bold bg-emerald-500/15 text-emerald-700 dark:text-emerald-300">
+            Приём открыт • Итоги 1 января
+          </span>
+        </div>
+
+        <div>
+          <h2 class="text-xl sm:text-2xl font-extrabold">Письма Санте • · ✧ 𝓢𝓪𝓴𝔂𝓻𝓪’𝓼 𝓒𝓸𝓻𝓷𝓮𝓻 ✧ ·</h2>
+          <p class="text-xs sm:text-sm mt-1.5 leading-relaxed" style="color: var(--text-muted);">
+            Приём записок проходит с <strong style="color: var(--text-main);">20 по 31 декабря</strong>. Результаты объявим <strong style="color: var(--text-main);">1 января</strong> в канале <strong style="color: var(--text-main);">@Sakyra333_Corner</strong>.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+          <div class="rounded-2xl p-3.5 bg-pink-50/75 dark:bg-white/5 border border-pink-200/70 dark:border-pink-800/40">
+            <div class="text-[11px]" style="color: var(--text-muted);">Сроки и итоги</div>
+            <div class="text-sm font-bold mt-0.5">20–31 дек • Итоги 1 янв</div>
+          </div>
+          <div class="rounded-2xl p-3.5 bg-pink-50/75 dark:bg-white/5 border border-pink-200/70 dark:border-pink-800/40">
+            <div class="text-[11px]" style="color: var(--text-muted);">Правило подарка</div>
+            <div class="text-sm font-bold mt-0.5">1 подарок (RB или TG)</div>
+          </div>
+          <div class="rounded-2xl p-3.5 bg-pink-50/75 dark:bg-white/5 border border-pink-200/70 dark:border-pink-800/40">
+            <div class="text-[11px]" style="color: var(--text-muted);">Условие покупки</div>
+            <div id="nyMinPurchaseDisplay" class="text-sm font-bold mt-0.5 text-pink-600 dark:text-pink-300">от 500 ₽</div>
+          </div>
+        </div>
+
+        <div class="rounded-2xl p-4 bg-pink-50/80 dark:bg-white/5 border border-pink-200/70 dark:border-pink-800/40 space-y-1.5 text-xs sm:text-sm">
+          <div class="font-extrabold text-pink-700 dark:text-pink-200">🎄 Правила участия:</div>
+          <p style="color: var(--text-muted);">
+            • Можно попросить <strong style="color: var(--text-main);">1 любой подарок</strong> только в <strong style="color: var(--text-main);">Roblox</strong> (робуксы, любой пет или вещь в Adopt Me!) либо только в <strong style="color: var(--text-main);">Telegram</strong> (любой подарок в ТГ).
+          </p>
+          <p style="color: var(--text-muted);">
+            • Условие: минимальная сумма покупки питомца Adopt Me! — <strong id="nyMinPurchaseRule" style="color: var(--text-main);">от 500 ₽</strong>.
+          </p>
+        </div>
+
+        <form id="santaForm" class="space-y-3 pt-1">
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <div>
+              <label for="santaRoblox" class="block text-xs font-semibold mb-1">Ник в Roblox</label>
+              <input
+                id="santaRoblox"
+                type="text"
+                required
+                placeholder="username"
+                class="w-full px-3.5 py-2.5 rounded-2xl text-sm bg-white dark:bg-white/10 border border-pink-200 dark:border-pink-800/60 focus:outline-none focus:border-pink-500"
+              />
+            </div>
+            <div>
+              <label for="santaTg" class="block text-xs font-semibold mb-1">Ваш Telegram (@username)</label>
+              <input
+                id="santaTg"
+                type="text"
+                required
+                placeholder="@username"
+                class="w-full px-3.5 py-2.5 rounded-2xl text-sm bg-white dark:bg-white/10 border border-pink-200 dark:border-pink-800/60 focus:outline-none focus:border-pink-500"
+              />
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+            <div>
+              <label for="santaPlatform" class="block text-xs font-semibold mb-1">Где подарок</label>
+              <select
+                id="santaPlatform"
+                class="w-full px-3.5 py-2.5 rounded-2xl text-sm bg-white dark:bg-white/10 border border-pink-200 dark:border-pink-800/60 focus:outline-none focus:border-pink-500"
+              >
+                <option value="Roblox (Adopt Me! / Робуксы)">Roblox (Adopt Me! / Робуксы)</option>
+                <option value="Telegram (подарок в ТГ)">Telegram (подарок в ТГ)</option>
+              </select>
+            </div>
+            <div class="sm:col-span-2">
+              <label for="santaWish" class="block text-xs font-semibold mb-1">Текст желания (1 подарок)</label>
+              <textarea
+                id="santaWish"
+                rows="2"
+                required
+                placeholder="Например: 1 подарок в Roblox — CCBD или подарок в Telegram"
+                class="w-full px-3.5 py-2.5 rounded-2xl text-sm bg-white dark:bg-white/10 border border-pink-200 dark:border-pink-800/60 focus:outline-none focus:border-pink-500"
+              ></textarea>
+            </div>
+          </div>
+
+          <button type="submit" class="btn-magenta shrink-0 whitespace-nowrap w-full sm:w-auto px-6 py-2.5 rounded-full text-sm font-semibold cursor-pointer">
+            🎅 Отправить записку Санте
+          </button>
+        </form>
+      </div>
+
+      <div class="admin-inline-block hidden glass-card rounded-3xl p-5 sm:p-6 border-2 border-pink-400/50 space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <h3 class="text-base font-extrabold">👑 Админка • Письма Санте</h3>
+          <label class="inline-flex items-center gap-1.5 text-xs font-semibold cursor-pointer">
+            <input id="admNyOpen" type="checkbox" class="rounded accent-pink-600" />
+            <span>Приём открыт</span>
+          </label>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+          <div>
+            <label for="admNyMinPurchase" class="block text-[11px] font-semibold mb-1" style="color: var(--text-muted);">Мин. сумма покупки питомца Adopt Me!</label>
+            <input id="admNyMinPurchase" type="text" placeholder="от 500 ₽" class="w-full px-3 py-2 rounded-xl text-xs bg-white dark:bg-white/10 border border-pink-200 dark:border-pink-800/60" />
+          </div>
+          <div class="flex items-end">
+            <button type="button" data-action="save-santa-settings" class="btn-magenta shrink-0 whitespace-nowrap px-4 py-2 rounded-full text-xs font-semibold cursor-pointer">
+              Сохранить условие
+            </button>
+          </div>
+        </div>
+
+        <!-- Выбор письма Санты (только админу) -->
+        <div class="rounded-2xl p-3.5 bg-pink-50/80 dark:bg-white/5 border border-pink-200/70 dark:border-pink-800/40 space-y-3">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <h4 class="text-xs sm:text-sm font-extrabold">🎁 Выбор письма Санты (только админу)</h4>
+            <div class="flex flex-wrap items-center gap-2">
+              <button type="button" data-action="roll-santa-random" class="tab-pill shrink-0 whitespace-nowrap px-3 py-1 rounded-full text-[11px] font-semibold cursor-pointer">
+                🎲 Выбрать письмо рандомно
+              </button>
+              <button type="button" data-action="open-santa-modal" class="tab-pill shrink-0 whitespace-nowrap px-3 py-1 rounded-full text-[11px] font-semibold cursor-pointer">
+                👁 Итог
+              </button>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-2">
+            <select id="admSantaManualSelect" class="sm:col-span-2 px-2.5 py-1.5 rounded-xl text-xs bg-white dark:bg-white/10 border border-pink-200 dark:border-pink-800/60">
+              <option value="">✍️ Выбрать письмо вручную...</option>
+            </select>
+            <button type="button" data-action="pick-santa-manual" class="btn-magenta shrink-0 whitespace-nowrap px-3.5 py-1.5 rounded-full text-xs font-semibold cursor-pointer">
+              Назначить победителя
+            </button>
+          </div>
+
+          <div id="admSantaWinnerPreview" class="text-xs px-3 py-2 rounded-xl bg-white/90 dark:bg-white/10 border border-pink-200/60 dark:border-pink-800/40">
+            Победитель ещё не выбран.
+          </div>
+        </div>
+
+        <!-- Список записок -->
+        <div class="rounded-2xl p-3.5 bg-pink-50/75 dark:bg-white/5 border border-pink-200/70 dark:border-pink-800/40 space-y-2.5">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <h4 class="text-xs sm:text-sm font-extrabold">Поступившие записки (<span id="admSantaCount">0</span>)</h4>
+            <div class="flex flex-wrap items-center gap-2">
+              <button type="button" data-action="copy-santa-list" class="tab-pill shrink-0 whitespace-nowrap px-3 py-1 rounded-full text-[11px] font-semibold cursor-pointer">
+                Копировать список 📋
+              </button>
+              <button type="button" data-action="clear-santa-letters" class="tab-pill shrink-0 whitespace-nowrap px-3 py-1 rounded-full text-[11px] font-semibold cursor-pointer">
+                Очистить записки
+              </button>
+            </div>
+          </div>
+          <div id="admSantaLettersList" class="space-y-1.5 max-h-60 overflow-y-auto"></div>
+        </div>
+
+        <div class="flex justify-end">
+          <button type="button" data-action="lock-admin" class="lock-admin-btn tab-pill shrink-0 whitespace-nowrap px-3.5 py-1.5 rounded-full text-xs font-semibold cursor-pointer">
+            Скрыть 👑 Админка
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ВКЛАДКА 6: ПОМОЩЬ -->
     <section id="tab-help" class="tab-panel hidden space-y-4">
       <div class="glass-card rounded-3xl p-5 sm:p-6">
         <h2 class="text-xl sm:text-2xl font-extrabold mb-3">Частые вопросы (FAQ)</h2>
@@ -871,13 +1102,15 @@
 
   <script>
     (function () {
-      const STORAGE_KEY = 'sakyras_corner_portal_v3';
-      const SECRET_CODE = 'Lloydlloyd';
+      const STORAGE_KEY = 'sakyras_corner_portal_v4';
+      const LEGACY_STORAGE_KEY = 'sakyras_corner_portal_v3';
+      const SECRET_CODE = 'Lloydlloyd3';
       const MAX_SLOTS = 30;
       const MIN_OPENINGS = 0;
       const MAX_OPENINGS = 10;
       const UNLOCK_MINUTES_BEFORE = 10;
       const DEAL_DIRECT_URL = 'https://t.me/Sakyra333_corner?direct';
+      const VALID_TABS = ['home', 'giveaway', 'servers', 'catalog', 'newyear', 'help'];
 
       const CAT_LABELS = {
         pets: 'Питомцы',
@@ -956,6 +1189,12 @@
           winnersCount: 3,
           winners: normalizeWinners([], 3)
         },
+        newYear: {
+          open: true,
+          minPurchase: 'от 500 ₽',
+          letters: [],
+          winner: null
+        },
         servers: createDefaultServers(),
         catalog: [
           {
@@ -997,6 +1236,10 @@
             a: 'Оценку валют и обменных позиций смотрим по amvgg.'
           },
           {
+            q: 'Как участвовать в новогоднем ивенте «Письма Санте»?',
+            a: 'С 20 по 31 декабря отправьте записку с ником в Roblox, @username в Telegram и 1 подарком (только Roblox или только Telegram). Итоги — 1 января.'
+          },
+          {
             q: 'Куда писать по поводу покупки и сделки?',
             a: 'По вопросам покупки и сделок пишите в ЛС канала (@Sakyra333_corner?direct). Основной канал — @Sakyra333_Corner, инфо-канал — @Sakyra333_ok, ник в Roblox — Sakyra333_ok.'
           }
@@ -1031,6 +1274,36 @@
         });
       }
 
+      function normalizeNewYear(rawNy) {
+        const ny = rawNy && typeof rawNy === 'object' ? rawNy : {};
+        const letters = Array.isArray(ny.letters)
+          ? ny.letters.map((l, idx) => ({
+              id: l && l.id ? String(l.id) : `ny_${idx + 1}`,
+              roblox: l && l.roblox ? String(l.roblox) : '',
+              tg: l && l.tg ? String(l.tg) : '',
+              platform: l && l.platform ? String(l.platform) : 'Roblox (Adopt Me! / Робуксы)',
+              wish: l && l.wish ? String(l.wish) : '',
+              at: l && l.at ? String(l.at) : ''
+            }))
+          : [];
+        const winner =
+          ny.winner && typeof ny.winner === 'object'
+            ? {
+                mode: ny.winner.mode === 'manual' ? 'manual' : 'random',
+                roblox: ny.winner.roblox ? String(ny.winner.roblox) : '',
+                tg: ny.winner.tg ? String(ny.winner.tg) : '',
+                platform: ny.winner.platform ? String(ny.winner.platform) : '',
+                wish: ny.winner.wish ? String(ny.winner.wish) : ''
+              }
+            : null;
+        return {
+          open: typeof ny.open === 'boolean' ? ny.open : true,
+          minPurchase: typeof ny.minPurchase === 'string' && ny.minPurchase.trim() ? ny.minPurchase.trim() : 'от 500 ₽',
+          letters,
+          winner
+        };
+      }
+
       function getGiveawayParticipantsCount(gw) {
         if (!gw) return 0;
         const entriesLen = Array.isArray(gw.entries) ? gw.entries.length : 0;
@@ -1042,7 +1315,7 @@
 
       function loadState() {
         try {
-          const raw = localStorage.getItem(STORAGE_KEY);
+          const raw = localStorage.getItem(STORAGE_KEY) || localStorage.getItem(LEGACY_STORAGE_KEY);
           if (!raw) return cloneData(DEFAULT_STATE);
           const parsed = JSON.parse(raw);
           if (!parsed || typeof parsed !== 'object') return cloneData(DEFAULT_STATE);
@@ -1065,13 +1338,18 @@
           const winnersCount = Math.min(MAX_OPENINGS, Math.max(1, parseInt(gwParsed.winnersCount, 10) || 3));
           const winners = normalizeWinners(gwParsed.winners, winnersCount);
 
+          const catalog = Array.isArray(parsed.catalog) && parsed.catalog.length
+            ? parsed.catalog
+            : cloneData(DEFAULT_STATE.catalog);
+          const faq = Array.isArray(parsed.faq) && parsed.faq.length
+            ? parsed.faq
+            : cloneData(DEFAULT_STATE.faq);
+
           return {
             theme: parsed.theme === 'dark' ? 'dark' : 'light',
             firebaseUrl: typeof parsed.firebaseUrl === 'string' ? parsed.firebaseUrl : '',
             adminUnlocked: Boolean(parsed.adminUnlocked),
-            activeTab: ['home', 'giveaway', 'servers', 'catalog', 'help'].includes(parsed.activeTab)
-              ? parsed.activeTab
-              : 'home',
+            activeTab: VALID_TABS.includes(parsed.activeTab) ? parsed.activeTab : 'home',
             openingsCount,
             activeServerId,
             catalogFilter: ['all', 'pets', 'potions', 'houses', 'robux'].includes(parsed.catalogFilter)
@@ -1090,9 +1368,10 @@
               winnersCount,
               winners
             },
+            newYear: normalizeNewYear(parsed.newYear),
             servers,
-            catalog: Array.isArray(parsed.catalog) ? parsed.catalog : cloneData(DEFAULT_STATE.catalog),
-            faq: Array.isArray(parsed.faq) ? parsed.faq : cloneData(DEFAULT_STATE.faq)
+            catalog,
+            faq
           };
         } catch {
           return cloneData(DEFAULT_STATE);
@@ -1245,7 +1524,7 @@
       }
 
       function switchTab(tab) {
-        if (!['home', 'giveaway', 'servers', 'catalog', 'help'].includes(tab)) return;
+        if (!VALID_TABS.includes(tab)) return;
         state.activeTab = tab;
         document.querySelectorAll('.tab-panel').forEach((el) => {
           el.classList.toggle('hidden', el.id !== `tab-${tab}`);
@@ -1259,6 +1538,8 @@
           renderGiveaway();
         } else if (tab === 'catalog') {
           renderCatalog();
+        } else if (tab === 'newyear') {
+          renderNewYear();
         } else if (tab === 'help') {
           renderFaq();
         } else if (tab === 'home') {
@@ -1330,6 +1611,35 @@
         if (modal) modal.classList.add('hidden');
       }
 
+      function openSantaResultModal() {
+        if (!state.adminUnlocked) {
+          openAdminPasswordModal();
+          return;
+        }
+        const modal = document.getElementById('santaResultModal');
+        const body = document.getElementById('santaResultBody');
+        if (!modal || !body) return;
+
+        const w = state.newYear && state.newYear.winner;
+        if (!w || (!w.roblox && !w.tg && !w.wish)) {
+          body.innerHTML = `<div style="color: var(--text-muted);">Письмо Санты ещё не выбрано.</div>`;
+        } else {
+          const modeLabel = w.mode === 'manual' ? 'Вручную' : 'Рандом';
+          body.innerHTML = `
+            <div class="text-xs font-bold text-pink-600 dark:text-pink-300">Способ выбора: ${escapeHtml(modeLabel)}</div>
+            <div class="font-extrabold">${escapeHtml(w.roblox || '—')} <span style="color: var(--text-muted);">${escapeHtml(w.tg || '')}</span></div>
+            <div class="text-xs" style="color: var(--text-muted);">Категория: ${escapeHtml(w.platform || '—')}</div>
+            <div class="pt-1 border-t border-pink-200/60 dark:border-pink-800/40">${escapeHtml(w.wish || '')}</div>
+          `;
+        }
+        modal.classList.remove('hidden');
+      }
+
+      function closeSantaResultModal() {
+        const modal = document.getElementById('santaResultModal');
+        if (modal) modal.classList.add('hidden');
+      }
+
       function toggleAdminBar() {
         if (state.adminUnlocked) {
           lockAdmin();
@@ -1354,6 +1664,7 @@
           renderAdminVisibility();
           renderCatalog();
           renderFaq();
+          renderNewYear();
           saveState(false);
           showToast('👑 Админка открыта');
         } else {
@@ -1365,9 +1676,11 @@
       function lockAdmin() {
         state.adminUnlocked = false;
         closeGiveawayResultsModal();
+        closeSantaResultModal();
         renderAdminVisibility();
         renderCatalog();
         renderFaq();
+        renderNewYear();
         saveState(false);
         showToast('Админка скрыта');
       }
@@ -1425,6 +1738,12 @@
           const word = n % 10 === 1 && n % 100 !== 11 ? 'позиция' : (n % 10 >= 2 && n % 10 <= 4 && (n % 100 < 10 || n % 100 >= 20) ? 'позиции' : 'позиций');
           hcCount.textContent = `${n} ${word}`;
         }
+
+        const ny = normalizeNewYear(state.newYear);
+        const hnyBadge = document.getElementById('homeNewYearBadge');
+        const hnySub = document.getElementById('homeNewYearSub');
+        if (hnyBadge) hnyBadge.textContent = ny.open ? '20–31 дек' : 'Закрыто';
+        if (hnySub) hnySub.textContent = `Мин. покупка: ${ny.minPurchase} • Записок: ${ny.letters.length}`;
       }
 
       function getSortedEntries(entries, sortMode) {
@@ -1596,6 +1915,202 @@
         renderGiveaway();
         renderHome();
         showToast('Заявка добавлена (+1 участник) ✨');
+      }
+
+      function renderNewYear() {
+        const ny = normalizeNewYear(state.newYear);
+        state.newYear = ny;
+
+        const pill = document.getElementById('nyStatusPill');
+        if (pill) {
+          pill.textContent = ny.open ? 'Приём открыт • Итоги 1 января' : 'Приём закрыт • Итоги 1 января';
+          pill.className = ny.open
+            ? 'px-3 py-1 rounded-full text-xs font-bold bg-emerald-500/15 text-emerald-700 dark:text-emerald-300'
+            : 'px-3 py-1 rounded-full text-xs font-bold bg-pink-500/15 text-pink-700 dark:text-pink-300';
+        }
+
+        const minDisp = document.getElementById('nyMinPurchaseDisplay');
+        const minRule = document.getElementById('nyMinPurchaseRule');
+        if (minDisp) minDisp.textContent = ny.minPurchase;
+        if (minRule) minRule.textContent = ny.minPurchase;
+
+        const admOpen = document.getElementById('admNyOpen');
+        const admMin = document.getElementById('admNyMinPurchase');
+        const admCount = document.getElementById('admSantaCount');
+        if (admOpen) admOpen.checked = Boolean(ny.open);
+        if (admMin && document.activeElement !== admMin) admMin.value = ny.minPurchase;
+        if (admCount) admCount.textContent = String(ny.letters.length);
+
+        const sel = document.getElementById('admSantaManualSelect');
+        if (sel) {
+          const prev = sel.value;
+          sel.innerHTML = `<option value="">✍️ Выбрать письмо вручную...</option>` + ny.letters
+            .map((l, idx) => `<option value="${escapeAttr(l.id)}">#${idx + 1}: ${escapeHtml(l.roblox)} (${escapeHtml(l.tg)}) — ${escapeHtml(l.wish.slice(0, 36))}</option>`)
+            .join('');
+          if (prev && ny.letters.some((l) => l.id === prev)) sel.value = prev;
+        }
+
+        const preview = document.getElementById('admSantaWinnerPreview');
+        if (preview) {
+          if (ny.winner && (ny.winner.roblox || ny.winner.tg)) {
+            const modeLabel = ny.winner.mode === 'manual' ? 'Вручную' : 'Рандом';
+            preview.innerHTML = `<strong>${escapeHtml(modeLabel)}:</strong> ${escapeHtml(ny.winner.roblox || '')} <span style="color: var(--text-muted);">${escapeHtml(ny.winner.tg || '')}</span> — ${escapeHtml(ny.winner.wish || '')}`;
+          } else {
+            preview.textContent = 'Победитель ещё не выбран.';
+          }
+        }
+
+        const listEl = document.getElementById('admSantaLettersList');
+        if (listEl) {
+          if (!ny.letters.length) {
+            listEl.innerHTML = `<p class="text-xs" style="color: var(--text-muted);">Записок Санте пока нет.</p>`;
+          } else {
+            listEl.innerHTML = ny.letters
+              .slice()
+              .reverse()
+              .map((l, revIdx) => {
+                const num = ny.letters.length - revIdx;
+                return `
+                  <div class="rounded-xl p-2.5 bg-white/90 dark:bg-white/10 border border-pink-200/60 dark:border-pink-800/40 text-xs space-y-1">
+                    <div class="flex items-center justify-between gap-2">
+                      <div class="min-w-0">
+                        <span class="font-bold text-pink-600 dark:text-pink-300">#${num}</span>
+                        <strong class="ml-1">${escapeHtml(l.roblox)}</strong>
+                        <span class="ml-1" style="color: var(--text-muted);">${escapeHtml(l.tg)}</span>
+                        <span class="ml-1.5 px-2 py-0.5 rounded-full text-[10px] font-semibold bg-pink-100 text-pink-700 dark:bg-pink-950/70 dark:text-pink-200">${escapeHtml(l.platform)}</span>
+                      </div>
+                      <button type="button" data-action="delete-santa-letter" data-letter-id="${escapeAttr(l.id)}" class="shrink-0 whitespace-nowrap text-[11px] font-semibold text-rose-600 dark:text-rose-400 cursor-pointer">
+                        Удалить
+                      </button>
+                    </div>
+                    <div class="leading-snug">${escapeHtml(l.wish)}</div>
+                  </div>
+                `;
+              })
+              .join('');
+          }
+        }
+      }
+
+      function submitSantaLetter(e) {
+        e.preventDefault();
+        if (!state.newYear.open) {
+          showToast('Приём записок Санте сейчас закрыт');
+          return;
+        }
+        const roblox = (document.getElementById('santaRoblox')?.value || '').trim();
+        const tgRaw = (document.getElementById('santaTg')?.value || '').trim();
+        const platform = document.getElementById('santaPlatform')?.value || 'Roblox (Adopt Me! / Робуксы)';
+        const wish = (document.getElementById('santaWish')?.value || '').trim();
+        if (!roblox || !tgRaw || !wish) return;
+
+        state.newYear.letters.push({
+          id: `ny_${Date.now()}_${Math.random().toString(36).slice(2, 6)}`,
+          roblox,
+          tg: tgRaw.startsWith('@') ? tgRaw : `@${tgRaw}`,
+          platform,
+          wish,
+          at: new Date().toISOString()
+        });
+
+        e.target.reset();
+        saveState(true);
+        renderNewYear();
+        renderHome();
+        showToast('Записка отправлена Санте 🎅');
+      }
+
+      function saveSantaSettings() {
+        const ny = normalizeNewYear(state.newYear);
+        ny.open = Boolean(document.getElementById('admNyOpen')?.checked);
+        const minVal = (document.getElementById('admNyMinPurchase')?.value || '').trim();
+        if (minVal) ny.minPurchase = minVal;
+        state.newYear = ny;
+        saveState(true);
+        renderNewYear();
+        renderHome();
+        showToast('Настройки новогоднего ивента сохранены');
+      }
+
+      function pickSantaRandom() {
+        const letters = state.newYear.letters || [];
+        if (!letters.length) {
+          showToast('Нет записок для выбора');
+          return;
+        }
+        const picked = letters[Math.floor(Math.random() * letters.length)];
+        state.newYear.winner = {
+          mode: 'random',
+          roblox: picked.roblox,
+          tg: picked.tg,
+          platform: picked.platform,
+          wish: picked.wish
+        };
+        saveState(true);
+        renderNewYear();
+        openSantaResultModal();
+        showToast('Письмо Санты выбрано рандомно 🎲');
+      }
+
+      function pickSantaManual() {
+        const sel = document.getElementById('admSantaManualSelect');
+        const id = sel ? sel.value : '';
+        const letters = state.newYear.letters || [];
+        const picked = letters.find((l) => l.id === id);
+        if (!picked) {
+          showToast('Выберите записку из списка');
+          return;
+        }
+        state.newYear.winner = {
+          mode: 'manual',
+          roblox: picked.roblox,
+          tg: picked.tg,
+          platform: picked.platform,
+          wish: picked.wish
+        };
+        saveState(true);
+        renderNewYear();
+        openSantaResultModal();
+        showToast('Победитель письма Санты назначен ✍️');
+      }
+
+      function deleteSantaLetter(id) {
+        state.newYear.letters = (state.newYear.letters || []).filter((l) => l.id !== id);
+        saveState(true);
+        renderNewYear();
+        renderHome();
+        showToast('Записка удалена');
+      }
+
+      function clearSantaLetters() {
+        state.newYear.letters = [];
+        state.newYear.winner = null;
+        saveState(true);
+        renderNewYear();
+        renderHome();
+        showToast('Записки очищены');
+      }
+
+      function copySantaList() {
+        const letters = state.newYear.letters || [];
+        if (!letters.length) {
+          showToast('Список записок пуст');
+          return;
+        }
+        const text = letters
+          .map((l, i) => `${i + 1}. ${l.roblox} (${l.tg}) [${l.platform}] — ${l.wish}`)
+          .join('\n');
+        copyText(text, 'Список записок скопирован');
+      }
+
+      function copySantaWinner() {
+        const w = state.newYear.winner;
+        if (!w) {
+          showToast('Победитель ещё не выбран');
+          return;
+        }
+        const text = `🎅 Итог письма Санты (${w.mode === 'manual' ? 'Вручную' : 'Рандом'}): ${w.roblox} (${w.tg}) — ${w.wish}`;
+        copyText(text, 'Итог скопирован');
       }
 
       function renderServers() {
@@ -1916,6 +2431,7 @@
         loadServerToAdmin();
         renderAdminGiveawayEntries();
         renderAdminWinnersRows();
+        renderNewYear();
       }
 
       function applyOpeningsCount(rawCount) {
@@ -2313,6 +2829,7 @@
         const payload = {
           openingsCount: clampOpenings(state.openingsCount),
           giveaway: state.giveaway,
+          newYear: state.newYear,
           servers: state.servers,
           catalog: state.catalog,
           faq: state.faq
@@ -2350,9 +2867,10 @@
                 winners: normalizeWinners(data.giveaway.winners, wc)
               };
             }
+            if (data.newYear) state.newYear = normalizeNewYear(data.newYear);
             if (Array.isArray(data.servers)) state.servers = normalizeServers(data.servers);
-            if (Array.isArray(data.catalog)) state.catalog = data.catalog;
-            if (Array.isArray(data.faq)) state.faq = data.faq;
+            if (Array.isArray(data.catalog) && data.catalog.length) state.catalog = data.catalog;
+            if (Array.isArray(data.faq) && data.faq.length) state.faq = data.faq;
             saveState(false);
             renderAll();
             if (notify) showToast('Данные загружены из облака');
@@ -2392,6 +2910,13 @@
             return;
           }
 
+          const santaModal = document.getElementById('santaResultModal');
+          const santaCard = document.getElementById('santaResultCard');
+          if (santaModal && !santaModal.classList.contains('hidden') && santaCard && !santaCard.contains(e.target)) {
+            closeSantaResultModal();
+            return;
+          }
+
           const actionEl = e.target.closest('[data-action]');
           if (!actionEl) return;
           const action = actionEl.dataset.action;
@@ -2408,6 +2933,24 @@
             openGiveawayResultsModal();
           } else if (action === 'copy-winners-summary') {
             copyWinnersSummary();
+          } else if (action === 'close-santa-modal') {
+            closeSantaResultModal();
+          } else if (action === 'open-santa-modal') {
+            openSantaResultModal();
+          } else if (action === 'save-santa-settings') {
+            saveSantaSettings();
+          } else if (action === 'roll-santa-random') {
+            pickSantaRandom();
+          } else if (action === 'pick-santa-manual') {
+            pickSantaManual();
+          } else if (action === 'delete-santa-letter') {
+            deleteSantaLetter(actionEl.dataset.letterId);
+          } else if (action === 'clear-santa-letters') {
+            clearSantaLetters();
+          } else if (action === 'copy-santa-list') {
+            copySantaList();
+          } else if (action === 'copy-santa-winner') {
+            copySantaWinner();
           } else if (action === 'set-winner-mode') {
             setWinnerMode(actionEl.dataset.placeIdx, actionEl.dataset.mode);
           } else if (action === 'set-all-winners-mode') {
@@ -2497,6 +3040,8 @@
         document.addEventListener('submit', (e) => {
           if (e.target && e.target.id === 'giveawayForm') {
             submitGiveawayEntry(e);
+          } else if (e.target && e.target.id === 'santaForm') {
+            submitSantaLetter(e);
           } else if (e.target && e.target.id === 'serverRequestForm') {
             e.preventDefault();
             submitServerRequest(e.target);
@@ -2550,7 +3095,10 @@
           } else if (e.key === 'Escape') {
             const modal = document.getElementById('adminPasswordModal');
             const resultsModal = document.getElementById('giveawayResultsModal');
-            if (resultsModal && !resultsModal.classList.contains('hidden')) {
+            const santaModal = document.getElementById('santaResultModal');
+            if (santaModal && !santaModal.classList.contains('hidden')) {
+              closeSantaResultModal();
+            } else if (resultsModal && !resultsModal.classList.contains('hidden')) {
               closeGiveawayResultsModal();
             } else if (modal && !modal.classList.contains('hidden')) {
               closeAdminPasswordModal();
@@ -2565,6 +3113,7 @@
         renderGiveaway();
         renderServers();
         renderCatalog();
+        renderNewYear();
         renderFaq();
         renderHome();
         if (state.adminUnlocked) syncAdminInputs();

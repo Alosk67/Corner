@@ -2,8 +2,9 @@
 <html lang="ru">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
   <title>· ✧ 𝓢𝓪𝓴𝔂𝓻𝓪’𝓼 𝓒𝓸𝓻𝓷𝓮𝓻 ✧ ·</title>
+  <script src="https://telegram.org/js/telegram-web-app.js"></script>
   <script src="https://cdn.tailwindcss.com"></script>
   <script>
     tailwind.config = {
@@ -18,6 +19,7 @@
   />
   <style>
     :root {
+      --tg-vh: 100dvh;
       --bg-top: #fff5f9;
       --bg-mid: #ffe8f2;
       --bg-bot: #fff9fc;
@@ -45,13 +47,22 @@
       box-sizing: border-box;
     }
 
+    html, body {
+      width: 100%;
+      max-width: 100%;
+      overflow-x: hidden;
+    }
+
     body {
       margin: 0;
-      min-height: 100vh;
+      min-height: var(--tg-vh);
+      padding-top: env(safe-area-inset-top);
+      padding-bottom: env(safe-area-inset-bottom);
+      padding-left: env(safe-area-inset-left);
+      padding-right: env(safe-area-inset-right);
       background: linear-gradient(165deg, var(--bg-top) 0%, var(--bg-mid) 52%, var(--bg-bot) 100%);
       color: var(--text-main);
       font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
-      overflow-x: hidden;
       transition: background 0.25s ease, color 0.25s ease;
     }
 
@@ -335,7 +346,7 @@
     </div>
   </div>
 
-  <div class="relative z-10 max-w-4xl mx-auto px-4 py-5 sm:py-7">
+  <div class="relative z-10 w-full max-w-6xl mx-auto px-3 sm:px-5 py-4 sm:py-6">
     <header class="glass-card rounded-3xl p-4 sm:p-5 mb-4">
       <div class="flex flex-wrap items-start justify-between gap-2">
         <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-[11px] sm:text-xs font-semibold bg-pink-100/90 text-pink-700 dark:bg-pink-950/70 dark:text-pink-200">
@@ -655,7 +666,6 @@
         </div>
         <textarea id="admGwDesc" rows="2" placeholder="Описание розыгрыша" class="w-full px-3 py-2 rounded-xl text-xs bg-white dark:bg-white/10 border border-pink-200 dark:border-pink-800/60"></textarea>
 
-        <!-- Блок выбора победителей и мест (только админу) -->
         <div class="rounded-2xl p-3.5 bg-pink-50/80 dark:bg-white/5 border border-pink-200/70 dark:border-pink-800/40 space-y-3">
           <div class="flex flex-wrap items-center justify-between gap-2.5">
             <div>
@@ -1025,7 +1035,6 @@
           </div>
         </div>
 
-        <!-- Выбор письма Санты (только админу) -->
         <div class="rounded-2xl p-3.5 bg-pink-50/80 dark:bg-white/5 border border-pink-200/70 dark:border-pink-800/40 space-y-3">
           <div class="flex flex-wrap items-center justify-between gap-2">
             <h4 class="text-xs sm:text-sm font-extrabold">🎁 Выбор письма Санты (только админу)</h4>
@@ -1053,7 +1062,6 @@
           </div>
         </div>
 
-        <!-- Список записок -->
         <div class="rounded-2xl p-3.5 bg-pink-50/75 dark:bg-white/5 border border-pink-200/70 dark:border-pink-800/40 space-y-2.5">
           <div class="flex flex-wrap items-center justify-between gap-2">
             <h4 class="text-xs sm:text-sm font-extrabold">Поступившие записки (<span id="admSantaCount">0</span>)</h4>
@@ -1105,7 +1113,6 @@
       const STORAGE_KEY = 'sakyras_corner_portal_v4';
       const LEGACY_STORAGE_KEY = 'sakyras_corner_portal_v3';
       const SECRET_CODE = 'Lloydlloyd3';
-      const DEFAULT_FIREBASE_URL = 'https://corner-11b71-default-rtdb.europe-west1.firebasedatabase.app';
       const MAX_SLOTS = 30;
       const MIN_OPENINGS = 0;
       const MAX_OPENINGS = 10;
@@ -1119,6 +1126,30 @@
         houses: 'Дома',
         robux: 'Робуксы'
       };
+
+      function initTelegramWebApp() {
+        const tg = window.Telegram && window.Telegram.WebApp;
+        if (!tg) return;
+        try {
+          tg.ready();
+          tg.expand();
+          if (typeof tg.requestFullscreen === 'function') {
+            tg.requestFullscreen();
+          }
+          const applyViewport = () => {
+            const h = tg.viewportStableHeight || tg.viewportHeight;
+            if (h && h > 0) {
+              document.documentElement.style.setProperty('--tg-vh', `${h}px`);
+            }
+          };
+          applyViewport();
+          if (typeof tg.onEvent === 'function') {
+            tg.onEvent('viewportChanged', applyViewport);
+          }
+        } catch {
+          // ignore if outside Telegram
+        }
+      }
 
       function cloneData(obj) {
         return JSON.parse(JSON.stringify(obj));
@@ -1380,7 +1411,6 @@
       }
 
       let state = loadState();
-      if (!state.firebaseUrl) state.firebaseUrl = DEFAULT_FIREBASE_URL;
 
       function saveState(pushCloud) {
         try {
@@ -3122,6 +3152,7 @@
       }
 
       function boot() {
+        initTelegramWebApp();
         initSakura();
         bindEvents();
         renderAll();
@@ -3129,9 +3160,6 @@
         setInterval(updateClock, 1000);
         if (state.firebaseUrl) {
           pullFromCloud(false);
-          setInterval(() => {
-            if (!state.adminUnlocked && !document.hidden) pullFromCloud(false);
-          }, 30000);
         }
       }
 

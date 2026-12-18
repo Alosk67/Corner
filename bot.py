@@ -1,4 +1,3 @@
-
 import logging
 import os
 import threading
@@ -81,8 +80,16 @@ def main():
     if not WEBAPP_URL.startswith("https://"):
         raise RuntimeError("WEBAPP_URL должен использовать HTTPS.")
 
-    if not os.path.isfile(os.path.join(BASE_DIR, "index.html")):
-        raise RuntimeError("Не найден index.html!")
+    index_path = os.path.join(BASE_DIR, "index.html")
+    if not os.path.isfile(index_path):
+        files = os.listdir(BASE_DIR)
+        logger.error("index.html не найден. Файлы в %s: %r", BASE_DIR, files)
+        html_files = [f for f in files if f.lower().endswith(".html")]
+        if not html_files:
+            raise RuntimeError("Не найден index.html!")
+        import shutil
+        shutil.copyfile(os.path.join(BASE_DIR, html_files[0]), index_path)
+        logger.warning("Использую %s как index.html", html_files[0])
 
     web_thread = threading.Thread(
         target=start_web_server,

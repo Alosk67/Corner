@@ -2,9 +2,8 @@
 <html lang="ru">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>· ✧ 𝓢𝓪𝓴𝔂𝓻𝓪’𝓼 𝓒𝓸𝓻𝓷𝓮𝓻 ✧ ·</title>
-  <script src="https://telegram.org/js/telegram-web-app.js"></script>
   <script src="https://cdn.tailwindcss.com"></script>
   <script>
     tailwind.config = {
@@ -19,7 +18,6 @@
   />
   <style>
     :root {
-      --tg-vh: 100dvh;
       --bg-top: #fff5f9;
       --bg-mid: #ffe8f2;
       --bg-bot: #fff9fc;
@@ -47,22 +45,13 @@
       box-sizing: border-box;
     }
 
-    html, body {
-      width: 100%;
-      max-width: 100%;
-      overflow-x: hidden;
-    }
-
     body {
       margin: 0;
-      min-height: var(--tg-vh);
-      padding-top: env(safe-area-inset-top);
-      padding-bottom: env(safe-area-inset-bottom);
-      padding-left: env(safe-area-inset-left);
-      padding-right: env(safe-area-inset-right);
+      min-height: 100vh;
       background: linear-gradient(165deg, var(--bg-top) 0%, var(--bg-mid) 52%, var(--bg-bot) 100%);
       color: var(--text-main);
       font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      overflow-x: hidden;
       transition: background 0.25s ease, color 0.25s ease;
     }
 
@@ -346,7 +335,7 @@
     </div>
   </div>
 
-  <div class="relative z-10 w-full max-w-6xl mx-auto px-3 sm:px-5 py-4 sm:py-6">
+  <div class="relative z-10 max-w-4xl mx-auto px-4 py-5 sm:py-7">
     <header class="glass-card rounded-3xl p-4 sm:p-5 mb-4">
       <div class="flex flex-wrap items-start justify-between gap-2">
         <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-[11px] sm:text-xs font-semibold bg-pink-100/90 text-pink-700 dark:bg-pink-950/70 dark:text-pink-200">
@@ -556,7 +545,7 @@
       <div class="admin-inline-block hidden glass-card rounded-3xl p-5 sm:p-6 border-2 border-pink-400/50 space-y-3">
         <div class="flex items-center justify-between gap-2">
           <h3 class="text-base font-extrabold">👑 Админка • Облачная база</h3>
-          <span id="cloudStatusLabel" class="text-xs font-semibold text-pink-600 dark:text-pink-300">Локально</span>
+          <span id="cloudStatusLabel" class="text-xs font-semibold text-pink-600 dark:text-pink-300">Подключено</span>
         </div>
         <p class="text-xs" style="color: var(--text-muted);">
           URL базы Firebase RTDB вида <code class="px-1 rounded bg-white/70 dark:bg-black/30">https://xxx-default-rtdb.firebaseio.com</code>
@@ -1112,6 +1101,7 @@
     (function () {
       const STORAGE_KEY = 'sakyras_corner_portal_v4';
       const LEGACY_STORAGE_KEY = 'sakyras_corner_portal_v3';
+      const DEFAULT_FIREBASE_URL = 'https://corner-11b71-default-rtdb.europe-west1.firebasedatabase.app';
       const SECRET_CODE = 'Lloydlloyd3';
       const MAX_SLOTS = 30;
       const MIN_OPENINGS = 0;
@@ -1127,32 +1117,12 @@
         robux: 'Робуксы'
       };
 
-      function initTelegramWebApp() {
-        const tg = window.Telegram && window.Telegram.WebApp;
-        if (!tg) return;
-        try {
-          tg.ready();
-          tg.expand();
-          if (typeof tg.requestFullscreen === 'function') {
-            tg.requestFullscreen();
-          }
-          const applyViewport = () => {
-            const h = tg.viewportStableHeight || tg.viewportHeight;
-            if (h && h > 0) {
-              document.documentElement.style.setProperty('--tg-vh', `${h}px`);
-            }
-          };
-          applyViewport();
-          if (typeof tg.onEvent === 'function') {
-            tg.onEvent('viewportChanged', applyViewport);
-          }
-        } catch {
-          // ignore if outside Telegram
-        }
-      }
-
       function cloneData(obj) {
         return JSON.parse(JSON.stringify(obj));
+      }
+
+      function normalizeDbUrl(url) {
+        return String(url || '').trim().replace(/\/+$/, '');
       }
 
       function clampOpenings(val) {
@@ -1202,7 +1172,7 @@
 
       const DEFAULT_STATE = {
         theme: 'light',
-        firebaseUrl: '',
+        firebaseUrl: DEFAULT_FIREBASE_URL,
         adminUnlocked: false,
         activeTab: 'home',
         openingsCount: 4,
@@ -1377,9 +1347,14 @@
             ? parsed.faq
             : cloneData(DEFAULT_STATE.faq);
 
+          const firebaseUrl =
+            typeof parsed.firebaseUrl === 'string' && parsed.firebaseUrl.trim()
+              ? normalizeDbUrl(parsed.firebaseUrl)
+              : DEFAULT_FIREBASE_URL;
+
           return {
             theme: parsed.theme === 'dark' ? 'dark' : 'light',
-            firebaseUrl: typeof parsed.firebaseUrl === 'string' ? parsed.firebaseUrl : '',
+            firebaseUrl,
             adminUnlocked: Boolean(parsed.adminUnlocked),
             activeTab: VALID_TABS.includes(parsed.activeTab) ? parsed.activeTab : 'home',
             openingsCount,
@@ -1418,7 +1393,7 @@
         } catch {
           // ignore storage quota errors
         }
-        if (pushCloud && state.firebaseUrl) {
+        if (pushCloud) {
           pushToCloud().catch(() => {});
         }
       }
@@ -2430,8 +2405,9 @@
       function syncAdminInputs() {
         const fbInput = document.getElementById('firebaseUrlInput');
         const cloudLabel = document.getElementById('cloudStatusLabel');
-        if (fbInput) fbInput.value = state.firebaseUrl || '';
-        if (cloudLabel) cloudLabel.textContent = state.firebaseUrl ? 'Подключено' : 'Локально';
+        const url = normalizeDbUrl(state.firebaseUrl || DEFAULT_FIREBASE_URL);
+        if (fbInput) fbInput.value = url;
+        if (cloudLabel) cloudLabel.textContent = url ? 'Подключено' : 'Локально';
 
         const gw = state.giveaway;
         const admGwActive = document.getElementById('admGwActive');
@@ -2837,27 +2813,24 @@
         showToast('Вопрос удалён');
       }
 
-      function normalizeDbUrl(url) {
-        return String(url || '').trim().replace(/\/+$/, '');
+      function getCloudUrl() {
+        return normalizeDbUrl(state.firebaseUrl || DEFAULT_FIREBASE_URL);
       }
 
       function saveFirebaseConfig() {
-        const url = normalizeDbUrl(document.getElementById('firebaseUrlInput')?.value || '');
-        state.firebaseUrl = url;
+        const url = normalizeDbUrl(document.getElementById('firebaseUrlInput')?.value || DEFAULT_FIREBASE_URL);
+        state.firebaseUrl = url || DEFAULT_FIREBASE_URL;
         const label = document.getElementById('cloudStatusLabel');
-        if (label) label.textContent = url ? 'Подключено' : 'Локально';
+        if (label) label.textContent = 'Подключено';
         saveState(false);
-        if (url) {
-          pushToCloud()
-            .then(() => showToast('Отправлено в облако'))
-            .catch(() => showToast('Ошибка отправки'));
-        } else {
-          showToast('Облако отключено');
-        }
+        pushToCloud()
+          .then(() => showToast('Отправлено в облако'))
+          .catch(() => showToast('Ошибка отправки'));
       }
 
       async function pushToCloud() {
-        if (!state.firebaseUrl) return;
+        const url = getCloudUrl();
+        if (!url) return;
         const payload = {
           openingsCount: clampOpenings(state.openingsCount),
           giveaway: state.giveaway,
@@ -2866,7 +2839,7 @@
           catalog: state.catalog,
           faq: state.faq
         };
-        const res = await fetch(`${normalizeDbUrl(state.firebaseUrl)}/portal.json`, {
+        const res = await fetch(`${url}/portal.json`, {
           method: 'PUT',
           headers: { 'Content-Type': 'application/json' },
           body: JSON.stringify(payload)
@@ -2875,12 +2848,13 @@
       }
 
       async function pullFromCloud(notify) {
-        if (!state.firebaseUrl) {
+        const url = getCloudUrl();
+        if (!url) {
           if (notify) showToast('Укажите URL базы Firebase');
           return;
         }
         try {
-          const res = await fetch(`${normalizeDbUrl(state.firebaseUrl)}/portal.json`);
+          const res = await fetch(`${url}/portal.json?t=${Date.now()}`, { cache: 'no-store' });
           if (!res.ok) throw new Error('HTTP ' + res.status);
           const data = await res.json();
           if (data && typeof data === 'object') {
@@ -3137,6 +3111,12 @@
             }
           }
         });
+
+        document.addEventListener('visibilitychange', () => {
+          if (document.visibilityState === 'visible' && !isTypingInForm()) {
+            pullFromCloud(false);
+          }
+        });
       }
 
       function renderAll() {
@@ -3152,15 +3132,15 @@
       }
 
       function boot() {
-        initTelegramWebApp();
         initSakura();
         bindEvents();
         renderAll();
         updateClock();
         setInterval(updateClock, 1000);
-        if (state.firebaseUrl) {
-          pullFromCloud(false);
-        }
+        pullFromCloud(false);
+        setInterval(() => {
+          if (!isTypingInForm()) pullFromCloud(false);
+        }, 30000);
       }
 
       if (document.readyState === 'loading') {

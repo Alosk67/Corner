@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>Sakyra's Corner</title>
+<title>· ✧ 𝓢𝓪𝓴𝔂𝓻𝓪'𝓼 𝓒𝓸𝓻𝓷𝓮𝓻 ✧ ·</title>
 <script src="https://cdn.tailwindcss.com"></script>
 <script>
 tailwind.config = {
@@ -129,13 +129,13 @@ html.dark .glass-card {
   outline: none !important;
 }
 .brand-title {
-  font-family: 'Alex Brush', 'Marck Script', cursive;
-  font-weight: 400;
+  font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  font-weight: 700;
   letter-spacing: 0.01em;
   color: var(--text-main);
   text-shadow: none !important;
   filter: none !important;
-  line-height: 1.15;
+  line-height: 1.25;
 }
 .no-scrollbar::-webkit-scrollbar { display: none; }
 .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
@@ -175,7 +175,7 @@ html.dark .glass-card {
 >
   <div id="adminModalCard" class="glass-card w-full max-w-xs rounded-3xl p-5 space-y-3 border border-pink-300/60 dark:border-pink-700/50">
     <div class="flex items-center justify-between gap-2">
-      <h3 id="adminModalTitle" class="text-sm font-extrabold">Вход в админку</h3>
+      <h3 id="adminModalTitle" class="text-sm font-extrabold">👑 Вход в админку</h3>
       <button type="button" data-action="close-admin-modal" class="tab-pill shrink-0 whitespace-nowrap px-2.5 py-0.5 rounded-full text-xs font-bold cursor-pointer" aria-label="Закрыть">X</button>
     </div>
     <p class="text-xs" style="color: var(--text-muted);">Введите код доступа для открытия панели администратора.</p>
@@ -200,7 +200,7 @@ html.dark .glass-card {
     <div class="flex items-center justify-between gap-2">
       <div>
         <span class="inline-block px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-pink-100 text-pink-700 dark:bg-pink-950/80 dark:text-pink-200 mb-1">Только админу</span>
-        <h3 id="giveawayResultsTitle" class="text-base sm:text-lg font-extrabold">Итоги розыгрыша</h3>
+        <h3 id="giveawayResultsTitle" class="text-base sm:text-lg font-extrabold">🎁 Итоги розыгрыша</h3>
       </div>
       <button type="button" data-action="close-results-modal" class="tab-pill shrink-0 whitespace-nowrap px-2.5 py-1 rounded-full text-xs font-bold cursor-pointer" aria-label="Закрыть">X</button>
     </div>
@@ -224,7 +224,7 @@ html.dark .glass-card {
     <div class="flex items-center justify-between gap-2">
       <div>
         <span class="inline-block px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-pink-100 text-pink-700 dark:bg-pink-950/80 dark:text-pink-200 mb-1">Только админу</span>
-        <h3 id="santaResultTitle" class="text-base sm:text-lg font-extrabold">Выбранное письмо Санты</h3>
+        <h3 id="santaResultTitle" class="text-base sm:text-lg font-extrabold">🎅 Выбранное письмо Санты</h3>
       </div>
       <button type="button" data-action="close-santa-modal" class="tab-pill shrink-0 whitespace-nowrap px-2.5 py-1 rounded-full text-xs font-bold cursor-pointer" aria-label="Закрыть">X</button>
     </div>
@@ -253,6 +253,7 @@ html.dark .glass-card {
             <span id="themeLabel">Ярко</span>
           </button>
           <button id="adminToggleBtn" type="button" data-action="toggle-admin" class="tab-pill shrink-0 whitespace-nowrap inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-xs sm:text-sm font-semibold cursor-pointer">
+            <span>👑</span>
             <span>Админка</span>
           </button>
         </div>
@@ -263,7 +264,7 @@ html.dark .glass-card {
       </div>
     </div>
     <div class="mt-1 sm:-mt-6 sm:pr-44">
-      <h1 class="brand-title text-[24px] sm:text-3xl select-all">Sakyra's Corner</h1>
+      <h1 class="brand-title text-[20px] sm:text-2xl select-all">· ✧ 𝓢𝓪𝓴𝔂𝓻𝓪'𝓼 𝓒𝓸𝓻𝓷𝓮𝓻 ✧ ·</h1>
       <p class="text-xs sm:text-sm mt-1" style="color: var(--text-muted);">
         <strong class="font-semibold" style="color: var(--text-main);">@Sakyra333_Corner</strong>
       </p>
@@ -272,12 +273,12 @@ html.dark .glass-card {
 
   <!-- 6 горизонтальных вкладок -->
   <nav id="mainNav" class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-1 mb-4" aria-label="Разделы портала">
-    <button type="button" data-action="switch-tab" data-tab="home" class="tab-pill active shrink-0 whitespace-nowrap inline-flex items-center gap-1.5 px-4 py-2 rounded-full text-xs sm:text-sm font-semibold cursor-pointer"><span>Главная</span></button>
-    <button type="button" data-action="switch-tab" data-tab="giveaway" class="tab-pill shrink-0 whitespace-nowrap inline-flex items-center gap-1.5 px-4 py-2 rounded-full text-xs sm:text-sm font-semibold cursor-pointer"><span>Розыгрыш</span></button>
-    <button type="button" data-action="switch-tab" data-tab="servers" class="tab-pill shrink-0 whitespace-nowrap inline-flex items-center gap-1.5 px-4 py-2 rounded-full text-xs sm:text-sm font-semibold cursor-pointer"><span>Фарм-сервер</span></button>
-    <button type="button" data-action="switch-tab" data-tab="catalog" class="tab-pill shrink-0 whitespace-nowrap inline-flex items-center gap-1.5 px-4 py-2 rounded-full text-xs sm:text-sm font-semibold cursor-pointer"><span>Каталог</span></button>
-    <button type="button" data-action="switch-tab" data-tab="newyear" class="tab-pill shrink-0 whitespace-nowrap inline-flex items-center gap-1.5 px-4 py-2 rounded-full text-xs sm:text-sm font-semibold cursor-pointer"><span>Новый год</span></button>
-    <button type="button" data-action="switch-tab" data-tab="help" class="tab-pill shrink-0 whitespace-nowrap inline-flex items-center gap-1.5 px-4 py-2 rounded-full text-xs sm:text-sm font-semibold cursor-pointer"><span>? Помощь</span></button>
+    <button type="button" data-action="switch-tab" data-tab="home" class="tab-pill active shrink-0 whitespace-nowrap inline-flex items-center gap-1.5 px-4 py-2 rounded-full text-xs sm:text-sm font-semibold cursor-pointer"><span>🏠</span><span>Главная</span></button>
+    <button type="button" data-action="switch-tab" data-tab="giveaway" class="tab-pill shrink-0 whitespace-nowrap inline-flex items-center gap-1.5 px-4 py-2 rounded-full text-xs sm:text-sm font-semibold cursor-pointer"><span>🎁</span><span>Розыгрыш</span></button>
+    <button type="button" data-action="switch-tab" data-tab="servers" class="tab-pill shrink-0 whitespace-nowrap inline-flex items-center gap-1.5 px-4 py-2 rounded-full text-xs sm:text-sm font-semibold cursor-pointer"><span>🌸</span><span>Фарм-сервер</span></button>
+    <button type="button" data-action="switch-tab" data-tab="catalog" class="tab-pill shrink-0 whitespace-nowrap inline-flex items-center gap-1.5 px-4 py-2 rounded-full text-xs sm:text-sm font-semibold cursor-pointer"><span>🛍️</span><span>Каталог</span></button>
+    <button type="button" data-action="switch-tab" data-tab="newyear" class="tab-pill shrink-0 whitespace-nowrap inline-flex items-center gap-1.5 px-4 py-2 rounded-full text-xs sm:text-sm font-semibold cursor-pointer"><span>🎅</span><span>Новый год</span></button>
+    <button type="button" data-action="switch-tab" data-tab="help" class="tab-pill shrink-0 whitespace-nowrap inline-flex items-center gap-1.5 px-4 py-2 rounded-full text-xs sm:text-sm font-semibold cursor-pointer"><span>❓</span><span>Помощь</span></button>
   </nav>
 
   <!-- ВКЛАДКА 1: ГЛАВНАЯ -->
@@ -286,7 +287,7 @@ html.dark .glass-card {
       <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
         <div>
           <span class="inline-flex items-center gap-1 px-3 py-1 rounded-full text-xs font-semibold bg-pink-100/90 text-pink-700 dark:bg-pink-950/70 dark:text-pink-200 mb-2">
-            <span>Добро пожаловать в уголок Сакуры</span>
+            <span>🌸 Добро пожаловать в уголок Сакуры</span>
           </span>
           <h2 class="text-xl sm:text-2xl font-extrabold">Всё самое важное в одном месте</h2>
           <p class="text-xs sm:text-sm mt-1" style="color: var(--text-muted);">
@@ -294,14 +295,14 @@ html.dark .glass-card {
           </p>
         </div>
         <button id="goServersBtn" type="button" data-action="switch-tab" data-tab="servers" class="btn-magenta shrink-0 whitespace-nowrap inline-flex items-center gap-1.5 px-4 py-2.5 rounded-full text-xs sm:text-sm font-semibold cursor-pointer">
-          <span>К фарм-серверам</span>
+          <span>🌸 К фарм-серверам</span>
         </button>
       </div>
 
       <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5 mt-2">
         <div data-action="switch-tab" data-goto-tab="servers" class="cursor-pointer rounded-2xl p-4 bg-pink-50/75 dark:bg-white/5 border border-pink-200/70 dark:border-pink-800/40">
           <div class="flex items-center justify-between gap-2 mb-2">
-            <span class="text-[11px] font-bold uppercase tracking-wider text-pink-600 dark:text-pink-300">Фарм-сервер</span>
+            <span class="text-[11px] font-bold uppercase tracking-wider text-pink-600 dark:text-pink-300">🌸 Фарм-сервер</span>
             <span id="homeServerBadge" class="px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-white dark:bg-pink-950/70 text-pink-700 dark:text-pink-200">Ожидание</span>
           </div>
           <div id="homeServerTitle" class="text-base font-bold">Сервер #1 • 0 / 30</div>
@@ -310,7 +311,7 @@ html.dark .glass-card {
 
         <div data-action="switch-tab" data-goto-tab="giveaway" class="cursor-pointer rounded-2xl p-4 bg-pink-50/75 dark:bg-white/5 border border-pink-200/70 dark:border-pink-800/40">
           <div class="flex items-center justify-between gap-2 mb-2">
-            <span class="text-[11px] font-bold uppercase tracking-wider text-pink-600 dark:text-pink-300">Розыгрыш</span>
+            <span class="text-[11px] font-bold uppercase tracking-wider text-pink-600 dark:text-pink-300">🎁 Розыгрыш</span>
             <span id="homeGiveawayBadge" class="px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-pink-600 text-white">Активно</span>
           </div>
           <div id="homeGiveawayTitle" class="text-base font-bold line-clamp-1">Розыгрыш питомцев и зелий</div>
@@ -319,7 +320,7 @@ html.dark .glass-card {
 
         <div data-action="switch-tab" data-goto-tab="catalog" class="cursor-pointer rounded-2xl p-4 bg-pink-50/75 dark:bg-white/5 border border-pink-200/70 dark:border-pink-800/40">
           <div class="flex items-center justify-between gap-2 mb-2">
-            <span class="text-[11px] font-bold uppercase tracking-wider text-pink-600 dark:text-pink-300">Каталог</span>
+            <span class="text-[11px] font-bold uppercase tracking-wider text-pink-600 dark:text-pink-300">🛍️ Каталог</span>
             <span id="homeCatalogCount" class="px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-white dark:bg-pink-950/70 text-pink-700 dark:text-pink-200">4 позиции</span>
           </div>
           <div class="text-base font-bold">Позиции и постройки • amvgg</div>
@@ -328,7 +329,7 @@ html.dark .glass-card {
 
         <div data-action="switch-tab" data-goto-tab="newyear" class="cursor-pointer rounded-2xl p-4 bg-pink-50/75 dark:bg-white/5 border border-pink-200/70 dark:border-pink-800/40">
           <div class="flex items-center justify-between gap-2 mb-2">
-            <span class="text-[11px] font-bold uppercase tracking-wider text-pink-600 dark:text-pink-300">Новый год</span>
+            <span class="text-[11px] font-bold uppercase tracking-wider text-pink-600 dark:text-pink-300">🎅 Новый год</span>
             <span id="homeNewYearBadge" class="px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-pink-600 text-white">20-31 дек</span>
           </div>
           <div id="homeNewYearTitle" class="text-base font-bold line-clamp-1">Письма Санте • Итоги 1 янв</div>
@@ -363,7 +364,7 @@ html.dark .glass-card {
 
     <div class="admin-inline-block hidden glass-card rounded-3xl p-5 sm:p-6 border-2 border-pink-400/50 space-y-3">
       <div class="flex items-center justify-between gap-2">
-        <h3 class="text-base font-extrabold">Админка • Облачная база</h3>
+        <h3 class="text-base font-extrabold">👑 Админка • Облачная база</h3>
         <span id="cloudStatusLabel" class="text-xs font-semibold text-pink-600 dark:text-pink-300">Подключено</span>
       </div>
       <p class="text-xs" style="color: var(--text-muted);">
@@ -385,7 +386,7 @@ html.dark .glass-card {
     <div class="glass-card rounded-3xl p-5 sm:p-6">
       <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
         <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold bg-pink-100 text-pink-700 dark:bg-pink-950/70 dark:text-pink-200">
-          <span>Текущий розыгрыш</span>
+          <span>🎁 Текущий розыгрыш</span>
         </span>
         <span id="giveawayStatusPill" class="px-3 py-1 rounded-full text-xs font-bold bg-emerald-500/15 text-emerald-700 dark:text-emerald-300">Активен</span>
       </div>
@@ -424,7 +425,7 @@ html.dark .glass-card {
 
     <div class="admin-inline-block hidden glass-card rounded-3xl p-5 sm:p-6 border-2 border-pink-400/50 space-y-4">
       <div class="flex items-center justify-between">
-        <h3 class="text-base font-extrabold">Админка • Розыгрыш</h3>
+        <h3 class="text-base font-extrabold">👑 Админка • Розыгрыш</h3>
         <label class="inline-flex items-center gap-1.5 text-xs font-semibold cursor-pointer">
           <input id="admGwActive" type="checkbox" class="rounded accent-pink-600" />
           <span>Активен</span>
@@ -504,7 +505,7 @@ html.dark .glass-card {
     <div class="glass-card rounded-3xl p-5 sm:p-6">
       <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
         <div>
-          <h2 class="text-xl sm:text-2xl font-extrabold">Фарм-серверы по МСК</h2>
+          <h2 class="text-xl sm:text-2xl font-extrabold">🌸 Фарм-серверы по МСК</h2>
           <p class="text-xs sm:text-sm mt-0.5" style="color: var(--text-muted);">Лимит каждого сервера — 30 мест. Ссылка открывается за 10 минут до начала и действует до конца интервала по МСК.</p>
         </div>
         <div id="serverSelector" class="flex items-center gap-1.5 overflow-x-auto no-scrollbar py-1"></div>
@@ -529,7 +530,7 @@ html.dark .glass-card {
       </div>
 
       <div class="flex flex-wrap items-center justify-between gap-2.5">
-        <h3 class="text-base font-extrabold">Админка • Настройка слота (#1-#10, по МСК)</h3>
+        <h3 class="text-base font-extrabold">👑 Админка • Настройка слота (#1-#10, по МСК)</h3>
         <select id="admServerSelect" class="!w-auto max-w-full px-3 py-1.5 rounded-xl text-xs font-semibold bg-white dark:bg-white/10 border border-pink-200 dark:border-pink-800/60"></select>
       </div>
       <div id="admServerQuickButtons" class="flex flex-wrap items-center gap-2"></div>
@@ -589,7 +590,7 @@ html.dark .glass-card {
     <div class="glass-card rounded-3xl p-5 sm:p-6">
       <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
         <div>
-          <h2 class="text-xl sm:text-2xl font-extrabold">Каталог и предложения</h2>
+          <h2 class="text-xl sm:text-2xl font-extrabold">🛍️ Каталог и предложения</h2>
           <p class="text-xs sm:text-sm mt-0.5" style="color: var(--text-muted);">Питомцы, зелья, дома и робуксы • Оценка по amvgg • Сделки в ЛС канала</p>
         </div>
         <div id="catalogFilters" class="flex flex-wrap items-center gap-2">
@@ -604,7 +605,7 @@ html.dark .glass-card {
     </div>
 
     <div class="admin-inline-block hidden glass-card rounded-3xl p-5 sm:p-6 border-2 border-pink-400/50 space-y-3">
-      <h3 class="text-base font-extrabold">Админка • Добавить позицию в каталог</h3>
+      <h3 class="text-base font-extrabold">👑 Админка • Добавить позицию в каталог</h3>
       <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
         <input id="admItemName" type="text" placeholder="Название" class="px-3 py-2 rounded-xl text-xs bg-white dark:bg-white/10 border border-pink-200 dark:border-pink-800/60" />
         <select id="admItemCat" class="px-3 py-2 rounded-xl text-xs bg-white dark:bg-white/10 border border-pink-200 dark:border-pink-800/60">
@@ -628,12 +629,12 @@ html.dark .glass-card {
     <div class="glass-card rounded-3xl p-5 sm:p-6 space-y-4">
       <div class="flex flex-wrap items-center justify-between gap-2">
         <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold bg-pink-100 text-pink-700 dark:bg-pink-950/70 dark:text-pink-200">
-          <span>Новогодний ивент • 20-31 декабря</span>
+          <span>🎅 Новогодний ивент • 20-31 декабря</span>
         </span>
         <span id="nyStatusPill" class="px-3 py-1 rounded-full text-xs font-bold bg-emerald-500/15 text-emerald-700 dark:text-emerald-300">Приём открыт • Итоги 1 января</span>
       </div>
       <div>
-        <h2 class="text-xl sm:text-2xl font-extrabold">Письма Санте • Sakyra's Corner</h2>
+        <h2 class="text-xl sm:text-2xl font-extrabold">🎅 Письма Санте • · ✧ 𝓢𝓪𝓴𝔂𝓻𝓪'𝓼 𝓒𝓸𝓻𝓷𝓮𝓻 ✧ ·</h2>
         <p class="text-xs sm:text-sm mt-1.5 leading-relaxed" style="color: var(--text-muted);">
           Приём записок проходит с <strong style="color: var(--text-main);">20 по 31 декабря</strong>. Результаты объявим <strong style="color: var(--text-main);">1 января</strong> в канале <strong style="color: var(--text-main);">@Sakyra333_Corner</strong>.
         </p>
@@ -692,13 +693,13 @@ html.dark .glass-card {
             <textarea id="santaWish" rows="2" maxlength="200" required placeholder="Например: 1 подарок в Roblox — CCBD или подарок в Telegram" class="w-full px-3.5 py-2.5 rounded-2xl text-sm bg-white dark:bg-white/10 border border-pink-200 dark:border-pink-800/60 focus:outline-none focus:border-pink-500"></textarea>
           </div>
         </div>
-        <button type="submit" class="btn-magenta shrink-0 whitespace-nowrap w-full sm:w-auto px-6 py-2.5 rounded-full text-sm font-semibold cursor-pointer">Отправить записку Санте</button>
+        <button type="submit" class="btn-magenta shrink-0 whitespace-nowrap w-full sm:w-auto px-6 py-2.5 rounded-full text-sm font-semibold cursor-pointer">🎅 Отправить записку Санте</button>
       </form>
     </div>
 
     <div class="admin-inline-block hidden glass-card rounded-3xl p-5 sm:p-6 border-2 border-pink-400/50 space-y-4">
       <div class="flex flex-wrap items-center justify-between gap-2">
-        <h3 class="text-base font-extrabold">Админка • Письма Санте</h3>
+        <h3 class="text-base font-extrabold">👑 Админка • Письма Санте</h3>
         <label class="inline-flex items-center gap-1.5 text-xs font-semibold cursor-pointer">
           <input id="admNyOpen" type="checkbox" class="rounded accent-pink-600" />
           <span>Приём открыт</span>
@@ -764,11 +765,11 @@ html.dark .glass-card {
   <!-- ВКЛАДКА 6: ПОМОЩЬ -->
   <section id="tab-help" class="tab-panel hidden space-y-4">
     <div class="glass-card rounded-3xl p-5 sm:p-6">
-      <h2 class="text-xl sm:text-2xl font-extrabold mb-3">Частые вопросы (FAQ)</h2>
+      <h2 class="text-xl sm:text-2xl font-extrabold mb-3">❓ Частые вопросы (FAQ)</h2>
       <div id="faqList" class="space-y-2.5"></div>
     </div>
     <div class="admin-inline-block hidden glass-card rounded-3xl p-5 sm:p-6 border-2 border-pink-400/50 space-y-3">
-      <h3 class="text-base font-extrabold">Админка • Добавить вопрос в FAQ</h3>
+      <h3 class="text-base font-extrabold">👑 Админка • Добавить вопрос в FAQ</h3>
       <input id="admFaqQ" type="text" placeholder="Вопрос" class="w-full px-3 py-2 rounded-xl text-xs bg-white dark:bg-white/10 border border-pink-200 dark:border-pink-800/60" />
       <textarea id="admFaqA" rows="2" placeholder="Ответ" class="w-full px-3 py-2 rounded-xl text-xs bg-white dark:bg-white/10 border border-pink-200 dark:border-pink-800/60"></textarea>
       <div class="flex flex-wrap items-center justify-between gap-2.5">
@@ -862,7 +863,7 @@ html.dark .glass-card {
       title: 'Розыгрыш питомцев и зелий',
       prize: 'Питомцы и зелья',
       ends: 'В @Sakyra333_Corner',
-      desc: "Участвуйте в розыгрыше от Sakyra's Corner! Оставьте свой ник в Roblox и Telegram (@username), чтобы попасть в список участников.",
+      desc: "Участвуйте в розыгрыше от · ✧ 𝓢𝓪𝓴𝔂𝓻𝓪'𝓼 𝓒𝓸𝓻𝓷𝓮𝓻 ✧ ·! Оставьте свой ник в Roblox и Telegram (@username), чтобы попасть в список участников.",
       entries: [],
       manualParticipantsCount: null,
       winnersCount: 3,

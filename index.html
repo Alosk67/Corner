@@ -946,7 +946,7 @@
             • Можно попросить <strong style="color: var(--text-main);">1 любой подарок</strong> только в <strong style="color: var(--text-main);">Roblox</strong> (робуксы, любой пет или вещь в Adopt Me!) либо только в <strong style="color: var(--text-main);">Telegram</strong> (любой подарок в ТГ).
           </p>
           <p style="color: var(--text-muted);">
-            • Условие: минимальная сумма покупки питомца Adopt Me! — <strong id="nyMinPurchaseRule" style="color: var(--text-main);">от 500 ₽</strong>.
+            • Условие: минимальная сумма покупки питомца Adopt Me! — <strong id="nyMinPurchaseRule" style="color: var(--text-main);">от 500 ₽</strong>. После оплаты выдаётся одноразовый код для отправки записки.
           </p>
         </div>
 
@@ -986,15 +986,30 @@
               </select>
             </div>
             <div class="sm:col-span-2">
-              <label for="santaWish" class="block text-xs font-semibold mb-1">Текст желания (1 подарок)</label>
+              <div class="flex items-center justify-between mb-1">
+                <label for="santaWish" class="block text-xs font-semibold">Текст желания (1 подарок)</label>
+                <span id="santaWishCounter" class="text-[11px] font-semibold" style="color: var(--text-muted);">0 / 200</span>
+              </div>
               <textarea
                 id="santaWish"
                 rows="2"
+                maxlength="200"
                 required
                 placeholder="Например: 1 подарок в Roblox — CCBD или подарок в Telegram"
                 class="w-full px-3.5 py-2.5 rounded-2xl text-sm bg-white dark:bg-white/10 border border-pink-200 dark:border-pink-800/60 focus:outline-none focus:border-pink-500"
               ></textarea>
             </div>
+          </div>
+
+          <div>
+            <label for="santaCode" class="block text-xs font-semibold mb-1">Код покупки (одноразовый)</label>
+            <input
+              id="santaCode"
+              type="text"
+              required
+              placeholder="Например: NY-7K2A"
+              class="w-full sm:max-w-xs px-3.5 py-2.5 rounded-2xl text-sm uppercase bg-white dark:bg-white/10 border border-pink-200 dark:border-pink-800/60 focus:outline-none focus:border-pink-500"
+            />
           </div>
 
           <button type="submit" class="btn-magenta shrink-0 whitespace-nowrap w-full sm:w-auto px-6 py-2.5 rounded-full text-sm font-semibold cursor-pointer">
@@ -1012,16 +1027,34 @@
           </label>
         </div>
 
-        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
           <div>
             <label for="admNyMinPurchase" class="block text-[11px] font-semibold mb-1" style="color: var(--text-muted);">Мин. сумма покупки питомца Adopt Me!</label>
             <input id="admNyMinPurchase" type="text" placeholder="от 500 ₽" class="w-full px-3 py-2 rounded-xl text-xs bg-white dark:bg-white/10 border border-pink-200 dark:border-pink-800/60" />
           </div>
+          <div>
+            <label for="admNyLettersCount" class="block text-[11px] font-semibold mb-1" style="color: var(--text-muted);">Количество записок (вручную)</label>
+            <input id="admNyLettersCount" type="number" min="0" placeholder="0" class="w-full px-3 py-2 rounded-xl text-xs bg-white dark:bg-white/10 border border-pink-200 dark:border-pink-800/60" />
+          </div>
           <div class="flex items-end">
-            <button type="button" data-action="save-santa-settings" class="btn-magenta shrink-0 whitespace-nowrap px-4 py-2 rounded-full text-xs font-semibold cursor-pointer">
-              Сохранить условие
+            <button type="button" data-action="save-santa-settings" class="btn-magenta shrink-0 whitespace-nowrap w-full px-4 py-2 rounded-full text-xs font-semibold cursor-pointer">
+              Сохранить настройки
             </button>
           </div>
+        </div>
+
+        <div class="rounded-2xl p-3.5 bg-pink-50/80 dark:bg-white/5 border border-pink-200/70 dark:border-pink-800/40 space-y-2.5">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <h4 class="text-xs sm:text-sm font-extrabold">🔑 Коды покупки (1 код = 1 письмо)</h4>
+            <button
+              type="button"
+              data-action="add-santa-code"
+              class="btn-magenta shrink-0 whitespace-nowrap px-3.5 py-1.5 rounded-full text-xs font-semibold cursor-pointer"
+            >
+              + Создать и скопировать код
+            </button>
+          </div>
+          <div id="admSantaCodesList" class="flex flex-wrap gap-1.5 max-h-28 overflow-y-auto"></div>
         </div>
 
         <div class="rounded-2xl p-3.5 bg-pink-50/80 dark:bg-white/5 border border-pink-200/70 dark:border-pink-800/40 space-y-3">
@@ -1194,6 +1227,8 @@
         newYear: {
           open: true,
           minPurchase: 'от 500 ₽',
+          manualLettersCount: null,
+          codes: [],
           letters: [],
           winner: null
         },
@@ -1239,7 +1274,7 @@
           },
           {
             q: 'Как участвовать в новогоднем ивенте «Письма Санте»?',
-            a: 'С 20 по 31 декабря отправьте записку с ником в Roblox, @username в Telegram и 1 подарком (только Roblox или только Telegram). Итоги — 1 января.'
+            a: 'С 20 по 31 декабря отправьте записку с ником в Roblox, @username в Telegram, одноразовым кодом покупки и 1 подарком (только Roblox или только Telegram). Итоги — 1 января.'
           },
           {
             q: 'Куда писать по поводу покупки и сделки?',
@@ -1283,11 +1318,27 @@
               id: l && l.id ? String(l.id) : `ny_${idx + 1}`,
               roblox: l && l.roblox ? String(l.roblox) : '',
               tg: l && l.tg ? String(l.tg) : '',
+              code: l && l.code ? String(l.code).toUpperCase() : '',
               platform: l && l.platform ? String(l.platform) : 'Roblox (Adopt Me! / Робуксы)',
               wish: l && l.wish ? String(l.wish) : '',
               at: l && l.at ? String(l.at) : ''
             }))
           : [];
+        const codes = Array.isArray(ny.codes)
+          ? ny.codes
+              .map((c) => ({
+                code: String(c.code || '').trim().toUpperCase(),
+                used: Boolean(c.used)
+              }))
+              .filter((c) => c.code)
+          : [];
+        const manualLettersCount =
+          ny.manualLettersCount !== undefined &&
+          ny.manualLettersCount !== null &&
+          ny.manualLettersCount !== '' &&
+          !Number.isNaN(Number(ny.manualLettersCount))
+            ? Math.max(0, Math.floor(Number(ny.manualLettersCount)))
+            : null;
         const winner =
           ny.winner && typeof ny.winner === 'object'
             ? {
@@ -1301,6 +1352,8 @@
         return {
           open: typeof ny.open === 'boolean' ? ny.open : true,
           minPurchase: typeof ny.minPurchase === 'string' && ny.minPurchase.trim() ? ny.minPurchase.trim() : 'от 500 ₽',
+          manualLettersCount,
+          codes,
           letters,
           winner
         };
@@ -1313,6 +1366,15 @@
           return Math.max(0, Math.floor(gw.manualParticipantsCount));
         }
         return entriesLen;
+      }
+
+      function getSantaLettersCount(ny) {
+        if (!ny) return 0;
+        const len = Array.isArray(ny.letters) ? ny.letters.length : 0;
+        if (typeof ny.manualLettersCount === 'number' && !Number.isNaN(ny.manualLettersCount)) {
+          return Math.max(0, Math.floor(ny.manualLettersCount));
+        }
+        return len;
       }
 
       function loadState() {
@@ -1750,7 +1812,7 @@
         const hnyBadge = document.getElementById('homeNewYearBadge');
         const hnySub = document.getElementById('homeNewYearSub');
         if (hnyBadge) hnyBadge.textContent = ny.open ? '20–31 дек' : 'Закрыто';
-        if (hnySub) hnySub.textContent = `Мин. покупка: ${ny.minPurchase} • Записок: ${ny.letters.length}`;
+        if (hnySub) hnySub.textContent = `Мин. покупка: ${ny.minPurchase} • Записок: ${getSantaLettersCount(ny)}`;
       }
 
       function getSortedEntries(entries, sortMode) {
@@ -1943,10 +2005,40 @@
 
         const admOpen = document.getElementById('admNyOpen');
         const admMin = document.getElementById('admNyMinPurchase');
+        const admLettersCountInput = document.getElementById('admNyLettersCount');
         const admCount = document.getElementById('admSantaCount');
         if (admOpen) admOpen.checked = Boolean(ny.open);
         if (admMin && document.activeElement !== admMin) admMin.value = ny.minPurchase;
+        if (admLettersCountInput && document.activeElement !== admLettersCountInput) {
+          admLettersCountInput.value = String(getSantaLettersCount(ny));
+        }
         if (admCount) admCount.textContent = String(ny.letters.length);
+
+        const codesWrap = document.getElementById('admSantaCodesList');
+        if (codesWrap) {
+          const codes = ny.codes || [];
+          codesWrap.innerHTML = codes.length
+            ? codes
+                .map(
+                  (c) => `
+                  <span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-[11px] font-bold ${
+                    c.used
+                      ? 'bg-gray-200/70 dark:bg-white/10 line-through opacity-60'
+                      : 'bg-pink-100 text-pink-700 dark:bg-pink-950/70 dark:text-pink-200'
+                  }">
+                    <span>${escapeHtml(c.code)}</span>
+                    ${
+                      !c.used
+                        ? `<button type="button" data-action="copy-single-entry" data-copy="${escapeAttr(c.code)}" class="cursor-pointer ml-0.5" title="Копировать">📋</button>`
+                        : ''
+                    }
+                    <button type="button" data-action="delete-santa-code" data-code="${escapeAttr(c.code)}" class="cursor-pointer ml-0.5" title="Удалить">✕</button>
+                  </span>
+                `
+                )
+                .join('')
+            : `<span class="text-[11px]" style="color: var(--text-muted);">Активных кодов пока нет.</span>`;
+        }
 
         const sel = document.getElementById('admSantaManualSelect');
         if (sel) {
@@ -1984,6 +2076,11 @@
                         <span class="font-bold text-pink-600 dark:text-pink-300">#${num}</span>
                         <strong class="ml-1">${escapeHtml(l.roblox)}</strong>
                         <span class="ml-1" style="color: var(--text-muted);">${escapeHtml(l.tg)}</span>
+                        ${
+                          l.code
+                            ? `<span class="ml-1 px-1.5 py-0.5 rounded-full text-[10px] font-bold bg-white/80 dark:bg-black/30">${escapeHtml(l.code)}</span>`
+                            : ''
+                        }
                         <span class="ml-1.5 px-2 py-0.5 rounded-full text-[10px] font-semibold bg-pink-100 text-pink-700 dark:bg-pink-950/70 dark:text-pink-200">${escapeHtml(l.platform)}</span>
                       </div>
                       <button type="button" data-action="delete-santa-letter" data-letter-id="${escapeAttr(l.id)}" class="shrink-0 whitespace-nowrap text-[11px] font-semibold text-rose-600 dark:text-rose-400 cursor-pointer">
@@ -1999,6 +2096,31 @@
         }
       }
 
+      function addSantaCode() {
+        if (!Array.isArray(state.newYear.codes)) state.newYear.codes = [];
+        const chars = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
+        let code = '';
+        do {
+          let suffix = '';
+          for (let i = 0; i < 4; i++) {
+            suffix += chars[Math.floor(Math.random() * chars.length)];
+          }
+          code = `NY-${suffix}`;
+        } while (state.newYear.codes.some((c) => c.code === code));
+
+        state.newYear.codes.unshift({ code, used: false });
+        saveState(true);
+        renderNewYear();
+        copyText(code, `Код ${code} создан и скопирован`);
+      }
+
+      function deleteSantaCode(code) {
+        state.newYear.codes = (state.newYear.codes || []).filter((c) => c.code !== code);
+        saveState(true);
+        renderNewYear();
+        showToast('Код удалён');
+      }
+
       function submitSantaLetter(e) {
         e.preventDefault();
         if (!state.newYear.open) {
@@ -2008,19 +2130,38 @@
         const roblox = (document.getElementById('santaRoblox')?.value || '').trim();
         const tgRaw = (document.getElementById('santaTg')?.value || '').trim();
         const platform = document.getElementById('santaPlatform')?.value || 'Roblox (Adopt Me! / Робуксы)';
-        const wish = (document.getElementById('santaWish')?.value || '').trim();
+        const wish = (document.getElementById('santaWish')?.value || '').trim().slice(0, 200);
+        const code = (document.getElementById('santaCode')?.value || '').trim().toUpperCase();
         if (!roblox || !tgRaw || !wish) return;
 
+        const codes = state.newYear.codes || [];
+        const found = codes.find((c) => c.code === code);
+        if (!found) {
+          showToast('Неверный код покупки');
+          return;
+        }
+        if (found.used) {
+          showToast('Этот код уже использован');
+          return;
+        }
+
+        found.used = true;
+
+        const currentCount = getSantaLettersCount(state.newYear);
         state.newYear.letters.push({
           id: `ny_${Date.now()}_${Math.random().toString(36).slice(2, 6)}`,
           roblox,
           tg: tgRaw.startsWith('@') ? tgRaw : `@${tgRaw}`,
+          code,
           platform,
           wish,
           at: new Date().toISOString()
         });
+        state.newYear.manualLettersCount = currentCount + 1;
 
         e.target.reset();
+        const counter = document.getElementById('santaWishCounter');
+        if (counter) counter.textContent = '0 / 200';
         saveState(true);
         renderNewYear();
         renderHome();
@@ -2032,6 +2173,13 @@
         ny.open = Boolean(document.getElementById('admNyOpen')?.checked);
         const minVal = (document.getElementById('admNyMinPurchase')?.value || '').trim();
         if (minVal) ny.minPurchase = minVal;
+
+        const rawCount = document.getElementById('admNyLettersCount')?.value;
+        if (rawCount !== undefined && rawCount !== '') {
+          const parsed = parseInt(rawCount, 10);
+          ny.manualLettersCount = Number.isNaN(parsed) ? null : Math.max(0, parsed);
+        }
+
         state.newYear = ny;
         saveState(true);
         renderNewYear();
@@ -2091,6 +2239,7 @@
 
       function clearSantaLetters() {
         state.newYear.letters = [];
+        state.newYear.manualLettersCount = 0;
         state.newYear.winner = null;
         saveState(true);
         renderNewYear();
@@ -2945,210 +3094,5 @@
             openSantaResultModal();
           } else if (action === 'save-santa-settings') {
             saveSantaSettings();
-          } else if (action === 'roll-santa-random') {
-            pickSantaRandom();
-          } else if (action === 'pick-santa-manual') {
-            pickSantaManual();
-          } else if (action === 'delete-santa-letter') {
-            deleteSantaLetter(actionEl.dataset.letterId);
-          } else if (action === 'clear-santa-letters') {
-            clearSantaLetters();
-          } else if (action === 'copy-santa-list') {
-            copySantaList();
-          } else if (action === 'copy-santa-winner') {
-            copySantaWinner();
-          } else if (action === 'set-winner-mode') {
-            setWinnerMode(actionEl.dataset.placeIdx, actionEl.dataset.mode);
-          } else if (action === 'set-all-winners-mode') {
-            setAllWinnersMode(actionEl.dataset.mode);
-          } else if (action === 'roll-single-winner') {
-            rollSingleWinner(actionEl.dataset.placeIdx);
-          } else if (action === 'roll-random-winners') {
-            rollRandomWinners();
-          } else if (action === 'save-winners') {
-            saveWinnersAdmin();
-          } else if (action === 'reset-winners') {
-            resetWinnersAdmin();
-          } else if (action === 'quick-unlock') {
-            quickUnlockPrompt();
-          } else if (action === 'verify-secret') {
-            verifySecretKey();
-          } else if (action === 'lock-admin') {
-            lockAdmin();
-          } else if (action === 'switch-tab') {
-            const targetTab = actionEl.dataset.tab || actionEl.dataset.gotoTab;
-            if (targetTab) switchTab(targetTab);
-          } else if (action === 'copy-roblox') {
-            copyText('Sakyra333_ok', 'Ник Roblox скопирован');
-          } else if (action === 'select-server') {
-            selectServer(actionEl.dataset.selectServer);
-          } else if (action === 'adm-pick-server') {
-            const pickedId = parseInt(actionEl.dataset.admServerId, 10);
-            if (!Number.isNaN(pickedId)) {
-              const sel = document.getElementById('admServerSelect');
-              if (sel) sel.value = String(pickedId);
-              state.activeServerId = pickedId;
-              saveState(false);
-              renderServers();
-              renderHome();
-              loadServerToAdmin();
-            }
-          } else if (action === 'openings-minus') {
-            const cur = clampOpenings(document.getElementById('admOpeningsCount')?.value ?? state.openingsCount);
-            applyOpeningsCount(cur - 1);
-          } else if (action === 'openings-plus') {
-            const cur = clampOpenings(document.getElementById('admOpeningsCount')?.value ?? state.openingsCount);
-            applyOpeningsCount(cur + 1);
-          } else if (action === 'apply-openings') {
-            applyOpeningsCount(document.getElementById('admOpeningsCount')?.value);
-          } else if (action === 'save-server') {
-            saveServerAdmin();
-          } else if (action === 'save-giveaway') {
-            saveGiveawayAdmin(false);
-          } else if (action === 'finish-giveaway') {
-            finishGiveawayAdmin();
-          } else if (action === 'clear-entries') {
-            clearGiveawayEntries();
-          } else if (action === 'sort-giveaway') {
-            state.giveawaySort = actionEl.dataset.sort === 'oldest' ? 'oldest' : 'newest';
-            saveState(false);
-            renderAdminGiveawayEntries();
-          } else if (action === 'copy-giveaway-list') {
-            copyGiveawayEntriesList();
-          } else if (action === 'sort-server-reqs') {
-            state.serverReqSort = actionEl.dataset.sort === 'oldest' ? 'oldest' : 'newest';
-            saveState(false);
-            renderAdminServerRequests();
-          } else if (action === 'copy-server-reqs') {
-            copyCurrentServerRequestsList();
-          } else if (action === 'clear-server-reqs') {
-            clearCurrentServerRequests();
-          } else if (action === 'copy-single-entry') {
-            copyText(actionEl.dataset.copy || '', 'Скопировано');
-          } else if (action === 'filter-catalog') {
-            setCatalogFilter(actionEl.dataset.cat || 'all');
-          } else if (action === 'delete-catalog') {
-            deleteCatalogItem(actionEl.dataset.deleteCatalog);
-          } else if (action === 'add-catalog') {
-            addCatalogItem();
-          } else if (action === 'delete-faq') {
-            e.preventDefault();
-            deleteFaqItem(actionEl.dataset.deleteFaq);
-          } else if (action === 'add-faq') {
-            addFaqItem();
-          } else if (action === 'save-firebase') {
-            saveFirebaseConfig();
-          } else if (action === 'pull-firebase') {
-            pullFromCloud(true);
-          }
-        });
-
-        document.addEventListener('submit', (e) => {
-          if (e.target && e.target.id === 'giveawayForm') {
-            submitGiveawayEntry(e);
-          } else if (e.target && e.target.id === 'santaForm') {
-            submitSantaLetter(e);
-          } else if (e.target && e.target.id === 'serverRequestForm') {
-            e.preventDefault();
-            submitServerRequest(e.target);
-          }
-        });
-
-        document.addEventListener('change', (e) => {
-          if (!e.target) return;
-          if (e.target.id === 'admOpeningsCount') {
-            applyOpeningsCount(e.target.value);
-          } else if (e.target.id === 'admWinnersCount') {
-            state.giveaway.winnersCount = Math.min(MAX_OPENINGS, Math.max(1, parseInt(e.target.value, 10) || 3));
-            state.giveaway.winners = normalizeWinners(state.giveaway.winners, state.giveaway.winnersCount);
-            saveState(false);
-            renderAdminWinnersRows();
-          } else if (e.target.matches('[data-winner-select]')) {
-            const idx = parseInt(e.target.dataset.winnerSelect, 10);
-            const opt = e.target.selectedOptions && e.target.selectedOptions[0];
-            if (!Number.isNaN(idx) && opt && opt.value) {
-              const rEl = document.querySelector(`[data-winner-roblox="${idx}"]`);
-              const tEl = document.querySelector(`[data-winner-tg="${idx}"]`);
-              if (rEl) rEl.value = opt.dataset.roblox || '';
-              if (tEl) tEl.value = opt.dataset.tg || '';
-              state.giveaway.winners = collectWinnersFromDom();
-              saveState(false);
-            }
-          } else if (e.target.id === 'admServerSelect') {
-            const pickedId = parseInt(e.target.value, 10);
-            if (!Number.isNaN(pickedId)) {
-              state.activeServerId = pickedId;
-              saveState(false);
-              renderServers();
-              renderHome();
-            }
-            loadServerToAdmin();
-          }
-        });
-
-        document.addEventListener('input', (e) => {
-          if (!e.target) return;
-          if (e.target.matches('[data-winner-roblox], [data-winner-tg]')) {
-            state.giveaway.winners = collectWinnersFromDom();
-            saveState(false);
-          }
-        });
-
-        document.addEventListener('keydown', (e) => {
-          if (e.target && e.target.id === 'secretKeyInput' && e.key === 'Enter') {
-            e.preventDefault();
-            verifySecretKey();
-          } else if (e.key === 'Escape') {
-            const modal = document.getElementById('adminPasswordModal');
-            const resultsModal = document.getElementById('giveawayResultsModal');
-            const santaModal = document.getElementById('santaResultModal');
-            if (santaModal && !santaModal.classList.contains('hidden')) {
-              closeSantaResultModal();
-            } else if (resultsModal && !resultsModal.classList.contains('hidden')) {
-              closeGiveawayResultsModal();
-            } else if (modal && !modal.classList.contains('hidden')) {
-              closeAdminPasswordModal();
-            }
-          }
-        });
-
-        document.addEventListener('visibilitychange', () => {
-          if (document.visibilityState === 'visible' && !isTypingInForm()) {
-            pullFromCloud(false);
-          }
-        });
-      }
-
-      function renderAll() {
-        applyTheme();
-        switchTab(state.activeTab || 'home');
-        renderGiveaway();
-        renderServers();
-        renderCatalog();
-        renderNewYear();
-        renderFaq();
-        renderHome();
-        if (state.adminUnlocked) syncAdminInputs();
-      }
-
-      function boot() {
-        initSakura();
-        bindEvents();
-        renderAll();
-        updateClock();
-        setInterval(updateClock, 1000);
-        pullFromCloud(false);
-        setInterval(() => {
-          if (!isTypingInForm()) pullFromCloud(false);
-        }, 30000);
-      }
-
-      if (document.readyState === 'loading') {
-        document.addEventListener('DOMContentLoaded', boot);
-      } else {
-        boot();
-      }
-    })();
-  </script>
-</body>
-</html>
+          } else if (action === 'add-santa-code') {
+            addSantaCode();
